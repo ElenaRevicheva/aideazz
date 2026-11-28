@@ -79,7 +79,7 @@ const PORTFOLIO_ARTICLE = `
         </nav>
 
         <section>
-          <h2>What can Elena build for you? Six services at AIdeazz AI Lab</h2>
+          <h2>What can Elena build for you? Seven services at AIdeazz AI Lab</h2>
 
           <h3>1. WhatsApp &amp; Telegram AI agents</h3>
           <p>Answer FAQs, qualify leads, and book appointments 24/7 — bilingual EN/ES, wired into your CRM. Proven in production: EspaLuz has had paying subscribers for 15+ months.</p>
@@ -90,13 +90,16 @@ const PORTFOLIO_ARTICLE = `
           <h3>3. AI search visibility — GEO · AEO · tech SEO</h3>
           <p>When someone asks ChatGPT or Perplexity for what you sell, your business is the answer. Optimized for AI crawlers, answer engines, and LLM retrieval. Start with the <a href="https://aideazz.xyz/api">free AI Visibility Audit</a> — 34 checks, instant score, prioritized fixes. This site scores A+ 100/100 on its own engine.</p>
 
-          <h3>4. AI video generation</h3>
-          <p>End-to-end automated pipelines for product videos, marketing creatives, and social content. See the <a href="https://atuona.xyz">Atuona creative AI</a> and its <a href="https://atuona.xyz/aifilmstudio">AI Film Studio</a> (6 published films).</p>
+          <h3>4. AI research &amp; due diligence</h3>
+          <p>Need to understand a market, a partner or a risk before you commit money? We research it across several AI engines and live sources, check every number against its original source, and deliver a report and a presentation your board can act on — in under 3 weeks. Latest: a 52-page report built on 259 sources and 118 verified findings, delivered and paid in Nov 2026.</p>
 
-          <h3>5. AI reliability &amp; rescue</h3>
+          <h3>5. AI brand films &amp; video ads</h3>
+          <p>Short promo films and video ads for your business, made with AI for a fraction of a film crew's cost — on our own AI film-making machinery: script, generated shots, voice-over, music and the finished edit. Samples: real estate, yacht charter, island villas, dental tourism. See the <a href="https://atuona.xyz/aifilmstudio">AI Film Studio</a> (9 published films).</p>
+
+          <h3>6. AI reliability &amp; rescue</h3>
           <p>Already have AI that gives wrong answers, or breaks when a provider retires a model? Elena tests it against your real cases, adds fallbacks so one outage can't take it down, and hands you the tests — so a bad update is caught by you, not your customers.</p>
 
-          <h3>6. Companion-grade personal AI</h3>
+          <h3>7. Companion-grade personal AI</h3>
           <p>Long-term memory and emotional intelligence — from bilingual WhatsApp tutors that remember your journey, to autonomous job-search agents, to AI coaches built for specialized domains.</p>
 
           <p><strong>How to start a project:</strong> email <a href="mailto:aipa@aideazz.xyz">aipa@aideazz.xyz</a>, message <a href="https://wa.me/50761666716">WhatsApp</a>, or <a href="https://calendly.com/elena_revicheva/coffee-chat">book a call</a>. Typical engagement: $3,500–$5,000/month fractional, or $40–$70/hour consulting.</p>
@@ -296,7 +299,8 @@ const ROUTES = [
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'WhatsApp & Telegram AI agents', description: 'Answer FAQs, qualify leads, and book appointments 24/7 — bilingual EN/ES, wired into your CRM.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'End-to-end AI automation', description: 'Make, n8n, or custom code. One workflow, end to end: trigger → AI → action in your tools.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI search visibility — GEO · AEO · tech SEO', description: 'Optimized for AI crawlers, answer engines, and LLM retrieval. Free instant audit at aideazz.xyz/api.' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI video generation', description: 'End-to-end automated pipelines for product videos, marketing creatives, and social content.' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI research & due diligence', description: 'Multi-engine research with every number checked against its source; report and presentation in under 3 weeks.' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI brand films & video ads', description: 'Promo films and video ads made on our own AI film-making machinery: script, generated shots, voice-over, music, finished edit.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI reliability & rescue', description: 'Testing against real cases, provider-outage fallbacks, and regression tests handed to you.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Companion-grade personal AI', description: 'Long-term memory and emotional intelligence — tutors, job-search agents, domain AI coaches.' } },
         ],

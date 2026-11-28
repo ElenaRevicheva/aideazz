@@ -88,10 +88,11 @@ function WhatIBuildBlock({ onCta }: { onCta?: () => void }) {
     { icon: MessageCircle, titleKey: 'whatIBuild.item1Title', descKey: 'whatIBuild.item1Desc', iconColor: 'text-purple-300', iconBg: 'bg-purple-500/15 border-purple-500/30', cardBg: 'bg-purple-600/10 border-purple-500/25', wide: false },
     { icon: Zap, titleKey: 'whatIBuild.item2Title', descKey: 'whatIBuild.item2Desc', iconColor: 'text-blue-300', iconBg: 'bg-blue-500/15 border-blue-500/30', cardBg: 'bg-blue-600/10 border-blue-500/25', wide: false },
     { icon: Search, titleKey: 'whatIBuild.item3Title', descKey: 'whatIBuild.item3Desc', iconColor: 'text-emerald-300', iconBg: 'bg-emerald-500/15 border-emerald-500/30', cardBg: 'bg-emerald-600/10 border-emerald-500/25', wide: false },
+    { icon: BookOpen, titleKey: 'whatIBuild.researchTitle', descKey: 'whatIBuild.researchDesc', iconColor: 'text-sky-300', iconBg: 'bg-sky-500/15 border-sky-500/30', cardBg: 'bg-sky-600/10 border-sky-500/25', wide: false },
     { icon: Film, titleKey: 'whatIBuild.item4Title', descKey: 'whatIBuild.item4Desc', iconColor: 'text-pink-300', iconBg: 'bg-pink-500/15 border-pink-500/30', cardBg: 'bg-pink-600/10 border-pink-500/25', wide: false },
     { icon: ShieldCheck, titleKey: 'whatIBuild.item5Title', descKey: 'whatIBuild.item5Desc', iconColor: 'text-amber-300', iconBg: 'bg-amber-500/15 border-amber-500/30', cardBg: 'bg-amber-600/10 border-amber-500/25', wide: false },
-    // Sits in the grid (6 cards = clean 3x2) but keeps the gradient that marks it as the flagship.
-    { icon: Gem, titleKey: 'whatIBuild.personalTitle', descKey: 'whatIBuild.personalDesc', iconColor: 'text-purple-200', iconBg: 'bg-gradient-to-br from-purple-500/20 to-pink-500/20 border-purple-400/30', cardBg: 'bg-gradient-to-r from-purple-600/15 to-pink-600/15 border-purple-400/30', wide: false },
+    // 7 cards: the flagship spans the last row (2+2+2+wide) and keeps its gradient.
+    { icon: Gem, titleKey: 'whatIBuild.personalTitle', descKey: 'whatIBuild.personalDesc', iconColor: 'text-purple-200', iconBg: 'bg-gradient-to-br from-purple-500/20 to-pink-500/20 border-purple-400/30', cardBg: 'bg-gradient-to-r from-purple-600/15 to-pink-600/15 border-purple-400/30', wide: true },
   ];
   return (
     <div className="backdrop-blur-xl bg-white/[0.02] rounded-2xl p-6 sm:p-8 border border-white/10">
