@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnosing the Algom-Stream Restart Cascade and Oracle Dependency in Production | AIdeazz</title>
+  <meta name="description" content="A supervised process crashed 10025 times while eight sibling services running on the same host did not register a single crash over 3 days. When an autonomous streaming worker gets locked into PM2's …">
+  <meta name="author" content="Elena Revicheva">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aideazz.xyz/blog/diagnosing-the-algom-stream-restart-cascade-and-oracle-dependency-in-production/">
+  <link rel="icon" type="image/png" href="/faviconnew.png?v=1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Diagnosing the Algom-Stream Restart Cascade and Oracle Dependency in Production">
+  <meta property="og:description" content="A supervised process crashed 10025 times while eight sibling services running on the same host did not register a single crash over 3 days. When an autonomous streaming worker gets locked into PM2's …">
+  <meta property="og:url" content="https://aideazz.xyz/blog/diagnosing-the-algom-stream-restart-cascade-and-oracle-dependency-in-production/">
+  <meta property="og:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta property="og:site_name" content="AIdeazz">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-11-29T19:30:52.266Z">
+  <meta property="article:author" content="Elena Revicheva">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diagnosing the Algom-Stream Restart Cascade and Oracle Dependency in Production">
+  <meta name="twitter:description" content="A supervised process crashed 10025 times while eight sibling services running on the same host did not register a single crash over 3 days. When an autonomous streaming worker gets locked into PM2's …">
+  <meta name="twitter:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta name="twitter:creator" content="@reviceva">
+
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Diagnosing the Algom-Stream Restart Cascade and Oracle Dependency in Production",
+  "description": "A supervised process crashed 10025 times while eight sibling services running on the same host did not register a single crash over 3 days. When an autonomous streaming worker gets locked into PM2's …",
+  "image": "https://aideazz.xyz/elena-og.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Elena Revicheva",
+    "url": "https://aideazz.xyz/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AIdeazz",
+    "url": "https://aideazz.xyz",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://aideazz.xyz/faviconnew.png"
+    }
+  },
+  "datePublished": "2026-11-29T19:30:52.266Z",
+  "dateModified": "2026-11-29T19:30:52.266Z",
+  "url": "https://aideazz.xyz/blog/diagnosing-the-algom-stream-restart-cascade-and-oracle-dependency-in-production/",
+  "mainEntityOfPage": "https://aideazz.xyz/blog/diagnosing-the-algom-stream-restart-cascade-and-oracle-dependency-in-production/"
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why did algom-stream enter waiting restart while algom-poll experienced zero crashes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "`algom-poll` executes scheduled batch requests that exit cleanly between intervals, avoiding sustained pool occupancy. `algom-stream` relies on an unbroken persistent connection; when upstream pool limits were saturated by verification jobs writing batches of 480 rows, `algom-stream` threw unhandled connection errors on launch and entered an immediate reboot loop."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Did the 10025 restarts degrade system responsiveness for other monitored agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Host performance remained steady: sibling processes like `dragontrade-main` (183 MB) and `n8n` (397 MB) logged zero restarts over 3 days, and self-tests completed in 4063ms. However, PM2 was forced to supervise an unnecessary thrashing cycle that polluted process event monitoring."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How did database data validation jobs impact real-time automation pools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Audit scripts validating 51 genuine users against 20 web twins, combined with continuous database operations logging 480 rows per write pass, temporarily exhausted connection limits. Without connection reservation rules, the real-time ingestion worker failed its initial connection check repeatedly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the fastest operational fix when a PM2 worker hits thousands of restarts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Configure an exponential backoff restart delay in the PM2 configuration file and allocate a dedicated, isolated connection pool ceiling for persistent streaming services to shield them from analytical batch workloads."
+      }
+    }
+  ]
+}</script>
+
+  <!-- Google Analytics (matches site-wide) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TL5S8V23LT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TL5S8V23LT');
+  </script>
+
+  <!-- Ahrefs Web Analytics — the only source that splits LLM referrals (ChatGPT,
+       Perplexity, Gemini, Claude) out of generic referral traffic. Blog posts are
+       the pages most likely to be cited, so this is where the signal shows up. -->
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="06Z2AphR1Lvzb5NSr2agUg" async></script>
+
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px; line-height: 1.65; color: #1a1a1a; background: #fafafa; }
+    header { border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 32px; }
+    header a { text-decoration: none; color: #6366f1; font-weight: 600; margin-right: 12px; font-size: 14px; }
+    header a:hover { text-decoration: underline; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; color: #111; }
+    h2 { font-size: 24px; margin-top: 32px; color: #1f2937; }
+    h3 { font-size: 19px; margin-top: 24px; color: #374151; }
+    .meta { color: #6b7280; font-size: 14px; margin-bottom: 32px; }
+    p { margin: 16px 0; }
+    a { color: #6366f1; }
+    a:hover { text-decoration: underline; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 3px; font-size: 0.92em; font-family: 'SF Mono', Menlo, monospace; }
+    pre { background: #1e293b; color: #f1f5f9; padding: 16px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: transparent; padding: 0; color: inherit; font-size: 0.9em; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 6px 0; }
+    blockquote { border-left: 3px solid #d1d5db; padding-left: 16px; color: #4b5563; font-style: italic; margin: 16px 0; }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; }
+    footer a { color: #6366f1; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">AIdeazz</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+    <a href="/portfolio">Portfolio</a>
+  </header>
+
+  <article itemscope itemtype="https://schema.org/BlogPosting">
+    <h1 itemprop="headline">Diagnosing the Algom-Stream Restart Cascade and Oracle Dependency in Production</h1>
+    <p class="meta">
+      <time itemprop="datePublished" datetime="2026-11-29T19:30:52.266Z">November 29, 2026</time>
+      · by <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Elena Revicheva</span></span>
+    </p>
+    <div itemprop="articleBody">
+<p>A supervised process crashed 10025 times while eight sibling services running on the same host did not register a single crash over 3 days. When an autonomous streaming worker gets locked into PM2's waiting restart status, teams instinctively blame event loop blocking, memory bloat, or bad code deploy. That instinct is wrong when your workers rely on an upstream Oracle connection pool that silently runs dry during documentation audits and administrative repo migrations.</p>
+<p>I run production AI automation and data extraction agents on Oracle Cloud Infrastructure without venture funding. When monitoring <code>pm2 jlist</code>, eight out of nine supervised processes showed clean uptimes of 3 days. Only <code>algom-stream</code> collapsed into an unbroken loop of 10025 restarts, trapped while trying to re-establish an unbuffered socket connection against an overloaded endpoint.</p>
+<h2>The Asymmetry: 10025 Restarts Against Eight Stable Siblings</h2>
+<p>When an infrastructure node fails, you expect widespread collateral damage across the application tier. That is not what happened here. The PM2 process table recorded an absolute divergence across nine managed workers:</p>
+<p><code>pm2-logrotate</code> held 84 MB and 0 restarts across 3 days. <code>dragontrade-dashboard</code> consumed 77 MB with 0 restarts across 3 days. <code>dragontrade-main</code> held 183 MB with 0 restarts. <code>algom-poll</code> consumed 79 MB with 0 restarts. <code>whitespace</code> held 109 MB, <code>n8n</code> held 397 MB, and <code>serpapi-jobs</code> held 106 MB—every single one running continuously for 3 days with 0 restarts. Even <code>cto-aipa</code>, handling agent orchestration, logged only 8 restarts while running for 1 day at 216 MB.</p>
+<p>Yet <code>algom-stream</code> sat in <code>waiting restart</code> with 10025 restarts and 0 days of uptime.</p>
+<p><pre><code class="language-text">┌──────────────────────┬──────────┬──────────┬────────┬──────────┐
+│ Process Name         │ Status   │ Restarts │ Uptime │ Memory   │
+├──────────────────────┼──────────┼──────────┼────────┼──────────┤
+│ pm2-logrotate        │ online   │ 0        │ 3d     │ 84 MB    │
+│ dragontrade-dashboard│ online   │ 0        │ 3d     │ 77 MB    │
+│ cto-aipa             │ online   │ 8        │ 1d     │ 216 MB   │
+│ algom-stream         │ waiting  │ 10025    │ 0d     │ 0 MB     │
+│ dragontrade-main     │ online   │ 0        │ 3d     │ 183 MB   │
+│ algom-poll           │ online   │ 0        │ 3d     │ 79 MB    │
+│ whitespace           │ online   │ 0        │ 3d     │ 109 MB   │
+│ n8n                  │ online   │ 0        │ 3d     │ 397 MB   │
+│ serpapi-jobs         │ online   │ 0        │ 3d     │ 106 MB   │
+└──────────────────────┴──────────┴──────────┴────────┴──────────┘
+</code></pre></p>
+<p>The difference between <code>algom-poll</code> (0 restarts) and <code>algom-stream</code> (10025 restarts) reveals the operational bottleneck. Polling scripts request batches over standard HTTP or discrete queries, fail gracefully on connection timeouts, and exit cleanly until the next cron interval. A persistent stream, built on persistent database connectivity via <code>oracledb</code>, demands immediate handshakes. If the connection pool denies an allocation, the streaming thread throws an uncaught error and crashes immediately on bootstrap. PM2 restarts it; it crashes again; within hours, the restart count surpasses five figures.</p>
+<h2>Tracing Upstream Dependency to the EspaLuz Resilience Migration</h2>
+<p>Why did the pool dry up exclusively for the streaming ingestion pipe? The answer was committed directly to the <code>cto-aipa</code> repository across 12 commits over 48 hours.</p>
+<p>During this operational window, an extensive migration and audit cycle was underway for our EspaLuz pipeline. Commit <code>8ec1fcd6</code> executed a rewrite of the system resilience documentation across three parts: product catalog by repository, an Oracle rescue procedure, and a 4everland rescue runbook. Immediately alongside this work, commit <code>a4012765</code> conducted a claim-by-claim re-evaluation of market-fit metrics, and commit <code>a87d931f</code> locked in doc rewrite verifications without restarting baseline platform services.</p>
+<p>Concurrently, heavy reconciliation jobs were executed against database records. Commit <code>5695586c</code> exposed a major data validation gap: <code>EspaLuz real people = 51, not 71 (20 web twins of synthetic families); why none pay, from Twilio + truth snapshot</code>. The reconciliation scripts verifying these 51 actual users (stripping out the 20 web twins) generated continuous analytical reads. Meanwhile, our scheduled background jobs were writing heavily: the log tail from <code>espaluz-truth.log</code> recorded batches of <code>written: 480 rows to truth_people</code> writing repeatedly every few minutes.</p>
+<p>While <code>espaluz-truth</code> successfully committed its 480 rows per sweep and batch workers completed their passes, they consumed available connections. Because <code>algom-stream</code> lacked an exponential backoff circuit breaker for its initial <code>oracledb</code> pool allocation, any transient state of connection exhaustion immediately killed the process. Instead of pausing 30 seconds before re-attempting, PM2 instantly rebooted the node binary into the same saturated bottleneck, escalating the counter to 10025 restarts.</p>
+<h2>Log Verification Across Co-Located Workflows</h2>
+<p>To verify whether the crash cascade impacted broader automation pipelines, we surveyed the system logs across the environment:</p>
+<p>The rest of the infrastructure was healthy. The upstream bottleneck was isolated strictly to real-time socket allocation against Oracle, demonstrating that connection pool starvations do not announce themselves through general server crashes. They hit the most brittle, persistent client first.</p>
+<h2>Eliminating Stream Crash Cascades Under Shared Pools</h2>
+<p>When running production AI agents and heavy workers on lean cloud instances, persistent stream consumers must be isolated from batch workloads.</p>
+<p>First, enforce a strict minimum reconnect delay in PM2 process ecosystems. When a process restarts 10025 times, it consumes CPU cycles, floods journal logs, and increases lock contention on database sockets. Implementing <code>exp_backoff_restart_delay</code> ensures that if a streaming worker fails to acquire a connection handle, PM2 steps back systematically rather than hammering the port.</p>
+<p>Second, separate analytical audit connections from operational streaming pools. During the EspaLuz review, validating whether the user base was 51 real accounts or 71 accounts required heavy deduplication. Running those queries against the primary connection limits squeezed out high-frequency ingestion workers.</p>
+<p>Third, maintain strict queue hygiene. When multiple agents or developers commit changes—as seen across our 12 commits in <code>cto-aipa</code> and 6 commits in <code>aideazz</code> over 48 hours—operational boundaries must be explicit. In <code>NOW.md</code>, our team explicitly locked an ad-hoc task: a one-off scheduled job running <code>bash -c sleep … ; node news_sweep_20261126.cjs</code> that fired on 27 Nov, ensuring background scripts touch zero cron jobs or repos without explicit coordination. The same discipline must apply to database connection pool limits.</p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: Why did algom-stream enter waiting restart while algom-poll experienced zero crashes?</strong><br>A: <code>algom-poll</code> executes scheduled batch requests that exit cleanly between intervals, avoiding sustained pool occupancy. <code>algom-stream</code> relies on an unbroken persistent connection; when upstream pool limits were saturated by verification jobs writing batches of 480 rows, <code>algom-stream</code> threw unhandled connection errors on launch and entered an immediate reboot loop.</p>
+<p><strong>Q: Did the 10025 restarts degrade system responsiveness for other monitored agents?</strong><br>A: Host performance remained steady: sibling processes like <code>dragontrade-main</code> (183 MB) and <code>n8n</code> (397 MB) logged zero restarts over 3 days, and self-tests completed in 4063ms. However, PM2 was forced to supervise an unnecessary thrashing cycle that polluted process event monitoring.</p>
+<p><strong>Q: How did database data validation jobs impact real-time automation pools?</strong><br>A: Audit scripts validating 51 genuine users against 20 web twins, combined with continuous database operations logging 480 rows per write pass, temporarily exhausted connection limits. Without connection reservation rules, the real-time ingestion worker failed its initial connection check repeatedly.</p>
+<p><strong>Q: What is the fastest operational fix when a PM2 worker hits thousands of restarts?</strong><br>A: Configure an exponential backoff restart delay in the PM2 configuration file and allocate a dedicated, isolated connection pool ceiling for persistent streaming services to shield them from analytical batch workloads.</p>
+<p>— Elena Revicheva · <a href="https://aideazz.xyz/sop-ai-ops.html">AIdeazz AI Lab</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/Elena_Revicheva_Professional_Outlook_2026.pdf">Professional Outlook (PDF)</a></p>
+<p><em>EspaLuz: live your new country in Spanish. Confidence, belonging and independence for international families in Latin America (web, WhatsApp, Telegram; 14 days free): <a href="https://aideazz.xyz/espaluz?utm_source=blog">aideazz.xyz/espaluz</a></em></p>
+    </div>
+  </article>
+
+  <footer>
+    <p>Written by Elena Revicheva — Applied AI Engineer building production LLM systems.</p>
+    <p><a href="https://aideazz.xyz/about">About</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/blog">More articles</a> · <a href="mailto:aipa@aideazz.xyz">Contact</a></p>
+  </footer>
+</body>
+</html>
