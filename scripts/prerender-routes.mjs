@@ -91,7 +91,7 @@ const PORTFOLIO_ARTICLE = `
           <p>When someone asks ChatGPT or Perplexity for what you sell, your business is the answer. Optimized for AI crawlers, answer engines, and LLM retrieval. Start with the <a href="https://aideazz.xyz/api">free AI Visibility Audit</a> — 34 checks, instant score, prioritized fixes. This site scores A+ 100/100 on its own engine.</p>
 
           <h3>4. AI research &amp; due diligence</h3>
-          <p>Need to understand a market, a partner or a risk before you commit money? We research it across several AI engines and live sources, check every number against its original source, and deliver a report and a presentation your board can act on — in under 3 weeks. Latest: a 52-page report built on 259 sources and 118 verified findings, delivered and paid in Nov 2026.</p>
+          <p>Need to understand a market, a partner or a risk before you commit money? We research it across several AI engines and live sources, check every number against its original source, and deliver a report and a presentation your board can act on — in under 3 weeks.</p>
 
           <h3>5. AI brand films &amp; video ads</h3>
           <p>Short promo films and video ads for your business, made with AI for a fraction of a film crew's cost — on our own AI film-making machinery: script, generated shots, voice-over, music and the finished edit. Samples: real estate, yacht charter, island villas, dental tourism. See the <a href="https://atuona.xyz/aifilmstudio">AI Film Studio</a> (9 published films).</p>
