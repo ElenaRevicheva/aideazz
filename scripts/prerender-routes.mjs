@@ -79,16 +79,16 @@ const PORTFOLIO_ARTICLE = `
         </nav>
 
         <section>
-          <h2>What can Elena build for you? Seven services at AIdeazz AI Lab</h2>
+          <h2>What can Elena build for you? Six services at AIdeazz AI Lab</h2>
 
-          <h3>1. WhatsApp &amp; Telegram AI agents with memory</h3>
-          <p>Answer FAQs, qualify leads and book appointments 24/7, bilingual EN/ES, wired into your CRM. Companion-grade: they remember each person's history, tone and progress, the way our own EspaLuz tutor does. Proven in production: EspaLuz has had paying subscribers for 15+ months.</p>
-
-          <h3>2. End-to-end AI automation</h3>
+          <h3>1. End-to-end AI automation</h3>
           <p>Make, n8n, or custom code. One workflow, end to end: trigger → AI → action in your tools — documented so you own it.</p>
 
-          <h3>3. AI search visibility — GEO · AEO · tech SEO</h3>
+          <h3>2. AI search visibility — GEO · AEO · tech SEO</h3>
           <p>When someone asks ChatGPT or Perplexity for what you sell, your business is the answer. Optimized for AI crawlers, answer engines, and LLM retrieval. Start with the <a href="https://aideazz.xyz/api">free AI Visibility Audit</a> — 34 checks, instant score, prioritized fixes. This site scores A+ 100/100 on its own engine.</p>
+
+          <h3>3. WhatsApp &amp; Telegram AI agents with memory</h3>
+          <p>Answer FAQs, qualify leads and book appointments 24/7, bilingual EN/ES, wired into your CRM. They remember each customer's questions, preferences and tone, so the next chat picks up where the last one ended: the same memory that runs our EspaLuz tutor.</p>
 
           <h3>4. AI research &amp; due diligence</h3>
           <p>Need to understand a market, a partner or a risk before you commit money? We research it across several AI engines and live sources, check every number against its original source, and deliver a report and a presentation your board can act on — in under 3 weeks.</p>
@@ -294,9 +294,9 @@ const ROUTES = [
         '@type': 'OfferCatalog',
         name: 'AIdeazz AI Lab services',
         itemListElement: [
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'WhatsApp & Telegram AI agents with memory', description: 'Answer FAQs, qualify leads and book appointments 24/7, bilingual EN/ES, wired into your CRM; companion-grade memory of each person.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'End-to-end AI automation', description: 'Make, n8n, or custom code. One workflow, end to end: trigger → AI → action in your tools.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI search visibility — GEO · AEO · tech SEO', description: 'Optimized for AI crawlers, answer engines, and LLM retrieval. Free instant audit at aideazz.xyz/api.' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'WhatsApp & Telegram AI agents with memory', description: 'Answer FAQs, qualify leads and book appointments 24/7, bilingual EN/ES, wired into your CRM; they remember each customer between chats.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI research & due diligence', description: 'Multi-engine research with every number checked against its source; report and presentation in under 3 weeks.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI brand films & video ads', description: 'Promo films and video ads made on our own AI film-making machinery: script, generated shots, voice-over, music, finished edit.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI reliability & rescue', description: 'Testing against real cases, provider-outage fallbacks, and regression tests handed to you.' } },

@@ -22,14 +22,6 @@ import { Button } from "@/components/ui/button";
  */
 const SERVICES = [
   {
-    icon: MessageCircle,
-    titleKey: "whatIBuild.item1Title",
-    descKey: "whatIBuild.item1Desc",
-    iconColor: "text-purple-300",
-    iconBg: "bg-purple-500/15 border-purple-500/30",
-    cardBg: "bg-purple-600/10 border-purple-500/25",
-  },
-  {
     icon: Zap,
     titleKey: "whatIBuild.item2Title",
     descKey: "whatIBuild.item2Desc",
@@ -44,6 +36,14 @@ const SERVICES = [
     iconColor: "text-emerald-300",
     iconBg: "bg-emerald-500/15 border-emerald-500/30",
     cardBg: "bg-emerald-600/10 border-emerald-500/25",
+  },
+  {
+    icon: MessageCircle,
+    titleKey: "whatIBuild.item1Title",
+    descKey: "whatIBuild.item1Desc",
+    iconColor: "text-purple-300",
+    iconBg: "bg-purple-500/15 border-purple-500/30",
+    cardBg: "bg-purple-600/10 border-purple-500/25",
   },
   {
     icon: Film,
