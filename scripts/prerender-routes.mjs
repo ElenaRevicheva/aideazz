@@ -87,8 +87,8 @@ const PORTFOLIO_ARTICLE = `
           <h3>2. AI search visibility — GEO · AEO · tech SEO</h3>
           <p>When someone asks ChatGPT or Perplexity for what you sell, your business is the answer. Optimized for AI crawlers, answer engines, and LLM retrieval. Start with the <a href="https://aideazz.xyz/api">free AI Visibility Audit</a> — 34 checks, instant score, prioritized fixes. This site scores A+ 100/100 on its own engine.</p>
 
-          <h3>3. WhatsApp &amp; Telegram AI agents: business and personal</h3>
-          <p>For business: answer FAQs, qualify leads and book appointments 24/7, wired into your CRM. For people: companion-grade personal assistants that remember each person's history, mood and progress, like our EspaLuz tutor. Bilingual EN/ES.</p>
+          <h3>3. AI Agents for Business &amp; Everyday Life</h3>
+          <p>Deploy AI agents that do more than chat. For businesses: automate customer conversations, qualify leads, manage bookings and connect workflows to your CRM. For individuals: get a personal AI assistant that knows your context, remembers what matters and helps you get things done. Available on WhatsApp and Telegram.</p>
 
           <h3>4. AI research &amp; due diligence</h3>
           <p>Need to understand a market, a partner or a risk before you commit money? We research it across several AI engines and live sources, check every number against its original source, and deliver a report and a presentation your board can act on — in under 3 weeks.</p>
@@ -296,7 +296,7 @@ const ROUTES = [
         itemListElement: [
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'End-to-end AI automation', description: 'Make, n8n, or custom code. One workflow, end to end: trigger → AI → action in your tools.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI search visibility — GEO · AEO · tech SEO', description: 'Optimized for AI crawlers, answer engines, and LLM retrieval. Free instant audit at aideazz.xyz/api.' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'WhatsApp & Telegram AI agents: business and personal', description: 'Business agents that answer FAQs, qualify leads and book appointments 24/7 in your CRM, and companion-grade personal assistants that remember each person. Bilingual EN/ES.' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Agents for Business & Everyday Life', description: 'AI agents on WhatsApp and Telegram: for businesses they automate customer conversations, qualify leads, manage bookings and connect to your CRM; for individuals, a personal AI assistant that remembers what matters.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI research & due diligence', description: 'Multi-engine research with every number checked against its source; report and presentation in under 3 weeks.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI brand films & video ads', description: 'Promo films and video ads made on our own AI film-making machinery: script, generated shots, voice-over, music, finished edit.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI reliability & rescue', description: 'Testing against real cases, provider-outage fallbacks, and regression tests handed to you.' } },
