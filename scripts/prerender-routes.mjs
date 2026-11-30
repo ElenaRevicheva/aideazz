@@ -81,8 +81,8 @@ const PORTFOLIO_ARTICLE = `
         <section>
           <h2>What can Elena build for you? Seven services at AIdeazz AI Lab</h2>
 
-          <h3>1. WhatsApp &amp; Telegram AI agents</h3>
-          <p>Answer FAQs, qualify leads, and book appointments 24/7 — bilingual EN/ES, wired into your CRM. Proven in production: EspaLuz has had paying subscribers for 15+ months.</p>
+          <h3>1. WhatsApp &amp; Telegram AI agents with memory</h3>
+          <p>Answer FAQs, qualify leads and book appointments 24/7, bilingual EN/ES, wired into your CRM. Companion-grade: they remember each person's history, tone and progress, the way our own EspaLuz tutor does. Proven in production: EspaLuz has had paying subscribers for 15+ months.</p>
 
           <h3>2. End-to-end AI automation</h3>
           <p>Make, n8n, or custom code. One workflow, end to end: trigger → AI → action in your tools — documented so you own it.</p>
@@ -99,8 +99,6 @@ const PORTFOLIO_ARTICLE = `
           <h3>6. AI reliability &amp; rescue</h3>
           <p>Already have AI that gives wrong answers, or breaks when a provider retires a model? Elena tests it against your real cases, adds fallbacks so one outage can't take it down, and hands you the tests — so a bad update is caught by you, not your customers.</p>
 
-          <h3>7. Companion-grade personal AI</h3>
-          <p>Long-term memory and emotional intelligence — from bilingual WhatsApp tutors that remember your journey, to autonomous job-search agents, to AI coaches built for specialized domains.</p>
 
           <p><strong>How to start a project:</strong> email <a href="mailto:aipa@aideazz.xyz">aipa@aideazz.xyz</a>, message <a href="https://wa.me/50761666716">WhatsApp</a>, or <a href="https://calendly.com/elena_revicheva/coffee-chat">book a call</a>. Typical engagement: $3,500–$5,000/month fractional, or $40–$70/hour consulting.</p>
         </section>
@@ -296,13 +294,12 @@ const ROUTES = [
         '@type': 'OfferCatalog',
         name: 'AIdeazz AI Lab services',
         itemListElement: [
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'WhatsApp & Telegram AI agents', description: 'Answer FAQs, qualify leads, and book appointments 24/7 — bilingual EN/ES, wired into your CRM.' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'WhatsApp & Telegram AI agents with memory', description: 'Answer FAQs, qualify leads and book appointments 24/7, bilingual EN/ES, wired into your CRM; companion-grade memory of each person.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'End-to-end AI automation', description: 'Make, n8n, or custom code. One workflow, end to end: trigger → AI → action in your tools.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI search visibility — GEO · AEO · tech SEO', description: 'Optimized for AI crawlers, answer engines, and LLM retrieval. Free instant audit at aideazz.xyz/api.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI research & due diligence', description: 'Multi-engine research with every number checked against its source; report and presentation in under 3 weeks.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI brand films & video ads', description: 'Promo films and video ads made on our own AI film-making machinery: script, generated shots, voice-over, music, finished edit.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI reliability & rescue', description: 'Testing against real cases, provider-outage fallbacks, and regression tests handed to you.' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Companion-grade personal AI', description: 'Long-term memory and emotional intelligence — tutors, job-search agents, domain AI coaches.' } },
         ],
       },
     },

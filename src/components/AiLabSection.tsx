@@ -61,14 +61,6 @@ const SERVICES = [
     iconBg: "bg-amber-500/15 border-amber-500/30",
     cardBg: "bg-amber-600/10 border-amber-500/25",
   },
-  {
-    icon: Gem,
-    titleKey: "whatIBuild.personalTitle",
-    descKey: "whatIBuild.personalDesc",
-    iconColor: "text-purple-200",
-    iconBg: "bg-gradient-to-br from-purple-500/20 to-pink-500/20 border-purple-400/30",
-    cardBg: "bg-gradient-to-r from-purple-600/15 to-pink-600/15 border-purple-400/30",
-  },
 ] as const;
 
 const PROJECT_HREF = "/portfolio#portfolio-inquiry-form";
