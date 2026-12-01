@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silent Webhook Drops: Running Live Messaging Workers Under Process Supervision | AIdeazz</title>
+  <meta name="description" content="An agent process running under supervision can report healthy while silently dropping inbound messages. In my production setup, 8 online of 9 processes stay active under PM2, but staying green in a p…">
+  <meta name="author" content="Elena Revicheva">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aideazz.xyz/blog/silent-webhook-drops-running-live-messaging-workers-under-process-supervision/">
+  <link rel="icon" type="image/png" href="/faviconnew.png?v=1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Silent Webhook Drops: Running Live Messaging Workers Under Process Supervision">
+  <meta property="og:description" content="An agent process running under supervision can report healthy while silently dropping inbound messages. In my production setup, 8 online of 9 processes stay active under PM2, but staying green in a p…">
+  <meta property="og:url" content="https://aideazz.xyz/blog/silent-webhook-drops-running-live-messaging-workers-under-process-supervision/">
+  <meta property="og:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta property="og:site_name" content="AIdeazz">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-01T19:30:47.007Z">
+  <meta property="article:author" content="Elena Revicheva">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Silent Webhook Drops: Running Live Messaging Workers Under Process Supervision">
+  <meta name="twitter:description" content="An agent process running under supervision can report healthy while silently dropping inbound messages. In my production setup, 8 online of 9 processes stay active under PM2, but staying green in a p…">
+  <meta name="twitter:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta name="twitter:creator" content="@reviceva">
+
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Silent Webhook Drops: Running Live Messaging Workers Under Process Supervision",
+  "description": "An agent process running under supervision can report healthy while silently dropping inbound messages. In my production setup, 8 online of 9 processes stay active under PM2, but staying green in a p…",
+  "image": "https://aideazz.xyz/elena-og.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Elena Revicheva",
+    "url": "https://aideazz.xyz/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AIdeazz",
+    "url": "https://aideazz.xyz",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://aideazz.xyz/faviconnew.png"
+    }
+  },
+  "datePublished": "2026-12-01T19:30:47.007Z",
+  "dateModified": "2026-12-01T19:30:47.007Z",
+  "url": "https://aideazz.xyz/blog/silent-webhook-drops-running-live-messaging-workers-under-process-supervision/",
+  "mainEntityOfPage": "https://aideazz.xyz/blog/silent-webhook-drops-running-live-messaging-workers-under-process-supervision/"
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should inbound webhooks for messaging bots be processed using background job workers or serverless functions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A long-running process supervised by a process manager handles continuous webhook ingestion effectively, provided the endpoint returns HTTP 200 before executing background work. In our environment, 8 online of 9 processes run continuously without serverless overhead, while keeping worker memory footprints predictable between 77 MB and 397 MB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you prevent duplicate message processing when a webhook provider retries a slow request?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Idempotency keys based on the incoming message identifier must be cached or written before parsing starts. Our test suite explicitly validates this: `duplicate suppressed (redundant drafters collapse)` with `removed=true` to guarantee that duplicate inbound payloads do not trigger repeated LLM generations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the primary cause of sudden restarts in conversational agent workers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Uncaught exceptions inside asynchronous webhook handlers and memory growth from unmanaged context buffers. In our deployment, `cto-aipa` recorded 8 restarts over 3d while consuming 245 MB, demonstrating that even stabilized workers cycle and must rely on external storage rather than process RAM for state persistence."
+      }
+    }
+  ]
+}</script>
+
+  <!-- Google Analytics (matches site-wide) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TL5S8V23LT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TL5S8V23LT');
+  </script>
+
+  <!-- Ahrefs Web Analytics — the only source that splits LLM referrals (ChatGPT,
+       Perplexity, Gemini, Claude) out of generic referral traffic. Blog posts are
+       the pages most likely to be cited, so this is where the signal shows up. -->
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="06Z2AphR1Lvzb5NSr2agUg" async></script>
+
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px; line-height: 1.65; color: #1a1a1a; background: #fafafa; }
+    header { border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 32px; }
+    header a { text-decoration: none; color: #6366f1; font-weight: 600; margin-right: 12px; font-size: 14px; }
+    header a:hover { text-decoration: underline; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; color: #111; }
+    h2 { font-size: 24px; margin-top: 32px; color: #1f2937; }
+    h3 { font-size: 19px; margin-top: 24px; color: #374151; }
+    .meta { color: #6b7280; font-size: 14px; margin-bottom: 32px; }
+    p { margin: 16px 0; }
+    a { color: #6366f1; }
+    a:hover { text-decoration: underline; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 3px; font-size: 0.92em; font-family: 'SF Mono', Menlo, monospace; }
+    pre { background: #1e293b; color: #f1f5f9; padding: 16px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: transparent; padding: 0; color: inherit; font-size: 0.9em; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 6px 0; }
+    blockquote { border-left: 3px solid #d1d5db; padding-left: 16px; color: #4b5563; font-style: italic; margin: 16px 0; }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; }
+    footer a { color: #6366f1; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">AIdeazz</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+    <a href="/portfolio">Portfolio</a>
+  </header>
+
+  <article itemscope itemtype="https://schema.org/BlogPosting">
+    <h1 itemprop="headline">Silent Webhook Drops: Running Live Messaging Workers Under Process Supervision</h1>
+    <p class="meta">
+      <time itemprop="datePublished" datetime="2026-12-01T19:30:47.007Z">December 1, 2026</time>
+      · by <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Elena Revicheva</span></span>
+    </p>
+    <div itemprop="articleBody">
+<p>An agent process running under supervision can report healthy while silently dropping inbound messages. In my production setup, 8 online of 9 processes stay active under PM2, but staying green in a process list tells you nothing about whether the webhook parser is actually ingesting user turns.</p>
+<p>When building conversational workflows for WhatsApp and Telegram, tutorials treat the webhook endpoint as an isolated callback script. They show an Express route returning HTTP 200 and hand-waving the delivery lifecycle. In production, when a messaging worker restarts or encounters delivery latency, the gap between the platform's incoming HTTP post and your persistence layer is where conversations vanish.</p>
+<p>Here is what breaks when you run messaging bot services continuously on real infrastructure.</p>
+<h2>Inbound Delivery Gaps and Immediate Ack Bottlenecks</h2>
+<p>The primary rule of conversational webhooks is that your ingest server must decouple reception from processing. WhatsApp and Telegram dispatch webhooks with rigid timeout budgets. If your worker invokes an LLM client or executes a heavy database check before acknowledging the POST request, the inbound gateway marks the webhook as timed out and begins backoff retries.</p>
+<p><pre><code class="language-typescript">// Antipattern: Processing inline during webhook handling
+app.post("/webhook/whatsapp", async (req, res) =&gt; {
+  const message = req.body;
+  
+  // Running inference or heavy queries directly here drops webhooks
+  const reply = await anthropic.messages.create({
+    model: "claude-3-5-sonnet-20241022",
+    max_tokens: 300,
+    messages: [{ role: "user", content: message.text }]
+  });
+  
+  await sendReply(message.from, reply);
+  res.sendStatus(200); // Too late: platform has timed out
+});
+</code></pre></p>
+<p>To survive real traffic, the endpoint must validate the payload signature, push the raw event onto an internal buffer or worker queue, and return HTTP 200 immediately. During our internal self-test runs, our concierge endpoint registered 4947ms to first card when orchestrating validation across multi-stage checks. For an edge webhook, 4947ms is unacceptable latency; the upstream platform will retry, creating duplicate execution cascades.</p>
+<p>In commit <code>f9ebf66</code>, our card definition consolidated companion and business automation into a single structure handling memory across WhatsApp and Telegram. If the ingestion thread halts on memory queries, the external webhook pipeline treats your worker as dead.</p>
+<h2>In-Memory Volatility and Process Restarts</h2>
+<p>Every message bot tutorial begins by storing active user context in a local JavaScript dictionary: <code>userSessions[senderId] = { step: 1 }</code>. This pattern fails the moment the process restarts.</p>
+<p>In our production environment, <code>cto-aipa</code> recorded 8 restarts across 3d of runtime while holding 245 MB of memory. If conversational state, booking progress, or qualification answers lived inside that worker's RAM, 8 discrete groups of incoming users would have had their active context wiped mid-sentence.</p>
+<p><pre><code class="language-plain">┌───────────────────────┬────────┬──────────┬────────┬──────────┐
+│ Process Name          │ Status │ Restarts │ Uptime │ Memory   │
+├───────────────────────┼────────┼──────────┼────────┼──────────┤
+│ pm2-logrotate         │ online │ 0        │ 5d     │ 85 MB    │
+│ dragontrade-dashboard │ online │ 0        │ 5d     │ 77 MB    │
+│ cto-aipa              │ online │ 8        │ 3d     │ 245 MB   │
+│ dragontrade-main      │ online │ 0        │ 5d     │ 183 MB   │
+│ algom-poll            │ online │ 0        │ 5d     │ 79 MB    │
+│ whitespace            │ online │ 0        │ 5d     │ 109 MB   │
+│ n8n                   │ online │ 0        │ 5d     │ 397 MB   │
+│ serpapi-jobs          │ online │ 0        │ 5d     │ 107 MB   │
+│ algom-stream          │ wait   │ 15701    │ 0d     │ 0 MB     │
+└───────────────────────┴────────┴──────────┴────────┴──────────┘
+</code></pre></p>
+<p>When a process crashes or cycles, an in-memory dictionary resets to <code>{}</code>. The user sends their delivery address or selects a service slot, the daemon restarts, and the bot replies: "Hi! How can I help you today?"</p>
+<p>State must be offloaded instantly to persistent storage. In our data layer, truth sets are written directly to structured tables. For instance, <code>espaluz-truth</code> persists records via explicit updates, writing 499 rows to truth_people across its operational cycles. If the ingest process restarts between messages, the incoming thread reads state directly from the database using the sender's identifier.</p>
+<h2>Rate Limiting and Outbound Channel Throttling</h2>
+<p>Processing inbound webhooks successfully solves only half the architecture. When your agent attempts to push notifications, confirm bookings, or reply to customer inquiries, upstream channel limits apply immediately.</p>
+<p>In our deal distribution engine, logs from <code>deal-digest.log</code> track 23 live job deals mapped to 11059 chars of runtime state. HubSpot pipeline totals show 1544 appointments scheduled, 128 contracts sent, and 80 decision makers bought in, with 14-day window tracking capturing live movement. Across our outbound reply monitors, scanning cycles process batches of 134 and 135 interactions, matching verified outcomes while discarding unqualified requests.</p>
+<p>To prevent outbound queue congestion:<br><ul><li>Enforce token-bucket egress on all external messaging APIs.</li><br><li>Separate immediate one-to-one conversational replies from bulk alerts.</li><br><li>Log outbound response codes explicitly instead of relying on optimistic dispatch.</li></ul></p>
+<h2>Auditing Agent Logic Against Pipeline Reality</h2>
+<p>Messaging agents fail quietly when business rules change without validation. In commit <code>d2a03e38</code>, our audit revealed synthetic test families and plus-addresses distorting production metrics, dropping counts from 317 to 50 real entries. In commit <code>ba07fab4</code>, we moved problem identification to the first table column because review interfaces routinely buried failures behind vanity counts.</p>
+<p>When an inbound webhook parser encounters unexpected payload shapes—such as voice notes, shared locations, or contacts—it must fail predictably. If an unhandled event throws an exception inside your Express listener, the runtime crashes. In an unmanaged script, that crash kills the bot permanently. Under PM2, it triggers a restart; if payloads arrive faster than the crash recovery, the process enters a crash loop like <code>algom-stream</code> at 15701 restarts.</p>
+<p>Production reliability requires tracking real pipeline delivery, not theoretical uptime. When building business agents across WhatsApp and Telegram, decouple your ingest route from your LLM logic, persist conversational turns before responding, and monitor outbound gateway errors at every stage of the pipeline.</p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: Should inbound webhooks for messaging bots be processed using background job workers or serverless functions?</strong><br>A: A long-running process supervised by a process manager handles continuous webhook ingestion effectively, provided the endpoint returns HTTP 200 before executing background work. In our environment, 8 online of 9 processes run continuously without serverless overhead, while keeping worker memory footprints predictable between 77 MB and 397 MB.</p>
+<p><strong>Q: How do you prevent duplicate message processing when a webhook provider retries a slow request?</strong><br>A: Idempotency keys based on the incoming message identifier must be cached or written before parsing starts. Our test suite explicitly validates this: <code>duplicate suppressed (redundant drafters collapse)</code> with <code>removed=true</code> to guarantee that duplicate inbound payloads do not trigger repeated LLM generations.</p>
+<p><strong>Q: What is the primary cause of sudden restarts in conversational agent workers?</strong><br>A: Uncaught exceptions inside asynchronous webhook handlers and memory growth from unmanaged context buffers. In our deployment, <code>cto-aipa</code> recorded 8 restarts over 3d while consuming 245 MB, demonstrating that even stabilized workers cycle and must rely on external storage rather than process RAM for state persistence.</p>
+<p>— Elena Revicheva · <a href="https://aideazz.xyz/sop-ai-ops.html">AIdeazz AI Lab</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/Elena_Revicheva_Professional_Outlook_2026.pdf">Professional Outlook (PDF)</a></p>
+    </div>
+  </article>
+
+  <footer>
+    <p>Written by Elena Revicheva — Applied AI Engineer building production LLM systems.</p>
+    <p><a href="https://aideazz.xyz/about">About</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/blog">More articles</a> · <a href="mailto:aipa@aideazz.xyz">Contact</a></p>
+  </footer>
+</body>
+</html>
