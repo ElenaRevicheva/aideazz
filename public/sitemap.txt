@@ -38,6 +38,7 @@ https://aideazz.xyz/geo-manifest.json
 https://aideazz.xyz/humans.txt
 https://aideazz.xyz/CITATION.cff
 https://aideazz.xyz/robots.txt
+https://aideazz.xyz/blog/diagnosing-the-deal-pipeline-velocity-gap-hubspot-vs-qualified-deals/
 https://aideazz.xyz/blog/silent-webhook-drops-running-live-messaging-workers-under-process-supervision/
 https://aideazz.xyz/blog/github-token-expiration-monitoring-production-automation-across-real-pm2-pipelines/
 https://aideazz.xyz/blog/diagnosing-the-algom-stream-restart-cascade-and-oracle-dependency-in-production/
