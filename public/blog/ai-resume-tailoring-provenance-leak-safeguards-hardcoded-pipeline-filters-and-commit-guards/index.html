@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Tailoring Provenance Leak Safeguards: Hardcoded Pipeline Filters and Commit Guards | AIdeazz</title>
+  <meta name="description" content="Commit 46167a57 stopped the builder from printing a provenance footnote on a resume sent to an outbound target named Firstwork. Commit 6391456c went one step further: a document carrying how-it-was-m…">
+  <meta name="author" content="Elena Revicheva">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aideazz.xyz/blog/ai-resume-tailoring-provenance-leak-safeguards-hardcoded-pipeline-filters-and-commit-guards/">
+  <link rel="icon" type="image/png" href="/faviconnew.png?v=1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI Resume Tailoring Provenance Leak Safeguards: Hardcoded Pipeline Filters and Commit Guards">
+  <meta property="og:description" content="Commit 46167a57 stopped the builder from printing a provenance footnote on a resume sent to an outbound target named Firstwork. Commit 6391456c went one step further: a document carrying how-it-was-m…">
+  <meta property="og:url" content="https://aideazz.xyz/blog/ai-resume-tailoring-provenance-leak-safeguards-hardcoded-pipeline-filters-and-commit-guards/">
+  <meta property="og:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta property="og:site_name" content="AIdeazz">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-03T19:30:21.194Z">
+  <meta property="article:author" content="Elena Revicheva">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Resume Tailoring Provenance Leak Safeguards: Hardcoded Pipeline Filters and Commit Guards">
+  <meta name="twitter:description" content="Commit 46167a57 stopped the builder from printing a provenance footnote on a resume sent to an outbound target named Firstwork. Commit 6391456c went one step further: a document carrying how-it-was-m…">
+  <meta name="twitter:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta name="twitter:creator" content="@reviceva">
+
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "AI Resume Tailoring Provenance Leak Safeguards: Hardcoded Pipeline Filters and Commit Guards",
+  "description": "Commit 46167a57 stopped the builder from printing a provenance footnote on a resume sent to an outbound target named Firstwork. Commit 6391456c went one step further: a document carrying how-it-was-m…",
+  "image": "https://aideazz.xyz/elena-og.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Elena Revicheva",
+    "url": "https://aideazz.xyz/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AIdeazz",
+    "url": "https://aideazz.xyz",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://aideazz.xyz/faviconnew.png"
+    }
+  },
+  "datePublished": "2026-12-03T19:30:21.194Z",
+  "dateModified": "2026-12-03T19:30:21.194Z",
+  "url": "https://aideazz.xyz/blog/ai-resume-tailoring-provenance-leak-safeguards-hardcoded-pipeline-filters-and-commit-guards/",
+  "mainEntityOfPage": "https://aideazz.xyz/blog/ai-resume-tailoring-provenance-leak-safeguards-hardcoded-pipeline-filters-and-commit-guards/"
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why not use prompt instructions to prevent the model from printing generation metadata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LLMs frequently ignore negative constraints when context lengths expand or system instructions conflict. Enforcing a hardcoded string inspection pass in code (as done in commit 6391456c) guarantees that any document containing internal build notes is blocked before rendering."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when an audit check rejects too many generated lines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In `apply-kit-audit.log`, when too few lines survived internal relevance checks, the PDF remained unshaped and `apply-queue.log` reported `sunk by kit verdict: 16`. The kit fails closed rather than delivering a hollow or broken document."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you verify that outbound notification pipes are operational before sending?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A self-test harness executes against the delivery worker. As measured in `concierge-selftest.log`, 5 automated checks ran and passed in 4485 ms, verifying Telegram card creation, message deletion, and duplicate collapse before production dispatch resumed."
+      }
+    }
+  ]
+}</script>
+
+  <!-- Google Analytics (matches site-wide) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TL5S8V23LT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TL5S8V23LT');
+  </script>
+
+  <!-- Ahrefs Web Analytics — the only source that splits LLM referrals (ChatGPT,
+       Perplexity, Gemini, Claude) out of generic referral traffic. Blog posts are
+       the pages most likely to be cited, so this is where the signal shows up. -->
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="06Z2AphR1Lvzb5NSr2agUg" async></script>
+
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px; line-height: 1.65; color: #1a1a1a; background: #fafafa; }
+    header { border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 32px; }
+    header a { text-decoration: none; color: #6366f1; font-weight: 600; margin-right: 12px; font-size: 14px; }
+    header a:hover { text-decoration: underline; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; color: #111; }
+    h2 { font-size: 24px; margin-top: 32px; color: #1f2937; }
+    h3 { font-size: 19px; margin-top: 24px; color: #374151; }
+    .meta { color: #6b7280; font-size: 14px; margin-bottom: 32px; }
+    p { margin: 16px 0; }
+    a { color: #6366f1; }
+    a:hover { text-decoration: underline; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 3px; font-size: 0.92em; font-family: 'SF Mono', Menlo, monospace; }
+    pre { background: #1e293b; color: #f1f5f9; padding: 16px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: transparent; padding: 0; color: inherit; font-size: 0.9em; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 6px 0; }
+    blockquote { border-left: 3px solid #d1d5db; padding-left: 16px; color: #4b5563; font-style: italic; margin: 16px 0; }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; }
+    footer a { color: #6366f1; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">AIdeazz</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+    <a href="/portfolio">Portfolio</a>
+  </header>
+
+  <article itemscope itemtype="https://schema.org/BlogPosting">
+    <h1 itemprop="headline">AI Resume Tailoring Provenance Leak Safeguards: Hardcoded Pipeline Filters and Commit Guards</h1>
+    <p class="meta">
+      <time itemprop="datePublished" datetime="2026-12-03T19:30:21.194Z">December 3, 2026</time>
+      · by <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Elena Revicheva</span></span>
+    </p>
+    <div itemprop="articleBody">
+<p>Commit 46167a57 stopped the builder from printing a provenance footnote on a resume sent to an outbound target named Firstwork. Commit 6391456c went one step further: a document carrying how-it-was-made text can no longer compile at all. When an automated build pipeline generates tailored documents, the primary failure mode is not bad syntax; it is leaking the internal engineering scaffold directly onto outbound production artifacts.</p>
+<p>Job boards, enterprise application forms, and applicant tracking systems parse internal artifact footprints immediately. When an automated system tailors a resume, any remaining diagnostic marker, internal rationale, or generation footprint identifies the document as synthetic scrap. If you run pipelines that touch outbound applications, you need strict AI resume tailoring provenance leak safeguards enforced directly in your codebase.</p>
+<h2>The Leaked Footnote Problem in Tailored Outputs</h2>
+<p>Outbound job generation pipelines often leave generation traces. In <code>cto-aipa</code>, our custom builder drafted resumes tailored to incoming job listings pulled via <code>serpapi-jobs</code>. The builder initially retained technical metadata explaining why specific sections were included. Commit 46167a57 caught this directly in production during a run for an application: the tailored document had appended a provenance footnote explaining the document construction logic.</p>
+<p>Leaving a trace of how a resume was built destroys the application's credibility before a human ever reads it. The fix was commit 6391456c, which introduced an explicit builder guard: any resume containing internal tailoring justification or generation commentary fails the build immediately.</p>
+<p>Rather than trusting prompt instructions to tell the LLM to omit its self-reflection, the compiler checks the parsed payload. If generation breadcrumbs slip through, the build halts.</p>
+<h2>Pre-Send Audit Rejections and Log Inspection</h2>
+<p>Catching internal commentary before an artifact leaves the machine requires active log inspection. In <code>apply-kit-audit.log</code>, our verification caught a resume that was tailored but rejected from delivery:</p>
+<p><code>CV_Elena_Revicheva_Health_Hue_Digital_Senior_AI_Automation_Platform_Architect.pdf (tailored — not shaped: too few lines survived the review: b-crm-stages-and-audit (Shows CRM-internal workflow/auditing; does not show bridging CRM t; b-approved-send-fail-closed (Describes CRM/outreach sending and safeguards but</code></p>
+<p>The line review discarded the draft because the internal bullet points focused on CRM stages rather than candidate capabilities required by the job listing. The pipeline audit marked it fail-closed:<br><ul><li><code>apply-queue.log</code> recorded <code>sunk by kit verdict: 16</code>.</li><br><li>16 potential applications were rejected outright instead of emitting suspect artifacts.</li><br><li>Only 2 new verified items cleared the filters and were sent to Telegram for operator dispatch.</li></ul></p>
+<p>When building document pipelines, you must enforce fail-closed logic. If a generated PDF contains internal audit explanations, or if the review removes too many weak lines leaving an unbalanced profile, the pipeline sinks the kit.</p>
+<h2>State Machines Across HubSpot and Git Commits</h2>
+<p>Our application deal flow is tracked across PM2 workers and CRM stages. In <code>deal-digest.log</code>, the system tracks 24 live job deals. HubSpot logs show:<br><ul><li>20 deals at <code>qualifiedtobuy</code></li><br><li>0 deals at <code>presentationscheduled</code></li><br><li>1 deal at <code>decisionmakerboughtin</code></li><br><li>0 deals at <code>contractsent</code></li><br><li>3 deals at <code>appointmentscheduled</code></li></ul></p>
+<p>Across all tracked pipeline history in HubSpot, historical totals stand at 20 in qualified to buy, 81 in decision maker bought in, 128 in contract sent, and 1546 in appointment scheduled. When an application moves from drafted to dispatched, deal states must synchronize reliably.</p>
+<p>Commit 95e7fee2 adjusted this behavior in <code>/ops</code>: a hiring deal marked Sent in HubSpot becomes done, not skipped. Meanwhile, commit 18455aab established that Elena leaves the 3 old hand-built CVs as they are, ensuring static reference baselines remain clean while dynamic tailoring runs iterate.</p>
+<p>In <code>cto-aipa</code>, 12 commits were deployed over the last 48 hours. Version 16 of the review interface mapped 8 products, 7 helpers, and 25 parts (commit f18c0fd3). Commit f692321a upgraded the review workspace to Version 17 with a 4-question brief, progress line, and lane box where every statement takes notes.</p>
+<h2>Supervising the Workers That Run Tailoring</h2>
+<p>Automated resume tailoring is not an isolated script. It is an ensemble of microservices operating on Oracle Cloud Infrastructure, overseen by PM2. Currently, 8 of 9 supervised processes are online:<br><ul><li><code>pm2-logrotate</code> (online, 78 MB)</li><br><li><code>dragontrade-dashboard</code> (online, 80 MB)</li><br><li><code>cto-aipa</code> (online, 220 MB)</li><br><li><code>dragontrade-main</code> (online, 181 MB)</li><br><li><code>algom-poll</code> (online, 78 MB)</li><br><li><code>whitespace</code> (online, 98 MB)</li><br><li><code>n8n</code> (online, 393 MB)</li><br><li><code>serpapi-jobs</code> (online, 105 MB)</li><br><li><code>algom-stream</code> (waiting restart, 1583 restarts)</li></ul></p>
+<p>The worker handling lead generation and search listings, <code>serpapi-jobs</code>, consumes 105 MB of RAM, feeding potential roles into staging logs. When downstream IMAP triage runs, <code>followup-radar.log</code> tracks mailbox statuses:<br><ul><li>746 inbox messages against 5 sent over the last 45 days on Gmail, later updating to 773 inbox messages against 5 sent.</li><br><li>121 inbox messages against 9 sent over 45 days on Zoho.</li></ul></p>
+<p>Meanwhile, <code>reply-radar.log</code> scanned 196 inbound records for job application responses, finding 0 automated CRM matches. Outbound communication safety requires that self-test suites run before jobs dispatch. In <code>concierge-selftest.log</code>, our test verified Telegram card delivery and suppression (<code>duplicate suppressed</code>), passing 5 checks in 4485 ms.</p>
+<h2>Enforcing Structural Safeguards</h2>
+<p>Automated document generation requires multi-layer sanitization:<br>1. Hardcoded string matching on raw text layers prior to document compilation to intercept words like "rationale", "tailoring", or system prompt quotes.<br>2. AST or layout validation to ensure generation footprints and metadata watermarks are stripped before serialization.<br>3. Fail-closed queues where audit verdicts dump invalid artifacts into an unbuilt status, just as <code>apply-queue.log</code> dropped 16 suspect kits.</p>
+<p>When an automated builder emits text, assume it will attempt to explain itself on the page. If your code does not fail the build when that happens, your application hits the recruiter with generation footnotes attached.</p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: Why not use prompt instructions to prevent the model from printing generation metadata?</strong><br>A: LLMs frequently ignore negative constraints when context lengths expand or system instructions conflict. Enforcing a hardcoded string inspection pass in code (as done in commit 6391456c) guarantees that any document containing internal build notes is blocked before rendering.</p>
+<p><strong>Q: What happens when an audit check rejects too many generated lines?</strong><br>A: In <code>apply-kit-audit.log</code>, when too few lines survived internal relevance checks, the PDF remained unshaped and <code>apply-queue.log</code> reported <code>sunk by kit verdict: 16</code>. The kit fails closed rather than delivering a hollow or broken document.</p>
+<p><strong>Q: How do you verify that outbound notification pipes are operational before sending?</strong><br>A: A self-test harness executes against the delivery worker. As measured in <code>concierge-selftest.log</code>, 5 automated checks ran and passed in 4485 ms, verifying Telegram card creation, message deletion, and duplicate collapse before production dispatch resumed.</p>
+<p>— Elena Revicheva · <a href="https://aideazz.xyz/sop-ai-ops.html">AIdeazz AI Lab</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/Elena_Revicheva_Professional_Outlook_2026.pdf">Professional Outlook (PDF)</a></p>
+    </div>
+  </article>
+
+  <footer>
+    <p>Written by Elena Revicheva — Applied AI Engineer building production LLM systems.</p>
+    <p><a href="https://aideazz.xyz/about">About</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/blog">More articles</a> · <a href="mailto:aipa@aideazz.xyz">Contact</a></p>
+  </footer>
+</body>
+</html>
