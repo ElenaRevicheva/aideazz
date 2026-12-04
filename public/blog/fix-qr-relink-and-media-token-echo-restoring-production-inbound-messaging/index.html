@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix QR Relink and Media Token Echo: Restoring Production Inbound Messaging | AIdeazz</title>
+  <meta name="description" content="PrepClaw WhatsApp inbound died after hitting HTTP 503 and 405 status codes, leaving the gateway silent since 25 Nov. When an inbound messaging agent loses its upstream socket session, it fails silent…">
+  <meta name="author" content="Elena Revicheva">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aideazz.xyz/blog/fix-qr-relink-and-media-token-echo-restoring-production-inbound-messaging/">
+  <link rel="icon" type="image/png" href="/faviconnew.png?v=1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fix QR Relink and Media Token Echo: Restoring Production Inbound Messaging">
+  <meta property="og:description" content="PrepClaw WhatsApp inbound died after hitting HTTP 503 and 405 status codes, leaving the gateway silent since 25 Nov. When an inbound messaging agent loses its upstream socket session, it fails silent…">
+  <meta property="og:url" content="https://aideazz.xyz/blog/fix-qr-relink-and-media-token-echo-restoring-production-inbound-messaging/">
+  <meta property="og:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta property="og:site_name" content="AIdeazz">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-04T19:30:25.174Z">
+  <meta property="article:author" content="Elena Revicheva">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fix QR Relink and Media Token Echo: Restoring Production Inbound Messaging">
+  <meta name="twitter:description" content="PrepClaw WhatsApp inbound died after hitting HTTP 503 and 405 status codes, leaving the gateway silent since 25 Nov. When an inbound messaging agent loses its upstream socket session, it fails silent…">
+  <meta name="twitter:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta name="twitter:creator" content="@reviceva">
+
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Fix QR Relink and Media Token Echo: Restoring Production Inbound Messaging",
+  "description": "PrepClaw WhatsApp inbound died after hitting HTTP 503 and 405 status codes, leaving the gateway silent since 25 Nov. When an inbound messaging agent loses its upstream socket session, it fails silent…",
+  "image": "https://aideazz.xyz/elena-og.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Elena Revicheva",
+    "url": "https://aideazz.xyz/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AIdeazz",
+    "url": "https://aideazz.xyz",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://aideazz.xyz/faviconnew.png"
+    }
+  },
+  "datePublished": "2026-12-04T19:30:25.174Z",
+  "dateModified": "2026-12-04T19:30:25.174Z",
+  "url": "https://aideazz.xyz/blog/fix-qr-relink-and-media-token-echo-restoring-production-inbound-messaging/",
+  "mainEntityOfPage": "https://aideazz.xyz/blog/fix-qr-relink-and-media-token-echo-restoring-production-inbound-messaging/"
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why did the messaging gateway fail to recover automatically after receiving HTTP 503 and 405?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The gateway software treated the 503 service drop and subsequent 405 response as application-level endpoint errors rather than fatal socket drops. Because the process remained active without crashing, PM2 never triggered a restart, leaving the pairing state invalidated in memory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the media token echo defect occur in downstream agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When an inbound message includes an attachment, the gateway inserts an internal tracking token (such as a media reference pointer) into the raw message payload. If the string parser does not isolate internal tokens from user text before feeding the conversation buffer, the agent interprets the token as prompt text and echoes it back in its reply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What watchdog mechanism prevents silent inbound gateway drops?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A watchdog must run independent synthetic round-trip probes at fixed intervals rather than merely checking PM2 status. If an inbound heartbeat probe fails to return within an expected window, the watchdog can alert the operator immediately or automatically cycle the worker to initiate re-linking."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Did the QR re-link require clearing all local agent databases?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The re-link only invalidates the upstream session authentication tokens. Local business logic, message histories, and downstream queue records remain intact; only the transport session credentials are regenerated."
+      }
+    }
+  ]
+}</script>
+
+  <!-- Google Analytics (matches site-wide) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TL5S8V23LT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TL5S8V23LT');
+  </script>
+
+  <!-- Ahrefs Web Analytics — the only source that splits LLM referrals (ChatGPT,
+       Perplexity, Gemini, Claude) out of generic referral traffic. Blog posts are
+       the pages most likely to be cited, so this is where the signal shows up. -->
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="06Z2AphR1Lvzb5NSr2agUg" async></script>
+
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px; line-height: 1.65; color: #1a1a1a; background: #fafafa; }
+    header { border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 32px; }
+    header a { text-decoration: none; color: #6366f1; font-weight: 600; margin-right: 12px; font-size: 14px; }
+    header a:hover { text-decoration: underline; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; color: #111; }
+    h2 { font-size: 24px; margin-top: 32px; color: #1f2937; }
+    h3 { font-size: 19px; margin-top: 24px; color: #374151; }
+    .meta { color: #6b7280; font-size: 14px; margin-bottom: 32px; }
+    p { margin: 16px 0; }
+    a { color: #6366f1; }
+    a:hover { text-decoration: underline; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 3px; font-size: 0.92em; font-family: 'SF Mono', Menlo, monospace; }
+    pre { background: #1e293b; color: #f1f5f9; padding: 16px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: transparent; padding: 0; color: inherit; font-size: 0.9em; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 6px 0; }
+    blockquote { border-left: 3px solid #d1d5db; padding-left: 16px; color: #4b5563; font-style: italic; margin: 16px 0; }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; }
+    footer a { color: #6366f1; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">AIdeazz</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+    <a href="/portfolio">Portfolio</a>
+  </header>
+
+  <article itemscope itemtype="https://schema.org/BlogPosting">
+    <h1 itemprop="headline">Fix QR Relink and Media Token Echo: Restoring Production Inbound Messaging</h1>
+    <p class="meta">
+      <time itemprop="datePublished" datetime="2026-12-04T19:30:25.174Z">December 4, 2026</time>
+      · by <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Elena Revicheva</span></span>
+    </p>
+    <div itemprop="articleBody">
+<p>PrepClaw WhatsApp inbound died after hitting HTTP 503 and 405 status codes, leaving the gateway silent since 25 Nov. When an inbound messaging agent loses its upstream socket session, it fails silently while downstream consumers keep running without errors. Restoring the pipeline required an active gateway restart, an explicit QR session re-link, and patching a token parsing defect where media placeholders echoed back into conversation threads.</p>
+<p>Here is the exact breakdown of how we diagnosed the outage, handled session re-authentication, and resolved the token echo failure in production.</p>
+<h2>Diagnosing Gateway Stalls After HTTP 503 and 405 Errors</h2>
+<p>A messaging gateway can appear healthy to process monitors even when inbound event streams are dead. Under PM2, our supervising layer maintained 8 online of 9 processes. Specialized workers like <code>dragontrade-main</code> held steady at 180 MB, while lightweight workers like <code>algom-poll</code> consumed 78 MB and <code>dragontrade-dashboard</code> stayed at 82 MB. The gateway process reported an active process ID, but upstream session handshakes had failed completely.</p>
+<p>The failure originated when the provider returned HTTP 503 (Service Unavailable) followed by HTTP 405 (Method Not Allowed). The socket dropped, but the application layer never executed a clean reconnect. Instead, the session state became invalid while the gateway process sat idle. When an inbound hook receives a 503, standard retry logic often hammers the endpoint until it triggers upstream blocking or protocol downgrades, resulting in 405 errors on endpoints expecting specific socket registration methods.</p>
+<p>Without an automated health check actively pinging conversational round-trips, the service remained disconnected. In our git log commit <code>9130a841</code>, the issue was documented: inbound had been dead since 25 Nov. A full process restart was required to clear the corrupted session cache before any re-linking could begin.</p>
+<h2>Session Re-Authentication: Executing the QR Re-link</h2>
+<p>Restarting the gateway software is only half the battle when dealing with encrypted messaging protocols. Once the internal socket credentials invalidate upstream, the gateway cannot auto-resume without re-pairing. To fix QR relink and media token echo, the operator must re-establish identity trust.</p>
+<p>The repair workflow followed strict operational steps:</p>
+<p>1. Terminate the stale gateway worker to release locks on local credential stores.<br>2. Initialize the gateway in pairing mode to generate a clean pairing handshake.<br>3. Render the pairing QR string directly to the administrative operator interface.<br>4. Scan the authentication QR using the primary device to exchange new session keys.<br>5. Execute a verified test message to ensure the socket registers two-way traffic.</p>
+<p>In commit <code>79bf1eb6</code>, inbound flow was confirmed restored after the QR re-link was completed. A basic test send verified that the gateway accepted outbound packets and routed incoming messages to the message handler. However, clearing the authentication bottleneck immediately surfaced a logic flaw inside the message ingestion parser: raw media tokens were echoing directly back to the sender.</p>
+<h2>Eliminating the Media Token Echo Loop</h2>
+<p>When a user transmits an image, audio file, or document across an encrypted channel, the gateway parses the payload into structured metadata alongside an internal media token identifier. This token serves as a reference pointer for asynchronous asset download workers.</p>
+<p>The parser contained an unhandled edge case: when incoming text bodies arrived alongside media attachments, the agent's ingestion filter extracted the internal <code>MEDIA</code> token placeholder directly into the downstream conversational context buffer.</p>
+<p>Instead of recognizing the token as an internal reference tag, the dispatch engine treated the literal string as assistant context. When generating automated responses, the pipeline reflected the token identifier directly back into the live chat thread. If an incoming message contained media without descriptive text, the agent simply echoed the media pointer to the customer.</p>
+<p>The fix required three structural code changes:</p>
+<ul><li><strong>Strict Token Stripping:</strong> Inbound text filters now inspect incoming payloads for internal media tags and strip them from user-visible prompt construction.</li>
+<li><strong>Attachment Separation:</strong> Downstream consumers receive binary identifiers through an isolated metadata dictionary rather than within the conversation transcript array.</li>
+<li><strong>Fail-Closed Text Validation:</strong> If an inbound transmission contains only media assets without contextual text, the message parser bypasses the generative drafting engine entirely until media ingestion finishes.</li></ul>
+<p>Once deployed, commit <code>79bf1eb6</code> resolved the echo defect. Inbound payloads now parse cleanly into storage, and downstream drafting nodes receive only sanitized conversational strings.</p>
+<h2>Supervised Agent Architecture and Process Health</h2>
+<p>Production stability requires monitoring background infrastructure continuously. Our runtime environment executes under strict memory and restart budgets. The supervisory layer actively manages background workers across distinct operational domains:</p>
+<ul><li><code>cto-aipa</code>: Core coordination agent running at 202 MB across 2 restarts.</li>
+<li><code>n8n</code>: Workflow integration platform holding 398 MB memory usage.</li>
+<li><code>whitespace</code>: Operational utility running clean at 97 MB.</li>
+<li><code>serpapi-jobs</code>: Polling worker operating at 107 MB.</li>
+<li><code>pm2-logrotate</code>: Maintenance agent maintaining a 79 MB profile with 0 restarts.</li></ul>
+<p>While 8 workers ran without issue, <code>algom-stream</code> displayed 1514 restarts, remaining in a waiting restart state. This stark contrast illustrates why process-level uptime is an incomplete metric: a process can restart 1514 times or hold an active socket while dropping all practical utility.</p>
+<p>Upstream integration limits also require defensive handling. In <code>hs-watch-manual-emails.log</code>, automated synchronization pipelines encountered HTTP 429 rate limits:</p>
+<p><pre><code class="language-text">GET /crm/v3/objects/deals/[id]?properties=dealname,dealstage → 429: 
+{"status":"error","message":"You have reached your ten_secondly_rolling limit.","errorType":"RATE_LIMIT","correlationId":"01a24270-a8b4-7508-9914-532487b328ac","policyName":"TEN_SECONDLY_ROLLING","groupName":"publicapi:private_app-api-calls-ten-secondly:39045903:51409153"}
+</code></pre></p>
+<p>When API calls bump against provider constraints, automated agents must back off cleanly rather than compound server errors. In our deal pipeline, 102 deals sit at contractsent stage ("They replied"), with 1 deal at closedwon and 21 deals at qualifiedtobuy. Maintaining visibility across CRM records, customer channels, and internal data truth (where <code>espaluz-truth.log</code> recorded 543 rows written to <code>truth_people</code>) means ingestion gateways cannot afford unmonitored dropouts.</p>
+<p>Automating monitoring across external endpoints is equally vital. In our operational logs, <code>github-token-watch.log</code> tracks credential lifespans, recording 214 days left before renewal. Similar watchdog monitors are necessary for conversational sockets, ensuring that gateway disconnections trigger immediate operator alerts rather than languishing unnoticed for days.</p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: Why did the messaging gateway fail to recover automatically after receiving HTTP 503 and 405?</strong><br>A: The gateway software treated the 503 service drop and subsequent 405 response as application-level endpoint errors rather than fatal socket drops. Because the process remained active without crashing, PM2 never triggered a restart, leaving the pairing state invalidated in memory.</p>
+<p><strong>Q: How does the media token echo defect occur in downstream agents?</strong><br>A: When an inbound message includes an attachment, the gateway inserts an internal tracking token (such as a media reference pointer) into the raw message payload. If the string parser does not isolate internal tokens from user text before feeding the conversation buffer, the agent interprets the token as prompt text and echoes it back in its reply.</p>
+<p><strong>Q: What watchdog mechanism prevents silent inbound gateway drops?</strong><br>A: A watchdog must run independent synthetic round-trip probes at fixed intervals rather than merely checking PM2 status. If an inbound heartbeat probe fails to return within an expected window, the watchdog can alert the operator immediately or automatically cycle the worker to initiate re-linking.</p>
+<p><strong>Q: Did the QR re-link require clearing all local agent databases?</strong><br>A: No. The re-link only invalidates the upstream session authentication tokens. Local business logic, message histories, and downstream queue records remain intact; only the transport session credentials are regenerated.</p>
+<p>— Elena Revicheva · <a href="https://aideazz.xyz/sop-ai-ops.html">AIdeazz AI Lab</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/Elena_Revicheva_Professional_Outlook_2026.pdf">Professional Outlook (PDF)</a></p>
+    </div>
+  </article>
+
+  <footer>
+    <p>Written by Elena Revicheva — Applied AI Engineer building production LLM systems.</p>
+    <p><a href="https://aideazz.xyz/about">About</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/blog">More articles</a> · <a href="mailto:aipa@aideazz.xyz">Contact</a></p>
+  </footer>
+</body>
+</html>
