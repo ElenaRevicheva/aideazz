@@ -38,6 +38,7 @@ https://aideazz.xyz/geo-manifest.json
 https://aideazz.xyz/humans.txt
 https://aideazz.xyz/CITATION.cff
 https://aideazz.xyz/robots.txt
+https://aideazz.xyz/blog/now-dive-doc-atuona-menu-audited-three-free-cut-looks-listed-2026-12-07/
 https://aideazz.xyz/blog/fix-garbled-backup-path-2026-12-06/
 https://aideazz.xyz/blog/prepclaw-inbound-restored-2026-12-05/
 https://aideazz.xyz/blog/fix-qr-relink-and-media-token-echo-restoring-production-inbound-messaging/
