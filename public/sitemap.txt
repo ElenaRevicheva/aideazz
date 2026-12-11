@@ -38,6 +38,7 @@ https://aideazz.xyz/geo-manifest.json
 https://aideazz.xyz/humans.txt
 https://aideazz.xyz/CITATION.cff
 https://aideazz.xyz/robots.txt
+https://aideazz.xyz/blog/blind-automation-fails-my-vibejobhunter-job-pipeline/
 https://aideazz.xyz/blog/atuona-mortal-kombat-cut-v3-on-her-notes-2026-12-10/
 https://aideazz.xyz/blog/cto-aipa-mortal-kombat-commits-12-in-48h-limestone-statue-realism/
 https://aideazz.xyz/blog/ai-visibility-audit-scored-100100-on-aideazzxyz-today/
