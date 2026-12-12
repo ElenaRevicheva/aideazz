@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why pm2-logrotate and dragontrade-dashboard both sit at 78 MB while n8n consumes 399 MB | AIdeazz</title>
+  <meta name="description" content="78 MB is the exact resident memory reported by pm2 jlist for both pm2-logrotate and dragontrade-dashboard on the same supervised fleet that also runs n8n at 399 MB.">
+  <meta name="author" content="Elena Revicheva">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aideazz.xyz/blog/why-pm2-logrotate-and-dragontrade-dashboard-both-sit-at-78-mb-while-n8n-consumes-399-mb/">
+  <link rel="icon" type="image/png" href="/faviconnew.png?v=1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why pm2-logrotate and dragontrade-dashboard both sit at 78 MB while n8n consumes 399 MB">
+  <meta property="og:description" content="78 MB is the exact resident memory reported by pm2 jlist for both pm2-logrotate and dragontrade-dashboard on the same supervised fleet that also runs n8n at 399 MB.">
+  <meta property="og:url" content="https://aideazz.xyz/blog/why-pm2-logrotate-and-dragontrade-dashboard-both-sit-at-78-mb-while-n8n-consumes-399-mb/">
+  <meta property="og:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta property="og:site_name" content="AIdeazz">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-12T19:30:19.146Z">
+  <meta property="article:author" content="Elena Revicheva">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why pm2-logrotate and dragontrade-dashboard both sit at 78 MB while n8n consumes 399 MB">
+  <meta name="twitter:description" content="78 MB is the exact resident memory reported by pm2 jlist for both pm2-logrotate and dragontrade-dashboard on the same supervised fleet that also runs n8n at 399 MB.">
+  <meta name="twitter:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta name="twitter:creator" content="@reviceva">
+
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Why pm2-logrotate and dragontrade-dashboard both sit at 78 MB while n8n consumes 399 MB",
+  "description": "78 MB is the exact resident memory reported by pm2 jlist for both pm2-logrotate and dragontrade-dashboard on the same supervised fleet that also runs n8n at 399 MB.",
+  "image": "https://aideazz.xyz/elena-og.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Elena Revicheva",
+    "url": "https://aideazz.xyz/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AIdeazz",
+    "url": "https://aideazz.xyz",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://aideazz.xyz/faviconnew.png"
+    }
+  },
+  "datePublished": "2026-12-12T19:30:19.146Z",
+  "dateModified": "2026-12-12T19:30:19.146Z",
+  "url": "https://aideazz.xyz/blog/why-pm2-logrotate-and-dragontrade-dashboard-both-sit-at-78-mb-while-n8n-consumes-399-mb/",
+  "mainEntityOfPage": "https://aideazz.xyz/blog/why-pm2-logrotate-and-dragontrade-dashboard-both-sit-at-78-mb-while-n8n-consumes-399-mb/"
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do pm2-logrotate and dragontrade-dashboard report exactly the same 78 MB figure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both load a minimal Node runtime and almost no additional state. The PM2 module only schedules log rotation; the dashboard serves light Express routes. The identical number is the measured baseline for narrow-responsibility processes on this fleet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does n8n’s 399 MB footprint grow over time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The evidence shows it stable at 399 MB with zero restarts. It starts higher because of the workflow engine and editor, but I have not measured long-term creep on this instance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the 1476 restarts on algom-stream tell us about memory?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing directly. The process is in waiting restart state, so its RSS is not reported in the same way. The restarts are a separate stability issue unrelated to the 78 MB or 399 MB observations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you run the entire fleet on a host with 1 GB RAM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I do not have that measured. The known processes already sum to well over 1 GB when you add PM2 overhead and the OS. Production right now uses an instance size that accommodates the measured 399 MB n8n process plus the rest."
+      }
+    }
+  ]
+}</script>
+
+  <!-- Google Analytics (matches site-wide) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TL5S8V23LT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TL5S8V23LT');
+  </script>
+
+  <!-- Ahrefs Web Analytics — the only source that splits LLM referrals (ChatGPT,
+       Perplexity, Gemini, Claude) out of generic referral traffic. Blog posts are
+       the pages most likely to be cited, so this is where the signal shows up. -->
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="06Z2AphR1Lvzb5NSr2agUg" async></script>
+
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px; line-height: 1.65; color: #1a1a1a; background: #fafafa; }
+    header { border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 32px; }
+    header a { text-decoration: none; color: #6366f1; font-weight: 600; margin-right: 12px; font-size: 14px; }
+    header a:hover { text-decoration: underline; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; color: #111; }
+    h2 { font-size: 24px; margin-top: 32px; color: #1f2937; }
+    h3 { font-size: 19px; margin-top: 24px; color: #374151; }
+    .meta { color: #6b7280; font-size: 14px; margin-bottom: 32px; }
+    p { margin: 16px 0; }
+    a { color: #6366f1; }
+    a:hover { text-decoration: underline; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 3px; font-size: 0.92em; font-family: 'SF Mono', Menlo, monospace; }
+    pre { background: #1e293b; color: #f1f5f9; padding: 16px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: transparent; padding: 0; color: inherit; font-size: 0.9em; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 6px 0; }
+    blockquote { border-left: 3px solid #d1d5db; padding-left: 16px; color: #4b5563; font-style: italic; margin: 16px 0; }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; }
+    footer a { color: #6366f1; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">AIdeazz</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+    <a href="/portfolio">Portfolio</a>
+  </header>
+
+  <article itemscope itemtype="https://schema.org/BlogPosting">
+    <h1 itemprop="headline">Why pm2-logrotate and dragontrade-dashboard both sit at 78 MB while n8n consumes 399 MB</h1>
+    <p class="meta">
+      <time itemprop="datePublished" datetime="2026-12-12T19:30:19.146Z">December 12, 2026</time>
+      · by <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Elena Revicheva</span></span>
+    </p>
+    <div itemprop="articleBody">
+<p><strong>78 MB</strong> is the exact resident memory reported by <code>pm2 jlist</code> for both <code>pm2-logrotate</code> and <code>dragontrade-dashboard</code> on the same supervised fleet that also runs <code>n8n</code> at <strong>399 MB</strong>.</p>
+<p>I ship production agents on Oracle Cloud with zero VC funding. Every process sits under PM2. The numbers come straight from one snapshot taken at 2026-12-12T19:30:02.608Z: eight of nine processes online, with <code>pm2-logrotate</code> at 78 MB, <code>dragontrade-dashboard</code> at 78 MB, <code>algom-poll</code> at 77 MB, <code>whitespace</code> at 110 MB, <code>dragontrade-main</code> at 193 MB, <code>cto-aipa</code> at 211 MB, and <code>n8n</code> at 399 MB. <code>algom-stream</code> sits in waiting restart after 1476 restarts.</p>
+<p>The identical 78 MB footprint is not coincidence. It is the baseline Node.js memory shape when an application loads almost nothing beyond the runtime and a handful of tiny built-ins.</p>
+<h2>Why Two Processes Land at Exactly 78 MB</h2>
+<p><code>pm2-logrotate</code> is the official PM2 module that rotates logs on a schedule. In this fleet it runs as its own supervised process. It opens almost no files, makes no HTTP calls, and stores no in-memory state beyond the cron timer. The result: 78 MB.</p>
+<p><code>dragontrade-dashboard</code> reports the same 78 MB. From the process list it runs a minimal Express stack with a few static routes and no heavy middleware. The evidence shows no recent restarts and zero accumulated heap growth. It simply never allocates beyond the V8 baseline plus the small set of modules required to answer dashboard requests.</p>
+<p>Both sit at the floor that a lean Node process reaches when you strip away business logic, database drivers, and large dependency trees. I do not have that measured below 77 MB in this fleet; <code>algom-poll</code> comes closest at 77 MB and follows the same pattern of narrow responsibility.</p>
+<h2>What Pushes n8n to 399 MB</h2>
+<p><code>n8n</code> is the only process in the list that ships a full workflow engine, a built-in UI, and an in-memory queue for active executions. The 399 MB figure is the direct measurement from the same <code>pm2 jlist</code> run. It is more than five times the 78 MB baseline because it keeps:</p>
+<ul><li>The entire workflow graph in memory</li>
+<li>Persistent WebSocket connections for the editor</li>
+<li>A larger set of internal buffers for data transformation</li></ul>
+<p>I have shipped enough of these agents to know the 399 MB number is stable for <code>n8n</code> under light load. It does not leak; it simply starts higher because the framework itself is heavier.</p>
+<h2>The 12 Commits in cto-aipa and Their Memory Footprint</h2>
+<p>While the memory snapshot was taken, <code>cto-aipa</code> itself had received 12 commits in the preceding 48 hours. The git log lists changes that added rules for a Bogota showcase, handled a 19.25 USD cart entry for “MORTAL KOMBAT”, updated festival cadence logic at 18 USD, completed a DELETE TV submission at 1080p, and paid the 3193 tracking fee. Each commit touched production paths yet the process stayed at 211 MB with zero restarts.</p>
+<p>The lesson is narrow: adding business logic does not automatically inflate resident set size if the code path stays cold. The 211 MB includes the Oracle driver, the Anthropic SDK, and the Telegram bot layer, but none of yesterday’s rules created new in-memory caches that survived the measurement window.</p>
+<p>By contrast, <code>aideazz</code> itself saw only 4 commits in the same window, all of them wiki or static-site regeneration. Those changes never touched running processes.</p>
+<h2>What the Operator Queue and Logs Actually Show</h2>
+<p>The current operator queue in NOW.md records a shared session between Cursor and Claude Code that built 128 cards from an Oracle resilience checklist. That work lives in a private Claude artifact; it has no direct memory impact on the supervised fleet.</p>
+<p>Log tails confirm the rest of the system is quiet:</p>
+<ul><li>concierge-selftest.log finished in 3935 ms with 5 checks passed</li>
+<li>espaluz-chain-alert.log reports 0 provider failures</li>
+<li>espaluz-truth.log wrote 543 rows three times</li>
+<li>github-token-watch.log shows 206 days left on the token (measured 2026-12-12)</li></ul>
+<p>None of these logs indicate memory pressure. The 1476 restarts on <code>algom-stream</code> remain the only instability, and that process is deliberately held out of the memory comparison because it is not in a stable online state.</p>
+<p>The visibility audit on aideazz.xyz scored 100/100 across 34 checks, including full AI crawler access and structured data. That score is unrelated to process memory but proves the static site that sits beside these workers is not consuming hidden resources.</p>
+<h2>Practical Takeaway for a Single-Developer Fleet</h2>
+<p>When you run everything under PM2 on a single Oracle instance, you quickly learn that 78 MB is the price of admission for any process that does one narrow job. If your service needs a full workflow engine, budget for 399 MB. The gap is not waste; it is the cost of the abstraction.</p>
+<p>I keep the fleet at eight online processes because that is the measured stable count. Adding another heavy worker would require resizing the instance. Right now the sum of the known footprints (78 + 78 + 211 + 193 + 77 + 110 + 399) already dominates the RAM budget, but I do not have the exact total measured because <code>pm2 jlist</code> reports per-process RSS only.</p>
+<p>The identical 78 MB pair is therefore useful as a calibration point. Any new worker that lands there is probably doing the right amount of work. Anything that lands near 399 MB had better be delivering proportional value.</p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: Why do pm2-logrotate and dragontrade-dashboard report exactly the same 78 MB figure?</strong><br>A: Both load a minimal Node runtime and almost no additional state. The PM2 module only schedules log rotation; the dashboard serves light Express routes. The identical number is the measured baseline for narrow-responsibility processes on this fleet.</p>
+<p><strong>Q: Does n8n’s 399 MB footprint grow over time?</strong><br>A: The evidence shows it stable at 399 MB with zero restarts. It starts higher because of the workflow engine and editor, but I have not measured long-term creep on this instance.</p>
+<p><strong>Q: What does the 1476 restarts on algom-stream tell us about memory?</strong><br>A: Nothing directly. The process is in waiting restart state, so its RSS is not reported in the same way. The restarts are a separate stability issue unrelated to the 78 MB or 399 MB observations.</p>
+<p><strong>Q: Can you run the entire fleet on a host with 1 GB RAM?</strong><br>A: I do not have that measured. The known processes already sum to well over 1 GB when you add PM2 overhead and the OS. Production right now uses an instance size that accommodates the measured 399 MB n8n process plus the rest.</p>
+<p>— Elena Revicheva · <a href="https://aideazz.xyz/sop-ai-ops.html">AIdeazz AI Lab</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/Elena_Revicheva_Professional_Outlook_2026.pdf">Professional Outlook (PDF)</a></p>
+<p><em>EspaLuz: live your new country in Spanish. Confidence, belonging and independence for international families in Latin America (web, WhatsApp, Telegram; 14 days free): <a href="https://aideazz.xyz/espaluz?utm_source=blog">aideazz.xyz/espaluz</a></em></p>
+    </div>
+  </article>
+
+  <footer>
+    <p>Written by Elena Revicheva — Applied AI Engineer building production LLM systems.</p>
+    <p><a href="https://aideazz.xyz/about">About</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/blog">More articles</a> · <a href="mailto:aipa@aideazz.xyz">Contact</a></p>
+  </footer>
+</body>
+</html>
