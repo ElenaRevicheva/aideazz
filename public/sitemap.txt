@@ -38,6 +38,7 @@ https://aideazz.xyz/geo-manifest.json
 https://aideazz.xyz/humans.txt
 https://aideazz.xyz/CITATION.cff
 https://aideazz.xyz/robots.txt
+https://aideazz.xyz/blog/document-pipeline-fallback-issues-lessons-from-a-failed-rule-integration/
 https://aideazz.xyz/blog/why-the-modeltier-imap-abort-stopped-my-email-sync-and-how-i-fixed-it/
 https://aideazz.xyz/blog/diagnosing-cto-aipas-memory-mismanagement-a-case-study/
 https://aideazz.xyz/blog/nowmd-film-page-cover-is-live-2026-12-13/
