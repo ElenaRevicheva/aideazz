@@ -38,6 +38,7 @@ https://aideazz.xyz/geo-manifest.json
 https://aideazz.xyz/humans.txt
 https://aideazz.xyz/CITATION.cff
 https://aideazz.xyz/robots.txt
+https://aideazz.xyz/blog/why-the-concierge-selftest-telegram-card-returned-html-and-how-we-fixed-it/
 https://aideazz.xyz/blog/nowmd-judge-gets-openrouter-free-tier-overrule-fixes-1818-on-real-postings-2026-12-18/
 https://aideazz.xyz/blog/pipeline-fallback-ignored-new-rule-a-document-automation-failure/
 https://aideazz.xyz/blog/document-pipeline-fallback-issues-lessons-from-a-failed-rule-integration/
