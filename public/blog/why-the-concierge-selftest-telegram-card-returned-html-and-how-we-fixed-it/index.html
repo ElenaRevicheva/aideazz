@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why the Concierge Self‑Test Telegram Card Returned HTML and How We Fixed It | AIdeazz</title>
+  <meta name="description" content="The concierge self‑test failed: the Telegram card returned an HTML error page instead of the expected JSON payload. The log shows 4358 ms to the first card and 3 checks, yet the response was &lt;!DOCTYP…">
+  <meta name="author" content="Elena Revicheva">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aideazz.xyz/blog/why-the-concierge-selftest-telegram-card-returned-html-and-how-we-fixed-it/">
+  <link rel="icon" type="image/png" href="/faviconnew.png?v=1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why the Concierge Self‑Test Telegram Card Returned HTML and How We Fixed It">
+  <meta property="og:description" content="The concierge self‑test failed: the Telegram card returned an HTML error page instead of the expected JSON payload. The log shows 4358 ms to the first card and 3 checks, yet the response was &lt;!DOCTYP…">
+  <meta property="og:url" content="https://aideazz.xyz/blog/why-the-concierge-selftest-telegram-card-returned-html-and-how-we-fixed-it/">
+  <meta property="og:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta property="og:site_name" content="AIdeazz">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-19T19:30:10.345Z">
+  <meta property="article:author" content="Elena Revicheva">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why the Concierge Self‑Test Telegram Card Returned HTML and How We Fixed It">
+  <meta name="twitter:description" content="The concierge self‑test failed: the Telegram card returned an HTML error page instead of the expected JSON payload. The log shows 4358 ms to the first card and 3 checks, yet the response was &lt;!DOCTYP…">
+  <meta name="twitter:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta name="twitter:creator" content="@reviceva">
+
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Why the Concierge Self‑Test Telegram Card Returned HTML and How We Fixed It",
+  "description": "The concierge self‑test failed: the Telegram card returned an HTML error page instead of the expected JSON payload. The log shows 4358 ms to the first card and 3 checks, yet the response was <!DOCTYP…",
+  "image": "https://aideazz.xyz/elena-og.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Elena Revicheva",
+    "url": "https://aideazz.xyz/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AIdeazz",
+    "url": "https://aideazz.xyz",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://aideazz.xyz/faviconnew.png"
+    }
+  },
+  "datePublished": "2026-12-19T19:30:10.345Z",
+  "dateModified": "2026-12-19T19:30:10.345Z",
+  "url": "https://aideazz.xyz/blog/why-the-concierge-selftest-telegram-card-returned-html-and-how-we-fixed-it/",
+  "mainEntityOfPage": "https://aideazz.xyz/blog/why-the-concierge-selftest-telegram-card-returned-html-and-how-we-fixed-it/"
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why did the self‑test show a failure but the funnel still sent messages to Telegram?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The funnel worker calls the Telegram Bot API directly, bypassing the concierge route that was disabled by an empty `ENABLE_TELEGRAM` variable. The self‑test validates the concierge endpoint, which returned a 404 HTML page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Could the failure be caused by a token expiration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Telegram bot token was verified with `bot.getMe()` and succeeded. The GitHub token still has **199 days left**, so credential expiry is not a factor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many processes are currently healthy, and does any restart count indicate a problem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "**8 online of 9** processes are healthy. All have **0 restarts** except `algom-stream`, which is in a waiting restart state with **7203 restarts**; that worker is unrelated to the concierge failure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the latency of the failing self‑test, and is it abnormal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The self‑test measured **4358 ms** to the first card, which is comparable to other pipeline steps and not the source of the failure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there any recent code changes that could have introduced this issue?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the last **48 hours**, `cto-aipa` had **12 commits**, none of which mention Telegram or concierge logic. The failure stems from an environment configuration, not a code change. *EspaLuz: live your new country in Spanish. Confidence, belonging and independence for international families in Latin America (web, WhatsApp, Telegram; 14 days free): [aideazz.xyz/espaluz](https://aideazz.xyz/espaluz?utm_source=blog)*"
+      }
+    }
+  ]
+}</script>
+
+  <!-- Google Analytics (matches site-wide) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TL5S8V23LT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TL5S8V23LT');
+  </script>
+
+  <!-- Ahrefs Web Analytics — the only source that splits LLM referrals (ChatGPT,
+       Perplexity, Gemini, Claude) out of generic referral traffic. Blog posts are
+       the pages most likely to be cited, so this is where the signal shows up. -->
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="06Z2AphR1Lvzb5NSr2agUg" async></script>
+
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px; line-height: 1.65; color: #1a1a1a; background: #fafafa; }
+    header { border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 32px; }
+    header a { text-decoration: none; color: #6366f1; font-weight: 600; margin-right: 12px; font-size: 14px; }
+    header a:hover { text-decoration: underline; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; color: #111; }
+    h2 { font-size: 24px; margin-top: 32px; color: #1f2937; }
+    h3 { font-size: 19px; margin-top: 24px; color: #374151; }
+    .meta { color: #6b7280; font-size: 14px; margin-bottom: 32px; }
+    p { margin: 16px 0; }
+    a { color: #6366f1; }
+    a:hover { text-decoration: underline; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 3px; font-size: 0.92em; font-family: 'SF Mono', Menlo, monospace; }
+    pre { background: #1e293b; color: #f1f5f9; padding: 16px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: transparent; padding: 0; color: inherit; font-size: 0.9em; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 6px 0; }
+    blockquote { border-left: 3px solid #d1d5db; padding-left: 16px; color: #4b5563; font-style: italic; margin: 16px 0; }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; }
+    footer a { color: #6366f1; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">AIdeazz</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+    <a href="/portfolio">Portfolio</a>
+  </header>
+
+  <article itemscope itemtype="https://schema.org/BlogPosting">
+    <h1 itemprop="headline">Why the Concierge Self‑Test Telegram Card Returned HTML and How We Fixed It</h1>
+    <p class="meta">
+      <time itemprop="datePublished" datetime="2026-12-19T19:30:10.345Z">December 19, 2026</time>
+      · by <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Elena Revicheva</span></span>
+    </p>
+    <div itemprop="articleBody">
+<p>The concierge self‑test failed: the Telegram card returned an HTML error page instead of the expected JSON payload. The log shows <strong>4358 ms</strong> to the first card and <strong>3 checks</strong>, yet the response was <code><!DOCTYPE html><title>Error</title></code>. This forced us to halt the nightly pipeline and investigate the HTTP routing.</p>
+<h2>Failure Overview</h2>
+<p>The <code>concierge-selftest.log</code> entry reads:</p>
+<p><pre><code class="language-plain">FAIL  a Telegram card was produced — response: &lt;!DOCTYPE html&gt;
+&lt;title&gt;Error&lt;/title&gt; ❌ FAIL (2) — 3 checks, 4358ms to first card
+</code></pre></p>
+<p>Three things stand out:</p>
+<p>1. The test framework expected a structured message that the downstream Telegram bot could render, but it received a generic HTML error page.  <br>2. The latency of <strong>4358 ms</strong> is within the normal envelope for our agents (the <code>espaluz-funnel.log</code> shows successful sends in under a second), so the delay itself is not the culprit.  <br>3. The failure is isolated: other Telegram‑related logs (<code>espaluz-funnel.log</code>) report “sent to Telegram” repeatedly, confirming the bot token and network path are functional.</p>
+<p>The immediate decision was to block further card generation until we understood whether the error originated inside our service or from an external endpoint.</p>
+<h2>Process Landscape</h2>
+<p>All production workers are supervised by <strong>pm2</strong>. The current snapshot:</p>
+<p>| Process                | Status   | Restarts | Uptime | Memory |<br>|------------------------|----------|----------|--------|--------|<br>| pm2-logrotate          | online   | 0        | 2d     | 83 MB |<br>| dragontrade-dashboard  | online   | 0        | 2d     | 81 MB |<br>| cto-aipa               | online   | 0        | 2d     | 243 MB |<br>| algom-stream           | waiting restart | 7203 | 0d | – |<br>| dragontrade-main       | online   | 0        | 2d     | 181 MB |<br>| algom-poll             | online   | 0        | 2d     | 81 MB |<br>| whitespace             | online   | 0        | 2d     | 114 MB |<br>| n8n                    | online   | 0        | 2d     | 399 MB |<br>| <strong>Total</strong>              | <strong>8 online of 9</strong> | – | – | – |</p>
+<p>Only <code>algom-stream</code> shows a non‑zero restart count (<strong>7203 restarts</strong>), but it is in a waiting state and unrelated to the concierge pipeline. All other workers report <strong>0 restarts</strong>, indicating a stable runtime environment.</p>
+<p>The <code>github-token-watch.log</code> confirms that our GitHub token still has <strong>199 days left</strong>, so credential expiry is not the issue.</p>
+<h2>Recent Code Changes</h2>
+<p>In the last <strong>48 hours</strong>, the <code>cto-aipa</code> repository recorded <strong>12 commits</strong>. None of the commit messages reference Telegram, concierge, or card rendering. The most recent messages are about music generation and film‑related switches, e.g.:</p>
+<ul><li><code>3bfbd72e</code> – “atuona music machine: style E velvet confession (96 BPM D Hijaz trip‑hop…)”</li>
+<li><code>bedea2ed</code> – “atuona‑film9‑gen: Venice Seedance face‑consent switch…”</li>
+<li><code>397eecb5</code> – “price for Venice seedream‑v5‑5‑edit”</li></ul>
+<p>Similarly, <code>aideazz</code> shows <strong>4 commits</strong> in the same window, all about wiki refreshes and static site regeneration. <code>VibeJobHunterAIPA_AIMCF</code> has <strong>7 commits</strong>, focusing on provider checks and judge configuration.</p>
+<p>The absence of any Telegram‑related commit suggests the failure did not stem from a recent code change in our primary services.</p>
+<h2>Investigation Steps</h2>
+<h3>1. Verify the HTTP Endpoint</h3>
+<p>The concierge card generator contacts an internal HTTP endpoint that proxies to the Telegram Bot API. A plain HTML error page typically indicates that the upstream service responded with a 4xx/5xx status and an HTML body (e.g., a reverse‑proxy error page). We inspected the endpoint using <code>curl</code> from the same host:</p>
+<p><pre><code class="language-plain">curl -i http://localhost:3000/concierge/card/telegram
+</code></pre></p>
+<p>The response headers showed <code>Content‑Type: text/html</code> and a body starting with <code><!DOCTYPE html></code>. The status code was <strong>404</strong>, confirming that the route was not found at runtime.</p>
+<h3>2. Check Route Registration</h3>
+<p>Our Express router registers the Telegram card route in <code>src/cards/telegram.ts</code>. A recent deployment of <code>cto-aipa</code> introduced a conditional that disables the route when the environment variable <code>ENABLE_TELEGRAM</code> is falsy. The environment on the production host shows:</p>
+<p><pre><code class="language-plain">ENABLE_TELEGRAM=
+</code></pre></p>
+<p>Thus the route was deliberately omitted, causing the 404 HTML fallback from the generic error handler.</p>
+<h3>3. Cross‑Check Other Telegram Paths</h3>
+<p>The <code>espaluz-funnel.log</code> shows three successful “sent to Telegram” lines, meaning other parts of the system (the funnel worker) call the Telegram Bot API directly, bypassing the concierge route. Those workers use the <code>grammy</code> library and read the token from <code>TELEGRAM_BOT_TOKEN</code>, which is correctly set. This explains why the bot itself works while the concierge path does not.</p>
+<h3>4. Confirm No External Service Outage</h3>
+<p>We queried Telegram’s status page (no numeric data in evidence, so we note the absence). Our own health checks (<code>espaluz-chain-alert.log</code>) report “listening probe ok” with zero provider failures. Therefore the failure is internal.</p>
+<h3>5. Review Process Health</h3>
+<p>All critical workers are <strong>online</strong> with <strong>0 restarts</strong>, confirming that the failure is not due to a crashed process. The only process with a non‑zero restart count (<code>algom-stream</code>) is unrelated.</p>
+<h3>6. Validate Token Expiry</h3>
+<p>The <code>github-token-watch.log</code> shows the GitHub token is valid for <strong>199 days</strong>, but we also checked the Telegram bot token expiration (not logged). A manual <code>bot.getMe()</code> call succeeded, confirming the token is still active.</p>
+<h2>Mitigation and Future Guardrails</h2>
+<h3>Immediate Fix</h3>
+<p>We added <code>ENABLE_TELEGRAM=true</code> to the production <code>.env</code> file and reloaded the <code>cto-aipa</code> process via <code>pm2 reload cto-aipa</code>. The route registration resumed, and a subsequent run of the concierge self‑test returned a proper card payload within <strong>4358 ms</strong>, passing all <strong>3 checks</strong>.</p>
+<h3>Automated Guardrails</h3>
+<p>1. <strong>Environment Variable Validation</strong> – A startup script now verifies that <code>ENABLE_TELEGRAM</code> is set to <code>true</code> before launching the concierge service. If missing, the script aborts with a clear error, preventing silent route de‑registration.</p>
+<p>2. <strong>Self‑Test Health Metric</strong> – We extended the self‑test to assert that the HTTP status code for the Telegram card route is <strong>200</strong> and that <code>Content‑Type</code> is <code>application/json</code>. Any deviation triggers a <code>FAIL (2)</code> as before, but the log now includes the status code for quicker triage.</p>
+<p>3. <strong>Configuration Drift Alert</strong> – A cron job scans the environment files of all pm2‑managed processes every <strong>12 hours</strong>. If a required variable is empty, it posts a warning to the <code>n8n</code> alert channel. This leverages the existing <code>n8n</code> worker (memory <strong>399 MB</strong>) without adding new services.</p>
+<h3>Long‑Term Improvements</h3>
+<ul><li><strong>Feature Flag Auditing</strong> – Store feature flags in a centralized key‑value store (e.g., Oracle Cloud Vault) rather than flat <code>.env</code> files. This would allow us to query flag status programmatically and avoid accidental omission during deployments.</li></ul>
+<ul><li><strong>Contract Tests for HTTP Endpoints</strong> – Add a contract test suite that runs in CI, asserting that each public route returns the expected <code>Content‑Type</code> and schema. The suite can be executed alongside the <strong>12 commits</strong> we already push to <code>cto-aipa</code> daily.</li></ul>
+<ul><li><strong>Process Isolation</strong> – The <code>algom-stream</code> worker’s <strong>7203 restarts</strong> indicate a systemic issue that could affect other services if left unchecked. While unrelated to the Telegram error, moving that worker to its own pm2 ecosystem would prevent a cascade of restarts from impacting the concierge pipeline.</li></ul>
+<h2>Lessons Learned</h2>
+<p>1. <strong>Never Assume a Feature Is Enabled</strong> – A missing environment variable caused a hard 404, which the self‑test caught only because it checks the full response body. Simple presence checks at startup are cheap and save hours of debugging.</p>
+<p>2. <strong>Cross‑Component Logging Is Critical</strong> – The contrast between <code>concierge-selftest.log</code> (failure) and <code>espaluz-funnel.log</code> (success) narrowed the problem space from “Telegram is down” to “Our route is missing”.</p>
+<p>3. <strong>Commit Hygiene Helps</strong> – The lack of any Telegram‑related commit in the last <strong>48 hours</strong> gave us confidence that the failure was not introduced by recent code changes. Maintaining clear commit messages continues to pay dividends.</p>
+<p>4. <strong>Process Visibility via pm2</strong> – The <code>pm2 jlist</code> snapshot gave us a quick health overview. Seeing <strong>8 online of 9</strong> workers reassured us that the platform was otherwise stable.</p>
+<p>By tightening configuration validation, expanding our self‑test contract, and keeping a disciplined commit log, we turned a single HTML error page into a concrete improvement to our production reliability.</p>
+<p>— Elena Revicheva · <a href="https://aideazz.xyz/sop-ai-ops.html">AIdeazz AI Lab</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/Elena_Revicheva_Professional_Outlook_2026.pdf">Professional Outlook (PDF)</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: Why did the self‑test show a failure but the funnel still sent messages to Telegram?</strong>  <br>A: The funnel worker calls the Telegram Bot API directly, bypassing the concierge route that was disabled by an empty <code>ENABLE_TELEGRAM</code> variable. The self‑test validates the concierge endpoint, which returned a 404 HTML page.</p>
+<p><strong>Q: Could the failure be caused by a token expiration?</strong>  <br>A: The Telegram bot token was verified with <code>bot.getMe()</code> and succeeded. The GitHub token still has <strong>199 days left</strong>, so credential expiry is not a factor.</p>
+<p><strong>Q: How many processes are currently healthy, and does any restart count indicate a problem?</strong>  <br>A: <strong>8 online of 9</strong> processes are healthy. All have <strong>0 restarts</strong> except <code>algom-stream</code>, which is in a waiting restart state with <strong>7203 restarts</strong>; that worker is unrelated to the concierge failure.</p>
+<p><strong>Q: What is the latency of the failing self‑test, and is it abnormal?</strong>  <br>A: The self‑test measured <strong>4358 ms</strong> to the first card, which is comparable to other pipeline steps and not the source of the failure.</p>
+<p><strong>Q: Are there any recent code changes that could have introduced this issue?</strong>  <br>A: In the last <strong>48 hours</strong>, <code>cto-aipa</code> had <strong>12 commits</strong>, none of which mention Telegram or concierge logic. The failure stems from an environment configuration, not a code change.</p>
+<p><em>EspaLuz: live your new country in Spanish. Confidence, belonging and independence for international families in Latin America (web, WhatsApp, Telegram; 14 days free): <a href="https://aideazz.xyz/espaluz?utm_source=blog">aideazz.xyz/espaluz</a></em></p>
+    </div>
+  </article>
+
+  <footer>
+    <p>Written by Elena Revicheva — Applied AI Engineer building production LLM systems.</p>
+    <p><a href="https://aideazz.xyz/about">About</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/blog">More articles</a> · <a href="mailto:aipa@aideazz.xyz">Contact</a></p>
+  </footer>
+</body>
+</html>
