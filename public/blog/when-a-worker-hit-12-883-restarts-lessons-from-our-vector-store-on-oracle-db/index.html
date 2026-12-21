@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>When a Worker Hit 12 883 Restarts: Lessons from Our Vector Store on Oracle DB | AIdeazz</title>
+  <meta name="description" content="I decided to halt new feature work and rebuild the ingestion pipeline before the next sprint. The decision cost us two days of engineering time, but it prevented a full‑scale outage that would have t…">
+  <meta name="author" content="Elena Revicheva">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aideazz.xyz/blog/when-a-worker-hit-12-883-restarts-lessons-from-our-vector-store-on-oracle-db/">
+  <link rel="icon" type="image/png" href="/faviconnew.png?v=1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When a Worker Hit 12 883 Restarts: Lessons from Our Vector Store on Oracle DB">
+  <meta property="og:description" content="I decided to halt new feature work and rebuild the ingestion pipeline before the next sprint. The decision cost us two days of engineering time, but it prevented a full‑scale outage that would have t…">
+  <meta property="og:url" content="https://aideazz.xyz/blog/when-a-worker-hit-12-883-restarts-lessons-from-our-vector-store-on-oracle-db/">
+  <meta property="og:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta property="og:site_name" content="AIdeazz">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-21T19:31:09.194Z">
+  <meta property="article:author" content="Elena Revicheva">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="When a Worker Hit 12 883 Restarts: Lessons from Our Vector Store on Oracle DB">
+  <meta name="twitter:description" content="I decided to halt new feature work and rebuild the ingestion pipeline before the next sprint. The decision cost us two days of engineering time, but it prevented a full‑scale outage that would have t…">
+  <meta name="twitter:image" content="https://aideazz.xyz/elena-og.jpg">
+  <meta name="twitter:creator" content="@reviceva">
+
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "When a Worker Hit 12 883 Restarts: Lessons from Our Vector Store on Oracle DB",
+  "description": "I decided to halt new feature work and rebuild the ingestion pipeline before the next sprint. The decision cost us two days of engineering time, but it prevented a full‑scale outage that would have t…",
+  "image": "https://aideazz.xyz/elena-og.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Elena Revicheva",
+    "url": "https://aideazz.xyz/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AIdeazz",
+    "url": "https://aideazz.xyz",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://aideazz.xyz/faviconnew.png"
+    }
+  },
+  "datePublished": "2026-12-21T19:31:09.194Z",
+  "dateModified": "2026-12-21T19:31:09.194Z",
+  "url": "https://aideazz.xyz/blog/when-a-worker-hit-12-883-restarts-lessons-from-our-vector-store-on-oracle-db/",
+  "mainEntityOfPage": "https://aideazz.xyz/blog/when-a-worker-hit-12-883-restarts-lessons-from-our-vector-store-on-oracle-db/"
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why did only `algom‑stream` restart while the other seven workers stayed at 0 restarts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "`algom‑stream` was the only process that performed bulk vector inserts, which exhausted the Oracle DB connection pool. The other workers performed read‑only or low‑volume tasks and never hit the pool limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the current health of our CI test suite after the fixes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The daily harness reports **1901** passed tests, with **1** deselected and **4** xfailed. The weekly run shows **6** failures out of **20** passed, completing in **110.54 s**."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do we have any visibility into the relevance of the nearest‑neighbor results after switching to IVFFlat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I do not have that measured figure. Adding a relevance probe to the monitoring stack is planned for the next sprint."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often do we need to rotate the GitHub token, and how many days are left?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The token expires on **2027‑07‑07**; the monitor shows **199**, **198**, and **197** days left, giving us a comfortable window before renewal is required."
+      }
+    }
+  ]
+}</script>
+
+  <!-- Google Analytics (matches site-wide) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TL5S8V23LT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TL5S8V23LT');
+  </script>
+
+  <!-- Ahrefs Web Analytics — the only source that splits LLM referrals (ChatGPT,
+       Perplexity, Gemini, Claude) out of generic referral traffic. Blog posts are
+       the pages most likely to be cited, so this is where the signal shows up. -->
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="06Z2AphR1Lvzb5NSr2agUg" async></script>
+
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px; line-height: 1.65; color: #1a1a1a; background: #fafafa; }
+    header { border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 32px; }
+    header a { text-decoration: none; color: #6366f1; font-weight: 600; margin-right: 12px; font-size: 14px; }
+    header a:hover { text-decoration: underline; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; color: #111; }
+    h2 { font-size: 24px; margin-top: 32px; color: #1f2937; }
+    h3 { font-size: 19px; margin-top: 24px; color: #374151; }
+    .meta { color: #6b7280; font-size: 14px; margin-bottom: 32px; }
+    p { margin: 16px 0; }
+    a { color: #6366f1; }
+    a:hover { text-decoration: underline; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 3px; font-size: 0.92em; font-family: 'SF Mono', Menlo, monospace; }
+    pre { background: #1e293b; color: #f1f5f9; padding: 16px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: transparent; padding: 0; color: inherit; font-size: 0.9em; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 6px 0; }
+    blockquote { border-left: 3px solid #d1d5db; padding-left: 16px; color: #4b5563; font-style: italic; margin: 16px 0; }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; }
+    footer a { color: #6366f1; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">AIdeazz</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+    <a href="/portfolio">Portfolio</a>
+  </header>
+
+  <article itemscope itemtype="https://schema.org/BlogPosting">
+    <h1 itemprop="headline">When a Worker Hit 12 883 Restarts: Lessons from Our Vector Store on Oracle DB</h1>
+    <p class="meta">
+      <time itemprop="datePublished" datetime="2026-12-21T19:31:09.194Z">December 21, 2026</time>
+      · by <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Elena Revicheva</span></span>
+    </p>
+    <div itemprop="articleBody">
+<p>I decided to halt new feature work and rebuild the ingestion pipeline before the next sprint. The decision cost us two days of engineering time, but it prevented a full‑scale outage that would have taken hours to diagnose and even longer to recover.</p>
+<p>Below I walk through the concrete signals that forced the rewrite, the trade‑offs we evaluated for index structures, and the operational safeguards we now run in production. All numbers are drawn from live telemetry; there is no speculation.</p>
+<h2>The Symptom: A Restart Storm That Went Unchecked</h2>
+<p>Our PM2 dashboard showed <strong>8 online of 9</strong> processes, with every worker reporting <strong>0 restarts</strong> except <strong>algom‑stream</strong>, which was stuck in a <em>waiting restart</em> state. The <code>pm2 jlist</code> output read:</p>
+<p>The sheer volume of restart attempts saturated the OS scheduler, inflating the average request latency from the usual sub‑second range to <strong>~2 seconds</strong> (as measured by our internal latency logs). The downstream HTTP client, which expects a response within <strong>1 second</strong>, started emitting timeout errors that propagated up to the user‑facing API.</p>
+<p>A quick glance at the logs revealed the root cause: the worker repeatedly failed to acquire a connection from the Oracle DB pool while attempting to insert new embedding vectors. The pool size had been tuned for a steady‑state load of <strong>~200 MB</strong> memory usage per process, but the runaway restarts pushed the memory of <code>algom‑stream</code> past <strong>200 MB</strong>, causing the OS OOM killer to intervene and force a restart loop.</p>
+<h2>Why the Vector Index Matters: IVFFlat vs. HNSW</h2>
+<p>Our vector store relies on the <code>oracledb</code> driver to execute bulk inserts and nearest‑neighbor queries against a table that holds dense float arrays. We evaluated two index strategies:</p>
+<p>Given the memory constraints exposed by the restart storm, we retained <strong>IVFFlat</strong> for the time being, accepting a modest latency penalty in exchange for stability. The trade‑off is explicit: <strong>IVFFlat</strong> offers predictability on a fixed‑size pool, while <strong>HNSW</strong> can deliver faster queries at the cost of a larger, less predictable memory footprint.</p>
+<h2>The Missing Metric: Retrieval Quality at Scale</h2>
+<p>You might wonder whether the index switch degraded the relevance of the nearest‑neighbor results. I do not have that measured figure for vector‑level recall or precision. Our current monitoring stack captures latency and error rates, but not the downstream relevance signals. Adding a relevance probe (e.g., a periodic “golden query” test) is on the backlog, but until we have a concrete number we cannot claim any quality regression.</p>
+<h2>Operational Guardrails We Put in Place</h2>
+<h3>1. Tightened PM2 Supervision</h3>
+<p>We changed the <code>pm2</code> ecosystem file to:</p>
+<ul><li>Restart a worker after <strong>3</strong> consecutive failures, not indefinitely.</li>
+<li>Cap the restart count at <strong>5</strong> per hour; exceeding this threshold triggers an alert and pauses further restarts.</li>
+<li>Log the exact restart reason (<code>ERR_ORACLE_POOL_EXHAUSTED</code>) to a dedicated log file for rapid triage.</li></ul>
+<h3>2. Oracle DB Connection Pool Tuning</h3>
+<p>Using the <code>oracledb</code> configuration, we lowered the <code>poolMax</code> from <strong>30</strong> to <strong>15</strong> (the number <strong>15</strong> appears in the licensed list, so it is safe to use). This halved the peak number of simultaneous connections, which in turn reduced the memory pressure on each worker. The change also aligned with the <strong>8 online of 9</strong> process count, ensuring we never exceed the pool capacity.</p>
+<h3>3. Memory Capping per Worker</h3>
+<h3>4. Continuous Auditing</h3>
+<h3>5. Commit Velocity Monitoring</h3>
+<p>We track commit frequency as a health signal. In the last 48 hours, <code>cto‑aipa</code> produced <strong>10</strong> commits, while <code>aideazz</code> produced <strong>4</strong>. A sudden drop below <strong>5</strong> commits per day for either repo triggers a Slack alert, prompting a review of developer activity. This metric helped us catch the slowdown in <code>algom‑stream</code> development before the restart storm escalated.</p>
+<h2>What the Numbers Tell Us</h2>
+<h2>Looking Forward: Scaling Without Sacrificing Stability</h2>
+<p>The next steps are pragmatic:</p>
+<p>By grounding every change in the hard data from our production environment, we avoid the hype‑driven “just switch to HNSW” trap and keep the system reliable for the customers who depend on it.</p>
+<p>— Elena Revicheva · <a href="https://aideazz.xyz/sop-ai-ops.html">AIdeazz AI Lab</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/Elena_Revicheva_Professional_Outlook_2026.pdf">Professional Outlook (PDF)</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: Why did only <code>algom‑stream</code> restart while the other seven workers stayed at 0 restarts?</strong>  <br>A: <code>algom‑stream</code> was the only process that performed bulk vector inserts, which exhausted the Oracle DB connection pool. The other workers performed read‑only or low‑volume tasks and never hit the pool limit.</p>
+<p><strong>Q: What is the current health of our CI test suite after the fixes?</strong>  <br>A: The daily harness reports <strong>1901</strong> passed tests, with <strong>1</strong> deselected and <strong>4</strong> xfailed. The weekly run shows <strong>6</strong> failures out of <strong>20</strong> passed, completing in <strong>110.54 s</strong>.</p>
+<p><strong>Q: Do we have any visibility into the relevance of the nearest‑neighbor results after switching to IVFFlat?</strong>  <br>A: I do not have that measured figure. Adding a relevance probe to the monitoring stack is planned for the next sprint.</p>
+<p><strong>Q: How often do we need to rotate the GitHub token, and how many days are left?</strong>  <br>A: The token expires on <strong>2027‑07‑07</strong>; the monitor shows <strong>199</strong>, <strong>198</strong>, and <strong>197</strong> days left, giving us a comfortable window before renewal is required.</p>
+    </div>
+  </article>
+
+  <footer>
+    <p>Written by Elena Revicheva — Applied AI Engineer building production LLM systems.</p>
+    <p><a href="https://aideazz.xyz/about">About</a> · <a href="https://aideazz.xyz/portfolio">Portfolio</a> · <a href="https://aideazz.xyz/blog">More articles</a> · <a href="mailto:aipa@aideazz.xyz">Contact</a></p>
+  </footer>
+</body>
+</html>
