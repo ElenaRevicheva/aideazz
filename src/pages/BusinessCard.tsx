@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import InquiryForm from "@/components/InquiryForm";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
-import { Globe, Twitter, Linkedin, Mail, ExternalLink, Languages, Github, Cpu, TrendingUp, MessageCircle, Activity, LucideIcon, Zap, Briefcase, Rocket, Gem, Flame, Lightbulb, MessageSquare, MapPin, FileText, Compass, ArrowRight, Search, Headphones, Film, ShieldCheck, Coffee, BookOpen } from "lucide-react";
+import { Globe, Twitter, Linkedin, Mail, ExternalLink, Languages, Github, Cpu, TrendingUp, MessageCircle, Activity, LucideIcon, Zap, Briefcase, Rocket, Gem, Flame, Lightbulb, MessageSquare, MapPin, FileText, Compass, ArrowRight, Search, Headphones, Film, ShieldCheck, Coffee, BookOpen, ChevronDown } from "lucide-react";
 import { useTranslation, Trans } from "react-i18next";
 import { applyPageSeo, SITE_ORIGIN } from "@/lib/seo";
 import { PORTFOLIO_INQUIRY_ANCHOR, PORTFOLIO_NEWSLETTER_ANCHOR } from "@/config/marketing";
@@ -166,6 +166,8 @@ export default function BusinessCard() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const [isFlipped, setIsFlipped] = useState(false);
+  // 22 Dec 2026 (Elena): Other Products stays folded until the heading is clicked.
+  const [showOtherProducts, setShowOtherProducts] = useState(false);
   const isSpanish = (i18n.resolvedLanguage ?? i18n.language).toLowerCase().startsWith('es');
   // ?v= cache-buster: forces returning browsers to fetch the fresh PDF AND drop
   // their stale favicon mapping for the old URL (Chrome caches favicons per-URL).
@@ -438,7 +440,8 @@ export default function BusinessCard() {
       badge: t('section1.espaluz.badge'),
       extraLinks: [
         { action: t('section1.espaluz.action2'), link: "https://t.me/EspaLuzFamily_bot", className: "bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 hover:to-blue-400" },
-        { action: t('section1.espaluz.action3'), link: "https://t.me/Influencer_EspaLuz_bot", className: "bg-white/10 hover:bg-white/20 border border-white/10" }
+        { action: t('section1.espaluz.action3'), link: "https://t.me/Influencer_EspaLuz_bot", className: "bg-white/10 hover:bg-white/20 border border-white/10" },
+        { action: t('section1.espaluz.action4'), link: "https://app.espaluz.lat", className: "bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400" }
       ]
     },
     {
@@ -964,30 +967,21 @@ export default function BusinessCard() {
                   transition={{ delay: 0.5 }}
                   className="mb-12"
                 >
-                  <div className="flex items-center gap-3 mb-6">
+                  <button
+                    type="button"
+                    onClick={() => setShowOtherProducts((v) => !v)}
+                    aria-expanded={showOtherProducts}
+                    aria-controls="other-products-panel"
+                    className="flex items-center gap-3 mb-6 text-left group cursor-pointer"
+                  >
                     <Briefcase className="w-6 h-6 text-purple-400" />
-                    <h2 className="text-2xl font-bold">{t('otherProducts.title')}</h2>
-                  </div>
+                    <h2 className="text-2xl font-bold group-hover:text-purple-200 transition-colors">{t('otherProducts.title')}</h2>
+                    <ChevronDown className={`w-6 h-6 text-purple-400 transition-transform duration-300 ${showOtherProducts ? 'rotate-180' : ''}`} />
+                  </button>
 
-                  <div className="backdrop-blur-xl bg-white/[0.03] rounded-2xl p-6 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_2px_8px_rgba(139,92,246,0.08)]">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {/* Product 1 */}
-                      <motion.a
-                        href={t('otherProducts.product1.link')}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        whileHover={{ scale: 1.02 }}
-                        className="p-4 rounded-lg bg-purple-600/10 border border-purple-500/30 hover:border-purple-400/60 transition-all group"
-                      >
-                        <h3 className="text-sm font-bold text-purple-300 mb-1 group-hover:text-purple-200 transition-colors">
-                          {t('otherProducts.product1.name')}
-                        </h3>
-                        <p className="text-xs text-gray-400 leading-relaxed">
-                          {t('otherProducts.product1.desc')}
-                        </p>
-                      </motion.a>
-
+                  {showOtherProducts && (
+                  <div id="other-products-panel" className="backdrop-blur-xl bg-white/[0.03] rounded-2xl p-6 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_2px_8px_rgba(139,92,246,0.08)]">
+                    <div className="grid grid-cols-1 gap-4">
                       {/* Product 2 - Atuona */}
                       <motion.div
                         whileHover={{ scale: 1.02 }}
@@ -1017,6 +1011,7 @@ export default function BusinessCard() {
 
                     </div>
                   </div>
+                  )}
                 </motion.section>
 
                 {/* TALENT & TECH STACK */}
