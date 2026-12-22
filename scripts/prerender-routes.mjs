@@ -61,7 +61,7 @@ const PORTFOLIO_ARTICLE = `
       <article>
         <header>
           <h1>Elena Revicheva — AI Products Portfolio: Live Agents, AI Audits &amp; Fractional AI Lead</h1>
-          <p>Working portfolio with live demos. Elena Revicheva, Applied AI &amp; Implementation Lead and former Deputy CEO &amp; Chief Legal Officer, in Panama (UTC-5, remote; English, Spanish intermediate): production WhatsApp/Telegram agents, end-to-end AI automation, GEO/AEO/tech-SEO for AI search, AI video pipelines, and AI reliability.</p>
+          <p>Working portfolio with live demos. Elena Revicheva, Applied AI &amp; Implementation Lead and former Deputy CEO &amp; Chief Legal Officer, in Panama (UTC-5, remote; English, Russian native, basic Spanish): production WhatsApp/Telegram agents, end-to-end AI automation, GEO/AEO/tech-SEO for AI search, AI video pipelines, and AI reliability.</p>
           <p>15 repositories · 7 live products · 7 AI agents in production. Designed, directed and operated by Elena Revicheva. She translates business needs into working AI systems, defines their architecture and workflows, selects and integrates the tools, sets requirements, reviews and tests the results, and oversees performance in production. AI coding agents, including Claude Code and Cursor, generate and run the code under her direction.</p>
           <p><small>Live = running and serving people today. Agents = the AI workers that run the products and the lab.</small></p>
           ${CONTACT_LINKS}
@@ -125,7 +125,7 @@ const PORTFOLIO_ARTICLE = `
           <ul>
             <li>15 repositories · 7 live products · 7 AI agents in production — designed, directed and operated by Elena; AI coding agents (Claude Code, Cursor) generate and run the code under her direction.</li>
             <li>7 years Deputy CEO/CLO before AI implementation: she ships systems AND explains them to boards.</li>
-            <li>English and Spanish (intermediate), based in Panama (UTC-5), remote-friendly.</li>
+            <li>Works in English; Russian native; basic Spanish. Based in Panama (UTC-5), remote-friendly.</li>
             <li>She ships in days what agencies quote in months.</li>
           </ul>
         </section>
