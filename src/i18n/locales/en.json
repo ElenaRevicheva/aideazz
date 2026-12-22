@@ -144,7 +144,7 @@
   "vibeCoding": {
     "badge": "Engineering Approach",
     "title": "AI-Augmented Development",
-    "subtitle": "Production AI systems built with AI — Claude Code, Cursor, LangGraph, and multi-model orchestration compress months of engineering into weeks. The result: a 10-agent ecosystem (9 live 24/7) shipped solo in 15 months for under $15K total infrastructure cost.",
+    "subtitle": "Production AI systems built with AI coding agents — Claude Code, Cursor, LangGraph and multi-model orchestration compress months of engineering into weeks. The result: 15 repositories, 7 live products and 7 AI agents in production in 15 months, for under $15K total infrastructure cost.",
     "emotionalIntelligence": "Emotional Intelligence Layer",
     "emotionalDescription": "AI systems that recognise context and emotional state — not just keywords — enabling agents that respond with genuine relevance rather than generic output.",
     "adaptiveLearning": "Persistent Memory Architecture",
@@ -187,23 +187,23 @@
     "transformationTitle": "Built for Transformation",
     "transformationDescription": "In a world of rapid change, we need AI that doesn't just process information — we need AI that helps us navigate the emotional journey of growth, adaptation, and transformation.",
     "transformationHighlight": "That's what AIdeazz delivers.",
-    "founderTitle": "Solo Founder, AI Entrepreneur & Vibe Coder",
+    "founderTitle": "Founder, AIdeazz AI Lab · Applied AI & Implementation Lead",
     "founderLink": "Elena Revicheva, Business portfolio",
     "founderBio1": "Former IT Executive and CLO in Russian regional E-government, residing in Panama since 2022.",
-    "panamaDevSince": "Building AIdeazz solo since March 2025 — shipping continuously through April 2026.",
+    "panamaDevSince": "Building AIdeazz since March 2025 — shipping continuously through April 2026.",
     "videoButtonText": "Long story - video short",
     "founderPhase1Title": "Executive Leadership (2011–2018)",
     "founderPhase1Desc": "7 years as Deputy CEO & CLO — board-level governance, enterprise digital transformation, and cross-functional programs in regulated environments.",
     "founderPhase2Title": "Applied AI Builder (2025–Present)",
-    "founderPhase2Desc": "Self-taught via Cursor & Claude Code. 10-agent ecosystem (9 in production, AILA in design) on Oracle Cloud at $0/month. LangGraph stateful pipelines + pgvector RAG live. Multi-model routing: 76% Groq / 24% Claude. 131-test eval harness.",
-    "founderStat1": "9 live",
-    "founderStat1Label": "agents in production · AILA in design",
+    "founderPhase2Desc": "Directs AI coding agents (Cursor, Claude Code). 15 repositories, 7 live products and 7 AI agents in production on Oracle Cloud at $0/month. LangGraph stateful pipelines + pgvector RAG live. LLM failover across 5 providers. Own evaluation tests.",
+    "founderStat1": "7 live",
+    "founderStat1Label": "products · 7 AI agents in production",
     "founderStat2": "$0/month",
     "founderStat2Label": "Oracle Cloud infra",
-    "founderStat3": "76/24%",
-    "founderStat3Label": "Groq / Claude routing",
+    "founderStat3": "5",
+    "founderStat3Label": "AI providers · automatic failover",
     "founderStat4": "13 months",
-    "founderStat4Label": "solo-built · <$15K total"
+    "founderStat4Label": "designed & directed · <$15K total"
   },
   "investor": {
     "badge": "Investment Opportunity",
@@ -361,7 +361,7 @@
     "emailButton": "E-mail",
     "callChatButton": "WhatsApp",
     "footerTitle": "Built for Humans. By Agents with Agents.",
-    "footerDescription": "AIdeazz is a grassroots platform led by a solo founder with a vision:",
+    "footerDescription": "AIdeazz is a grassroots platform led by its founder with a vision:",
     "footerHighlight": "AI that doesn't just compute, but connects, understands, and helps us all thrive through life's transformations.",
     "footerTagline": "AIdeazz.xyz • Emotional AI • Web3 Native • Human-Centered",
     "inquiryTitle": "Applied AI, agents & automation",
@@ -510,7 +510,7 @@
       "title": "Writing — AIdeazz | Elena Revicheva",
       "description": "Articles on building production AI systems, multi-agent operations, and what it takes to ship.",
       "ogTitle": "Writing — AIdeazz",
-      "ogDescription": "Notes from a 10-agent ecosystem (9 in production, AILA in design) — architecture, trade-offs, and lessons learned.",
+      "ogDescription": "Notes from 7 live AI products and 7 AI agents in production — architecture, trade-offs, and lessons learned.",
       "twitterTitle": "Writing — AIdeazz | Elena Revicheva",
       "twitterDescription": "Production AI systems, multi-agent operations, and lessons from shipping the AIdeazz agent fleet on Oracle Cloud."
     },
@@ -623,21 +623,21 @@
     "title": "Engineering Track Record",
     "background": {
       "title": "Background",
-      "text": "7 years in Russian E-government as Chief Executive in IT Project Management and CLO. Relocated to Panama in 2022 — transitioned from executive management to hands-on AI engineering, shipping a 10-agent ecosystem (9 in production 24/7, AILA in design) solving real problems across language learning, job automation, code review, and content generation."
+      "text": "7 years in Russian E-government as Chief Executive in IT Project Management and CLO. Relocated to Panama in 2022 — moved from executive management into applied AI implementation, directing AI coding agents to build and run 7 live products and 7 AI agents in production, solving real problems across language learning, job automation, code review, and content generation."
     },
     "timeline": {
       "title": "March 2025 — June 2026",
       "subtitle": "15 Months of Shipping",
       "keyStats": "Output:",
-      "stat1": "10-agent ecosystem: 9 in production 24/7 + AILA in design (TypeScript, Python, Node.js)",
-      "stat2": "LangGraph stateful pipelines · pgvector RAG · LangChain · 131-test eval harness · 9 AI/ML services integrated"
+      "stat1": "15 repositories · 7 live products · 7 AI agents in production (TypeScript, Python, Node.js)",
+      "stat2": "LangGraph stateful pipelines · pgvector RAG · LangChain · own evaluation tests · 9 AI/ML services integrated"
     },
     "vibeAdvantage": {
       "title": "AI-ASSISTED DEVELOPMENT AT SCALE",
-      "desc": "10-agent ecosystem shipped in 15 months, solo, for <$15K total infrastructure cost — using Claude Code, Cursor, LangGraph, and multi-model orchestration:",
+      "desc": "7 live products and 7 AI agents in production in 15 months, for <$15K total infrastructure cost — directing Claude Code, Cursor, LangGraph and multi-model orchestration:",
       "traditional": "Traditional Team:",
       "traditionalCost": "$900K+/year",
-      "vibeCoding": "AI-Assisted Solo:",
+      "vibeCoding": "AI-directed:",
       "vibeCost": "<$15K total",
       "result": "Result: 98% cost reduction • 10x faster iteration • All agents live 24/7 on Oracle Cloud"
     },
@@ -652,7 +652,7 @@
       "strength4": "Multi-modal AI pipelines — text, voice (TTS/Whisper), image (Flux 2 Pro), multi-provider video (Luma/Runway/Veo/Kling), automated film assembly (ffmpeg), OCR",
       "strength5": "Cross-platform delivery — Web, Telegram, WhatsApp, Twitter, blockchain",
       "strength6": "Infrastructure & DevOps — Oracle Cloud, systemd, PM2, mTLS, CI/CD",
-      "strength7": "0→1 execution — 10-agent ecosystem shipped, 9 live 24/7",
+      "strength7": "0→1 execution — 7 live products and 7 AI agents in production",
       "strength8": "AI-assisted development — Claude Code, Cursor, rapid prototyping to production",
       "strength9": "Bilingual product design (EN/ES) — i18n, localization across 21 countries"
     },
@@ -671,7 +671,7 @@
       "role10": "Founding Engineer",
       "investment": {
         "title": "What I Bring to Your Team",
-        "desc": "10-agent ecosystem shipped solo — 9 live 24/7 • Multi-model LLM orchestration (Claude/GPT/Groq/Grok) • Full-stack: React frontend + Python/Node backend • Oracle Cloud infrastructure running 24/7 • Executive background in digital transformation",
+        "desc": "7 live products and 7 AI agents in production • Multi-model LLM orchestration (Claude/GPT/Groq/Grok) • Full-stack: React frontend + Python/Node backend • Oracle Cloud infrastructure running 24/7 • Executive background in digital transformation",
         "button": "Deck"
       },
       "hybrid": {
@@ -679,7 +679,7 @@
         "item1": "I ship end-to-end — from architecture to production deployment to user feedback",
         "item1Button": "Pitch",
         "item2": "Founder discipline: I treat every project like my own — ownership, urgency, zero waste",
-        "item3": "7 years executive management + 15 months hands-on AI engineering = systems thinking + execution speed"
+        "item3": "7 years executive management + 15 months directing AI implementation = systems thinking + execution speed"
       },
       "closing": "Explore my resume",
       "wiki": "Explore my WIKI"

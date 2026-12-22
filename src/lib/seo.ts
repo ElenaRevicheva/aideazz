@@ -12,13 +12,13 @@ export const PERSON_OG_IMAGE = `${SITE_ORIGIN}/elena-og.jpg`;
 
 /** Same strings as index.html — used when mounting `/` so meta resets after visiting /portfolio etc. */
 export const HOME_SEO = {
-  title: "AIdeazz — Live AI Products, AI Audits & Fractional CTO",
+  title: "AIdeazz — Live AI Products, AI Audits & Fractional AI Lead",
   description:
-    "Work with proven AI: 9 live products, a free AI Visibility Audit API, and AEO/GEO/tech-SEO services. Working portfolio with live demos at aideazz.xyz/portfolio.",
-  ogTitle: "AIdeazz — Live AI Products, Visibility Audits & Fractional CTO",
+    "Work with proven AI: 7 live products, a free AI Visibility Audit API, and AEO/GEO/tech-SEO services. Working portfolio with live demos at aideazz.xyz/portfolio.",
+  ogTitle: "AIdeazz — Live AI Products, Visibility Audits & Fractional AI Lead",
   ogDescription:
     "9 AI products in production, a free AI Visibility Audit API, and AEO/GEO/tech-SEO services — working portfolio with live demos at aideazz.xyz/portfolio.",
-  twitterTitle: "AIdeazz — Live AI Products, Visibility Audits & Fractional CTO",
+  twitterTitle: "AIdeazz — Live AI Products, Visibility Audits & Fractional AI Lead",
   twitterDescription:
     "9 AI products in production, a free AI Visibility Audit API, and AEO/GEO/tech-SEO services — working portfolio with live demos at aideazz.xyz/portfolio.",
   canonicalUrl: `${SITE_ORIGIN}/`,

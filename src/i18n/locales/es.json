@@ -144,7 +144,7 @@
   "vibeCoding": {
     "badge": "Metodología de Ingeniería",
     "title": "Desarrollo Aumentado por IA",
-    "subtitle": "Sistemas de IA en producción construidos con IA — Claude Code, Cursor, LangGraph y orquestación multi-modelo comprimen meses de ingeniería en semanas. El resultado: un ecosistema de 10 agentes (9 en vivo 24/7) desarrollado en solitario en 15 meses por menos de $15K en infraestructura.",
+    "subtitle": "Sistemas de IA en producción construidos con agentes de código IA — Claude Code, Cursor, LangGraph y orquestación multi-modelo comprimen meses de ingeniería en semanas. El resultado: 15 repositorios, 7 productos en vivo y 7 agentes de IA en producción en 15 meses, por menos de $15K en infraestructura.",
     "emotionalIntelligence": "Capa de Inteligencia Emocional",
     "emotionalDescription": "Sistemas de IA que reconocen el contexto y el estado emocional — no solo palabras clave — permitiendo agentes que responden con relevancia genuina en lugar de respuestas genéricas.",
     "adaptiveLearning": "Arquitectura de Memoria Persistente",
@@ -187,23 +187,23 @@
     "transformationTitle": "Construido para la Transformación",
     "transformationDescription": "En un mundo de cambio rápido, necesitamos IA que no solo procese información — necesitamos IA que nos ayude a navegar el viaje emocional de crecimiento, adaptación y transformación.",
     "transformationHighlight": "Eso es lo que AIdeazz entrega.",
-    "founderTitle": "Fundadora Solitaria, Emprendedora de IA y Vibe Coder",
+    "founderTitle": "Fundadora de AIdeazz AI Lab · Líder de IA Aplicada e Implementación",
     "founderLink": "Elena Revicheva, Portafolio de negocios",
     "founderBio1": "Antigua Ejecutiva de TI y CLO en E-gobierno regional ruso, residiendo en Panamá desde 2022.",
-    "panamaDevSince": "Construyendo AIdeazz en solitario desde marzo de 2025 — entregas continuas hasta abril de 2026.",
+    "panamaDevSince": "Construyendo AIdeazz desde marzo de 2025 — entregas continuas hasta abril de 2026.",
     "videoButtonText": "Historia larga - video corto",
     "founderPhase1Title": "Liderazgo Ejecutivo (2011–2018)",
     "founderPhase1Desc": "7 años como Vicepresidenta y CLO — gobernanza a nivel directivo, transformación digital empresarial y programas multifuncionales en entornos regulados.",
     "founderPhase2Title": "Constructora de IA Aplicada (2025–Presente)",
-    "founderPhase2Desc": "Autodidacta con Cursor y Claude Code. Ecosistema de 10 agentes (9 en producción, AILA en diseño) en Oracle Cloud a $0/mes. LangGraph + pgvector RAG en vivo. Enrutamiento multi-modelo: 76% Groq / 24% Claude. 131 tests de evaluación.",
-    "founderStat1": "9 en vivo",
-    "founderStat1Label": "agentes en producción · AILA en diseño",
+    "founderPhase2Desc": "Dirige agentes de código IA (Cursor, Claude Code). 15 repositorios, 7 productos en vivo y 7 agentes de IA en producción en Oracle Cloud a $0/mes. LangGraph + pgvector RAG en vivo. Failover LLM entre 5 proveedores. Tests de evaluación propios.",
+    "founderStat1": "7 en vivo",
+    "founderStat1Label": "productos · 7 agentes de IA en producción",
     "founderStat2": "$0/mes",
     "founderStat2Label": "infra Oracle Cloud",
-    "founderStat3": "76/24%",
-    "founderStat3Label": "Groq / Claude",
+    "founderStat3": "5",
+    "founderStat3Label": "proveedores de IA · failover automático",
     "founderStat4": "13 meses",
-    "founderStat4Label": "construido sola · <$15K total"
+    "founderStat4Label": "diseñado y dirigido · <$15K total"
   },
   "investor": {
     "badge": "Oportunidad de Inversión",
@@ -361,7 +361,7 @@
     "emailButton": "E-mail",
     "callChatButton": "WhatsApp",
     "footerTitle": "Construido para Humanos. Por Agentes con Agentes.",
-    "footerDescription": "AIdeazz es una plataforma de base liderada por una fundadora solitaria con una visión:",
+    "footerDescription": "AIdeazz es una plataforma de base liderada por su fundadora con una visión:",
     "footerHighlight": "IA que no solo computa, sino que conecta, entiende y ayuda a todos a prosperar a través de las transformaciones de la vida.",
     "footerTagline": "AIdeazz.xyz • IA Emocional • Nativo Web3 • Centrado en el Humano",
     "inquiryTitle": "IA aplicada, agentes y automatización",
@@ -510,7 +510,7 @@
       "title": "Artículos — AIdeazz | Elena Revicheva",
       "description": "Textos sobre sistemas de IA en producción, operaciones multiagente y lo que implica publicar con fiabilidad.",
       "ogTitle": "Artículos — AIdeazz",
-      "ogDescription": "Notas desde un ecosistema de 10 agentes (9 en producción, AILA en diseño): arquitectura, trade-offs y lecciones.",
+      "ogDescription": "Notas desde 7 productos de IA en vivo y 7 agentes de IA en producción: arquitectura, trade-offs y lecciones.",
       "twitterTitle": "Artículos — AIdeazz | Elena Revicheva",
       "twitterDescription": "IA en producción, operación multiagente y lecciones al operar la flota de agentes AIdeazz en Oracle Cloud."
     },
@@ -623,21 +623,21 @@
     "title": "Trayectoria de Ingeniería",
     "background": {
       "title": "Antecedentes",
-      "text": "7 años en E-gobierno Ruso como Directora Ejecutiva en Gestión de Proyectos IT y CLO. Reubicada a Panamá en 2022 — transición de gestión ejecutiva a ingeniería IA práctica, lanzando un ecosistema de 10 agentes (9 en producción 24/7, AILA en diseño) que resuelve problemas reales en aprendizaje de idiomas, automatización de empleo, revisión de código y generación de contenido."
+      "text": "7 años en E-gobierno Ruso como Directora Ejecutiva en Gestión de Proyectos IT y CLO. Reubicada a Panamá en 2022 — de la gestión ejecutiva a la implementación de IA aplicada, dirigiendo agentes de código IA para construir y operar 7 productos en vivo y 7 agentes de IA en producción, que resuelven problemas reales en aprendizaje de idiomas, automatización de empleo, revisión de código y generación de contenido."
     },
     "timeline": {
       "title": "Marzo 2025 — Junio 2026",
       "subtitle": "15 Meses de Producción",
       "keyStats": "Resultado:",
-      "stat1": "Ecosistema de 10 agentes: 9 en producción 24/7 + AILA en diseño (TypeScript, Python, Node.js)",
-      "stat2": "LangGraph pipelines · pgvector RAG · LangChain · 131 tests de evaluación · 9+ servicios IA/ML integrados"
+      "stat1": "15 repositorios · 7 productos en vivo · 7 agentes de IA en producción (TypeScript, Python, Node.js)",
+      "stat2": "LangGraph pipelines · pgvector RAG · LangChain · tests de evaluación propios · 9+ servicios IA/ML integrados"
     },
     "vibeAdvantage": {
       "title": "DESARROLLO ASISTIDO POR IA A ESCALA",
-      "desc": "Ecosistema de 10 agentes lanzado en 15 meses, en solitario, por <$15K de costo total de infraestructura — usando Claude Code, Cursor, LangGraph y orquestación multi-modelo:",
+      "desc": "7 productos en vivo y 7 agentes de IA en producción en 15 meses, por <$15K de costo total de infraestructura — dirigiendo Claude Code, Cursor, LangGraph y orquestación multi-modelo:",
       "traditional": "Equipo Tradicional:",
       "traditionalCost": "$900K+/año",
-      "vibeCoding": "Solo con IA:",
+      "vibeCoding": "Dirigido con IA:",
       "vibeCost": "<$15K total",
       "result": "Resultado: 98% reducción de costos • 10x más rápida iteración • Todos los agentes 24/7 en Oracle Cloud"
     },
@@ -652,7 +652,7 @@
       "strength4": "Pipelines IA multi-modal — texto, voz (TTS/Whisper), imagen (Flux 2 Pro), video multi-proveedor (Luma/Runway/Veo/Kling), ensamblaje automático de películas (ffmpeg), OCR",
       "strength5": "Entrega cross-platform — Web, Telegram, WhatsApp, Twitter, blockchain",
       "strength6": "Infraestructura y DevOps — Oracle Cloud, systemd, PM2, mTLS, CI/CD",
-      "strength7": "Ejecución 0→1 — ecosistema de 10 agentes lanzado, 9 en vivo 24/7",
+      "strength7": "Ejecución 0→1 — 7 productos en vivo y 7 agentes de IA en producción",
       "strength8": "Desarrollo asistido por IA — Claude Code, Cursor, prototipado rápido a producción",
       "strength9": "Diseño de producto bilingüe (EN/ES) — i18n, localización en 21 países"
     },
@@ -671,7 +671,7 @@
       "role10": "Founding Engineer",
       "investment": {
         "title": "Lo Que Aporto a Tu Equipo",
-        "desc": "Ecosistema de 10 agentes construido en solitario — 9 en vivo 24/7 • Orquestación LLM multi-modelo (Claude/GPT/Groq/Grok) • Full-stack: frontend React + backend Python/Node • Infraestructura Oracle Cloud 24/7 • Experiencia ejecutiva en transformación digital",
+        "desc": "7 productos en vivo y 7 agentes de IA en producción • Orquestación LLM multi-modelo (Claude/GPT/Groq/Grok) • Full-stack: frontend React + backend Python/Node • Infraestructura Oracle Cloud 24/7 • Experiencia ejecutiva en transformación digital",
         "button": "Deck"
       },
       "hybrid": {
@@ -679,7 +679,7 @@
         "item1": "Entrego de punta a punta — desde arquitectura hasta despliegue en producción y feedback de usuarios",
         "item1Button": "Pitch",
         "item2": "Disciplina de fundadora: trato cada proyecto como propio — ownership, urgencia, cero desperdicio",
-        "item3": "7 años de gestión ejecutiva + 15 meses de ingeniería IA práctica = pensamiento sistémico + velocidad de ejecución"
+        "item3": "7 años de gestión ejecutiva + 15 meses dirigiendo implementación de IA = pensamiento sistémico + velocidad de ejecución"
       },
       "closing": "Explora mi currículum",
       "wiki": "Explora mi WIKI"

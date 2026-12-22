@@ -6,15 +6,15 @@ export default function About() {
     applyPageSeo({
       title: "Elena Revicheva — Executive-Turned-AI-Builder | AIdeazz",
       description:
-        "Elena Revicheva: 7 years as Deputy CEO in digital infrastructure, now building production AI systems. 10-agent ecosystem (9 in production) running on Oracle Cloud at $0/month.",
+        "Elena Revicheva: 7 years as Deputy CEO in digital infrastructure, now Applied AI & Implementation Lead: 7 live products and 7 AI agents in production on Oracle Cloud at $0/month.",
       canonicalUrl: `${SITE_ORIGIN}/about`,
       ogType: "profile",
       ogTitle: "Elena Revicheva — Executive-Turned-AI-Builder | AIdeazz",
       ogDescription:
-        "7 years board-level executive. 10-agent ecosystem (9 in production). LangGraph + pgvector RAG live. $0/month on Oracle Cloud.",
+        "7 years board-level executive. 7 live products, 7 AI agents in production. LangGraph + pgvector RAG live. $0/month on Oracle Cloud.",
       twitterTitle: "Elena Revicheva — Executive-Turned-AI-Builder",
       twitterDescription:
-        "7 years Deputy CEO. 10-agent ecosystem (9 live). LangGraph stateful pipelines. pgvector RAG. $0/month infra.",
+        "7 years Deputy CEO. 7 live products, 7 AI agents in production. LangGraph stateful pipelines. pgvector RAG. $0/month infra.",
     });
 
     // JSON-LD Person schema for GEO
@@ -31,7 +31,7 @@ export default function About() {
       image: "https://aideazz.xyz/elena-og.jpg",
       jobTitle: "AI Systems Builder & Former Deputy CEO",
       description:
-        "Executive-turned-AI-builder. 7 years Deputy CEO/CLO in digital infrastructure. Ships production AI systems: 10-agent ecosystem (9 in production, AILA in design), LangGraph stateful pipelines, pgvector RAG, multi-model LLM routing, voice pipelines. $0/month on Oracle Cloud.",
+        "Applied AI & Implementation Lead, former Deputy CEO & Chief Legal Officer (7 years, digital infrastructure). Designs, directs and operates production AI systems: 15 repositories, 7 live products and 7 AI agents in production; AI coding agents (Claude Code, Cursor) generate and run the code under her direction. $0/month on Oracle Cloud.",
       knowsAbout: [
         "AI Agents", "Multi-model LLM Routing", "LangGraph", "pgvector RAG",
         "Claude API", "GPT API", "Voice Pipelines", "Oracle Cloud",
@@ -74,7 +74,7 @@ export default function About() {
               </div>
             </div>
             <p className="text-gray-300 text-lg leading-relaxed">
-              I spent seven years as a Deputy CEO running digital infrastructure programs at the board level. In 2025, I started building AI systems myself. I now run a <strong className="text-white">10-agent ecosystem</strong> (9 in production, AILA in design) on a single Oracle Cloud server at <strong className="text-white">$0/month</strong> infrastructure cost.
+              I spent seven years as a Deputy CEO running digital infrastructure programs at the board level. In 2025, I started building AI systems by directing AI coding agents. I now run <strong className="text-white">7 live products and 7 AI agents in production</strong> on a single Oracle Cloud server at <strong className="text-white">$0/month</strong> infrastructure cost.
             </p>
           </header>
 
@@ -111,10 +111,10 @@ export default function About() {
             <h3 className="text-xl font-semibold mb-4 text-white">The Numbers</h3>
             <div className="grid grid-cols-2 gap-4 mb-6">
               {[
-                ["9 live", "agents in production 24/7 (10 total ecosystem)"],
+                ["7 live", "products · 7 AI agents in production 24/7"],
                 ["$0/month", "Oracle Cloud Always Free"],
-                ["76% / 24%", "Groq (speed) / Claude (reasoning)"],
-                ["131 tests", "eval framework · LangGraph pipeline live"],
+                ["5 providers", "automatic LLM failover"],
+                ["Own tests", "evaluation framework · LangGraph pipeline live"],
               ].map(([stat, label]) => (
                 <div key={stat} className="bg-white/5 rounded-xl p-4 border border-white/5">
                   <div className="text-2xl font-bold text-purple-300">{stat}</div>
