@@ -238,8 +238,8 @@ export default function BusinessCard() {
         "name": "Elena Revicheva",
         "url": "https://aideazz.xyz/portfolio",
         "image": "https://aideazz.xyz/elena-og.jpg",
-        "jobTitle": "Applied AI Engineer & AI Systems Builder — Agents, AI Marketing, CRM & Revenue Automation",
-        "description": "Executive-turned-AI-builder. 7 years Deputy CEO/CLO in digital infrastructure. Ships production AI systems: 10-agent ecosystem (9 in production, AILA in design), LangGraph stateful pipelines, pgvector RAG, multi-model LLM routing (76% Groq / 24% Claude), voice pipelines. $0/month on Oracle Cloud.",
+        "jobTitle": "Applied AI & Implementation Lead — former Deputy CEO & Chief Legal Officer",
+        "description": "Former Deputy CEO & Chief Legal Officer of a public e-government operator (7 years). 15 repositories · 7 live products · 7 AI agents in production. Designed, directed and operated by Elena Revicheva. She translates business needs into working AI systems, defines their architecture and workflows, selects and integrates the tools, sets requirements, reviews and tests the results, and oversees performance in production. AI coding agents, including Claude Code and Cursor, generate and run the code under her direction.",
         "knowsAbout": ["AI Agents", "Multi-model LLM Routing", "LangGraph", "pgvector RAG", "Claude API", "GPT API", "Whisper Voice Pipeline", "Oracle Cloud", "Python", "TypeScript", "AI Automation", "Multi-agent Orchestration", "Telegram Bot Development", "WhatsApp API"],
         "sameAs": [
           "https://linkedin.com/in/elenarevicheva",
@@ -270,8 +270,8 @@ export default function BusinessCard() {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Fractional CTO for AI Startups",
-              "description": "Hands-on technical leadership backed by a live 10-agent production ecosystem: architecture, LLM cost control, CI/CD, and revenue automation (HubSpot CRM, lead concierge, payments)."
+              "name": "Fractional AI Lead for startups and service businesses",
+              "description": "AI implementation leadership backed by 7 live products and 7 AI agents in production: architecture and workflows, LLM cost control, and revenue automation (HubSpot CRM, lead concierge, payments). Fractional AI leadership and implementation: typically $3,500–5,000/month. Full-time roles and longer-term engagements welcome. Other arrangements can be discussed."
             }
           }
         ]

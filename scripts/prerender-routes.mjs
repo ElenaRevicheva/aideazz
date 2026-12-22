@@ -60,8 +60,10 @@ const PORTFOLIO_ARTICLE = `
       <main>
       <article>
         <header>
-          <h1>Elena Revicheva — AI Products Portfolio: Live Agents, AI Audits &amp; Fractional CTO</h1>
-          <p>Working portfolio with live demos. Applied AI engineer and AI systems builder in Panama (UTC-5, remote, bilingual EN/ES): production WhatsApp/Telegram agents, end-to-end AI automation, GEO/AEO/tech-SEO for AI search, AI video pipelines, and AI reliability engineering. 10-agent ecosystem, 9 live 24/7, at $0/month infrastructure.</p>
+          <h1>Elena Revicheva — AI Products Portfolio: Live Agents, AI Audits &amp; Fractional AI Lead</h1>
+          <p>Working portfolio with live demos. Elena Revicheva, Applied AI &amp; Implementation Lead and former Deputy CEO &amp; Chief Legal Officer, in Panama (UTC-5, remote; English, Spanish intermediate): production WhatsApp/Telegram agents, end-to-end AI automation, GEO/AEO/tech-SEO for AI search, AI video pipelines, and AI reliability.</p>
+          <p>15 repositories · 7 live products · 7 AI agents in production. Designed, directed and operated by Elena Revicheva. She translates business needs into working AI systems, defines their architecture and workflows, selects and integrates the tools, sets requirements, reviews and tests the results, and oversees performance in production. AI coding agents, including Claude Code and Cursor, generate and run the code under her direction.</p>
+          <p><small>Live = running and serving people today. Agents = the AI workers that run the products and the lab.</small></p>
           ${CONTACT_LINKS}
         </header>
 
@@ -100,19 +102,19 @@ const PORTFOLIO_ARTICLE = `
           <p>Already have AI that gives wrong answers, or breaks when a provider retires a model? Elena tests it against your real cases, adds fallbacks so one outage can't take it down, and hands you the tests — so a bad update is caught by you, not your customers.</p>
 
 
-          <p><strong>How to start a project:</strong> email <a href="mailto:aipa@aideazz.xyz">aipa@aideazz.xyz</a>, message <a href="https://wa.me/50761666716">WhatsApp</a>, or <a href="https://calendly.com/elena_revicheva/coffee-chat">book a call</a>. Typical engagement: $3,500–$5,000/month fractional, or $40–$70/hour consulting.</p>
+          <p><strong>How to start a project:</strong> email <a href="mailto:aipa@aideazz.xyz">aipa@aideazz.xyz</a>, message <a href="https://wa.me/50761666716">WhatsApp</a>, or <a href="https://calendly.com/elena_revicheva/coffee-chat">book a call</a>. Fractional AI leadership and implementation: typically $3,500–5,000/month. Full-time roles and longer-term engagements welcome. Other arrangements can be discussed.</p>
         </section>
 
         <section>
           <h2>Which AI products are live right now?</h2>
           <ul>
-            <li><a href="https://t.me/EspaLuzFamily_bot">EspaLuz on Telegram</a> and <a href="https://wa.me/50766623757">EspaLuz on WhatsApp</a> — bilingual AI Spanish tutor with 2-layer persistent memory (LangChain + pgvector RAG); paying subscribers 15+ months.</li>
+            <li><a href="https://t.me/EspaLuzFamily_bot">EspaLuz on Telegram</a> and <a href="https://wa.me/50766623757">EspaLuz on WhatsApp</a> — bilingual AI Spanish tutor with 2-layer persistent memory (LangChain + pgvector RAG), on WhatsApp, Telegram and the web.</li>
             <li><a href="https://t.me/Influencer_EspaLuz_bot">EspaLuz Influencer</a> — autonomous content agent for the EspaLuz brand.</li>
             <li><a href="https://aideazz.xyz/api">AI Visibility Audit API</a> — free public AEO/GEO/tech-SEO scoring endpoint with weekly self-audit CI.</li>
-            <li><a href="https://x.com/reviceva">ALGOM Alpha</a> — crypto education and transparent paper-trading bot on X.</li>
+            <li><a href="https://x.com/reviceva">ALGOM Alpha</a> — crypto education and transparent paper trading (X posting paused).</li>
             <li><a href="https://atuona.xyz">Atuona</a> — AI creative co-founder: poetry → images → films → NFTs (<a href="https://atuona.xyz/aifilmstudio">AI Film Studio</a>).</li>
             <li><a href="https://aideazz.xyz/atlas">WHITESPACE / Atlas</a> — agentic creative-angle intelligence for media buying.</li>
-            <li><a href="https://github.com/ElenaRevicheva/VibeJobHunterAIPA_AIMCF">VibeJobHunter</a> — autonomous job-search agent: LangGraph 7-node pipeline, 131-test eval harness.</li>
+            <li><a href="https://github.com/ElenaRevicheva/VibeJobHunterAIPA_AIMCF">VibeJobHunter</a> — job-search agent: finds and scores jobs, drafts the letter and CV; a person submits. LangGraph pipeline with its own evaluation tests.</li>
             <li><a href="https://github.com/ElenaRevicheva/AIPA_AITCF">CTO AIPA</a> — AI technical co-founder: code review, webhooks, Oracle-backed memory.</li>
             <li><a href="https://github.com/ElenaRevicheva/aideazz">This site</a> — bilingual React/Vite with automated daily blog and stacked GEO surfaces.</li>
           </ul>
@@ -121,16 +123,16 @@ const PORTFOLIO_ARTICLE = `
         <section>
           <h2>Why work with Elena Revicheva?</h2>
           <ul>
-            <li>10 production AI systems running 24/7 — built solo, AI-augmented (Claude Code + Cursor).</li>
-            <li>7 years Deputy CEO/CLO before engineering: she ships systems AND explains them to boards.</li>
-            <li>Bilingual EN/ES, based in Panama (UTC-5), remote-friendly.</li>
+            <li>15 repositories · 7 live products · 7 AI agents in production — designed, directed and operated by Elena; AI coding agents (Claude Code, Cursor) generate and run the code under her direction.</li>
+            <li>7 years Deputy CEO/CLO before AI implementation: she ships systems AND explains them to boards.</li>
+            <li>English and Spanish (intermediate), based in Panama (UTC-5), remote-friendly.</li>
             <li>She ships in days what agencies quote in months.</li>
           </ul>
         </section>
 
         <section lang="es">
           <h2>¿Qué construye Elena? (Español)</h2>
-          <p>Ingeniera de IA aplicada en Panamá: agentes de IA para WhatsApp y Telegram (bilingües EN/ES), automatización de extremo a extremo, visibilidad en búsqueda con IA (GEO · AEO · SEO técnico), generación de video con IA y fiabilidad de sistemas de IA. Empieza con la <a href="https://aideazz.xyz/api">auditoría gratuita de visibilidad IA</a> o escribe por <a href="https://wa.me/50761666716">WhatsApp</a>.</p>
+          <p>Líder de IA aplicada e implementación en Panamá, ex Vice-CEO y Directora Jurídica: agentes de IA para WhatsApp y Telegram (bilingües EN/ES), automatización de extremo a extremo, visibilidad en búsqueda con IA (GEO · AEO · SEO técnico), generación de video con IA y fiabilidad de sistemas de IA. Empieza con la <a href="https://aideazz.xyz/api">auditoría gratuita de visibilidad IA</a> o escribe por <a href="https://wa.me/50761666716">WhatsApp</a>.</p>
         </section>
 
         <footer>
