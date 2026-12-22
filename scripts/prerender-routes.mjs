@@ -111,7 +111,7 @@ const PORTFOLIO_ARTICLE = `
             <li><a href="https://t.me/EspaLuzFamily_bot">EspaLuz on Telegram</a> and <a href="https://wa.me/50766623757">EspaLuz on WhatsApp</a> — bilingual AI Spanish tutor with 2-layer persistent memory (LangChain + pgvector RAG), on WhatsApp, Telegram and the web.</li>
             <li><a href="https://t.me/Influencer_EspaLuz_bot">EspaLuz Influencer</a> — autonomous content agent for the EspaLuz brand.</li>
             <li><a href="https://aideazz.xyz/api">AI Visibility Audit API</a> — free public AEO/GEO/tech-SEO scoring endpoint with weekly self-audit CI.</li>
-            <li><a href="https://x.com/reviceva">ALGOM Alpha</a> — crypto education and transparent paper trading (X posting paused).</li>
+            <li><a href="https://x.com/reviceva">ALGOM Alpha</a> — crypto education for beginners and transparent paper trading.</li>
             <li><a href="https://atuona.xyz">Atuona</a> — AI creative co-founder: poetry → images → films → NFTs (<a href="https://atuona.xyz/aifilmstudio">AI Film Studio</a>).</li>
             <li><a href="https://aideazz.xyz/atlas">WHITESPACE / Atlas</a> — agentic creative-angle intelligence for media buying.</li>
             <li><a href="https://github.com/ElenaRevicheva/VibeJobHunterAIPA_AIMCF">VibeJobHunter</a> — job-search agent: finds and scores jobs, drafts the letter and CV; a person submits. LangGraph pipeline with its own evaluation tests.</li>

@@ -613,7 +613,7 @@
       "title": "ALGOM Alpha",
       "subtitle": "Coach Web3 y Crypto para Principiantes — Era Post-Estafa",
       "desc": "Bot educativo Web3 con IA para traders principiantes — detección de estafas, gestión de riesgo, psicología del trading y análisis técnico básico. Paper trading autónomo (cero dinero real) con datos en tiempo real de 5 exchanges, reportes honestos de ganancias y pérdidas en X.",
-      "traction": "~200 seguidores en X • 40% rotación de contenido educativo • Paper trading con resultados transparentes • Publicación en X en pausa",
+      "traction": "~200 seguidores en X • Educación cripto para principiantes • Paper trading con resultados transparentes",
       "tech": "Node.js, Eliza OS, Claude Sonnet 4, Groq (inferencia de modelos abiertos, conmutador de flota), CCXT (5 exchanges), CoinGecko, Twitter API v2, Oracle Cloud (PM2)",
       "action": "Seguir en X",
       "badge": "EN VIVO"
