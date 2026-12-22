@@ -435,13 +435,14 @@ export default function BusinessCard() {
       desc: t('section1.espaluz.desc'),
       traction: t('section1.espaluz.traction'),
       tech: t('section1.espaluz.tech'),
-      action: t('section1.espaluz.action'),
-      link: "https://wa.me/50766623757",
+      // 22 Dec 2026 (Elena): the web app (the paid product) is the first, purple button.
+      action: t('section1.espaluz.action4'),
+      link: "https://app.espaluz.lat",
       badge: t('section1.espaluz.badge'),
       extraLinks: [
+        { action: t('section1.espaluz.action'), link: "https://wa.me/50766623757", className: "bg-gradient-to-r from-green-600 to-emerald-500 hover:from-green-500 hover:to-emerald-400" },
         { action: t('section1.espaluz.action2'), link: "https://t.me/EspaLuzFamily_bot", className: "bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 hover:to-blue-400" },
-        { action: t('section1.espaluz.action3'), link: "https://t.me/Influencer_EspaLuz_bot", className: "bg-white/10 hover:bg-white/20 border border-white/10" },
-        { action: t('section1.espaluz.action4'), link: "https://app.espaluz.lat", className: "bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400" }
+        { action: t('section1.espaluz.action3'), link: "https://t.me/Influencer_EspaLuz_bot", className: "bg-white/10 hover:bg-white/20 border border-white/10" }
       ]
     },
     {
@@ -937,7 +938,7 @@ export default function BusinessCard() {
                               target="_blank"
                               rel="noreferrer"
                               onClick={(e) => e.stopPropagation()}
-                              className={`${AGENT_BTN_BASE} ${agent.extraLinks ? "bg-gradient-to-r from-green-600 to-emerald-500 hover:from-green-500 hover:to-emerald-400" : "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500"}`}
+                              className={`${AGENT_BTN_BASE} bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500`}
                             >
                               {agent.action} <ExternalLink className="w-4 h-4 shrink-0" />
                             </a>
@@ -969,7 +970,7 @@ export default function BusinessCard() {
                 >
                   <button
                     type="button"
-                    onClick={() => setShowOtherProducts((v) => !v)}
+                    onClick={(e) => { e.stopPropagation(); setShowOtherProducts((v) => !v); }}
                     aria-expanded={showOtherProducts}
                     aria-controls="other-products-panel"
                     className="flex items-center gap-3 mb-6 text-left group cursor-pointer"
