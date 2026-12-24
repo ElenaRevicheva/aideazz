@@ -161,6 +161,15 @@ async function main() {
       changefreq: "monthly",
       priority: "0.75",
     });
+    // 24 Dec 2026 (Elena): the Spanish twin, when the publisher shipped one (public/blog/<slug>/es/index.html).
+    if (fs.existsSync(path.join(BLOG_DIR, post.slug, "es", "index.html"))) {
+      entries.push({
+        loc: locUrl(`/blog/${post.slug}/es/`),
+        lastmod: dateOnly(post.publishedAt),
+        changefreq: "monthly",
+        priority: "0.7",
+      });
+    }
   }
 
   const urlElements = entries
