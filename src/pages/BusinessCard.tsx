@@ -444,22 +444,8 @@ export default function BusinessCard() {
         { action: t('section1.espaluz.action2'), link: "https://t.me/EspaLuzFamily_bot", className: "bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 hover:to-blue-400" },
         { action: t('section1.espaluz.action3'), link: "https://t.me/Influencer_EspaLuz_bot", className: "bg-white/10 hover:bg-white/20 border border-white/10" }
       ]
-    },
-    {
-      icon: Activity,
-      iconColor: "text-cyan-300",
-      iconBgFrom: "from-cyan-500/20",
-      iconBgTo: "to-blue-500/20",
-      iconGlow: "bg-cyan-500/20",
-      title: t('section1.algom.title'),
-      subtitle: t('section1.algom.subtitle'),
-      desc: t('section1.algom.desc'),
-      traction: t('section1.algom.traction'),
-      tech: t('section1.algom.tech'),
-      action: t('section1.algom.action'),
-      link: "https://x.com/reviceva",
-      badge: t('section1.algom.badge')
     }
+    // 24 Dec 2026 (Elena): ALGOM Alpha moved to "Other Products", after Atuona.
   ];
 
   const techStackByCategory = {
@@ -1006,6 +992,24 @@ export default function BusinessCard() {
                           </a>
                           <a href="https://github.com/ElenaRevicheva/AIPA_AITCF" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-white/5 hover:bg-white/15 transition-all text-xs font-semibold text-gray-400">
                             <Github className="w-3 h-3" /> AI Engine
+                          </a>
+                        </div>
+                      </motion.div>
+
+                      {/* ALGOM Alpha - moved here from Live products (Elena, 24 Dec 2026) */}
+                      <motion.div
+                        whileHover={{ scale: 1.02 }}
+                        className="p-4 rounded-lg bg-purple-600/10 border border-purple-500/30 hover:border-purple-400/60 transition-all"
+                      >
+                        <h3 className="text-sm font-bold text-purple-300 mb-1">
+                          {t('section1.algom.title')} <span className="font-normal text-gray-400">· {t('section1.algom.subtitle')}</span>
+                        </h3>
+                        <p className="text-xs text-gray-400 leading-relaxed mb-3">
+                          {t('section1.algom.desc')}
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          <a href="https://x.com/reviceva" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-purple-600/20 hover:bg-purple-600/40 transition-all text-xs font-semibold text-purple-300">
+                            {t('section1.algom.action')} <ExternalLink className="w-3 h-3" />
                           </a>
                         </div>
                       </motion.div>
