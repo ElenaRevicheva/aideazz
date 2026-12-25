@@ -38,6 +38,7 @@ https://aideazz.xyz/geo-manifest.json
 https://aideazz.xyz/humans.txt
 https://aideazz.xyz/CITATION.cff
 https://aideazz.xyz/robots.txt
+https://aideazz.xyz/blog/why-managing-ai-agents-feels-like-running-a-startup/
 https://aideazz.xyz/blog/portfolio-algom-alpha-moved-from-live-products-to-other-products-after-atuona-2026-12-24/
 https://aideazz.xyz/blog/homepage-about-remaining-portfolio-sections-same-positioning-2026-12-23/
 https://aideazz.xyz/blog/atuona-vimeo-display-name-now-kira-velerevich-2026-12-22/
