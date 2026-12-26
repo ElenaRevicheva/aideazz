@@ -615,7 +615,7 @@ export default function BusinessCard() {
                       <motion.div
                         whileHover={{ scale: 1.05 }}
                         transition={{ duration: 0.3 }}
-                        className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shadow-lg shadow-purple-500/50 ring-2 ring-purple-500/30 flex-shrink-0"
+                        className="pf-front-photo w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48 rounded-2xl overflow-hidden shadow-lg shadow-purple-500/50 ring-2 ring-purple-500/30 flex-shrink-0"
                       >
                         <img
                           src="/elena-photo-2026-full.jpg"
@@ -627,13 +627,13 @@ export default function BusinessCard() {
                         <h1 className="pf-name text-3xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">
                           {t('header.name')}
                         </h1>
-                        <p className="text-sm text-purple-300 mt-1">
+                        <p className="text-base lg:text-lg text-purple-300 mt-1">
                           {t('header.title')}
                         </p>
-                        <p className="text-xs text-gray-300 mt-2 max-w-xl">
+                        <p className="text-base text-gray-300 mt-3 max-w-2xl leading-relaxed">
                           {t('header.stats')}
                         </p>
-                        <div className="flex items-center gap-3 mt-2 text-xs text-gray-400">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-sm sm:text-base text-gray-400">
                           <span className="flex items-center gap-1">
                             <MapPin className="w-3 h-3 text-purple-400" /> 
                             {t('header.location')}
@@ -1318,26 +1318,28 @@ export default function BusinessCard() {
                   transition={{ delay: 0.4 }}
                   className="backdrop-blur-xl bg-white/[0.03] rounded-2xl p-5 sm:p-8 lg:p-12 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_2px_8px_rgba(139,92,246,0.08)] pf-back-card max-w-3xl lg:max-w-5xl mx-auto"
                 >
-                  <div className="text-center mb-8">
+                  <div className="pf-back-hero grid lg:grid-cols-[auto,1fr] lg:items-center gap-6 lg:gap-14 text-center lg:text-left mb-10">
                     <motion.div 
                       whileHover={{ scale: 1.05 }}
                       transition={{ duration: 0.3 }}
-                      className="pf-back-photo w-36 h-[206px] sm:w-44 sm:h-[252px] mx-auto rounded-3xl overflow-hidden shadow-lg ring-1 ring-black/5 mb-5"
+                      className="pf-back-photo w-40 h-[228px] sm:w-52 sm:h-[297px] lg:w-64 lg:h-[366px] mx-auto lg:mx-0 rounded-3xl overflow-hidden shadow-lg ring-1 ring-black/5"
                     >
                       <img 
-                        src="/elena-photo-back-2026-full.jpg" 
+                        src="/elena-photo-back-2026-soft.jpg" 
                         alt="Elena Revicheva"
                         className="w-full h-full object-cover"
                       />
                     </motion.div>
-                    <h1 className="pf-name text-4xl font-bold mb-2">{t('cardBack.name')}</h1>
-                    <p className="text-purple-300 text-lg mb-3">{t('cardBack.founder')}</p>
-                    <p className="text-gray-400 text-sm">
+                    <div>
+                    <h1 className="pf-name text-4xl lg:text-6xl font-bold mb-3">{t('cardBack.name')}</h1>
+                    <p className="text-purple-300 text-lg lg:text-xl mb-3">{t('cardBack.founder')}</p>
+                    <p className="text-gray-400 text-base">
                       {t('cardBack.subtitle')}
                     </p>
-                    <div className="flex items-center justify-center gap-4 mt-3 text-sm text-gray-400">
+                    <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-1 mt-4 text-base text-gray-400">
                       <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> {t('cardBack.location')}</span>
                       <span className="inline-flex items-center gap-1.5"><Languages className="w-3.5 h-3.5" /> {t('cardBack.languages').replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s+/g, ' ').trim()}</span>
+                    </div>
                     </div>
                   </div>
 
