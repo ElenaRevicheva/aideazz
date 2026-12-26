@@ -183,7 +183,8 @@ export default function BusinessCard() {
   const monthCount = useCountUp(15, 1200, isFlipped);
 
   const toggleLanguage = () => {
-    const newLang = i18n.language === 'en' ? 'es' : 'en';
+    // 26 Dec: browsers report 'en-US'; the old === 'en' test needed two clicks to reach Spanish.
+    const newLang = (i18n.language || 'en').startsWith('es') ? 'en' : 'es';
     i18n.changeLanguage(newLang);
   };
 
@@ -541,7 +542,7 @@ export default function BusinessCard() {
         <span className="pf-tb-name">Elena Revicheva</span>
         {!isFlipped && (<span className="pf-tb-links"><a href="#products">{t('portfolioFilm.navProducts')}</a><a href="#track">{t('portfolioFilm.navTrack')}</a><a href="#contact">{t('portfolioFilm.navContact')}</a></span>)}
         <span className="pf-tb-right">
-          <button type="button" className="pf-tb-lang" onClick={toggleLanguage}><span className={i18n.language === 'en' ? 'on' : ''}>EN</span><span className={i18n.language === 'es' ? 'on' : ''}>ES</span></button>
+          <button type="button" className="pf-tb-lang" onClick={toggleLanguage}><span className={(i18n.language || 'en').startsWith('es') ? '' : 'on'}>EN</span><span className={(i18n.language || '').startsWith('es') ? 'on' : ''}>ES</span></button>
           <a className="pf-tb-cta" href="https://calendly.com/elena_revicheva/coffee-chat" target="_blank" rel="noreferrer">{t('portfolioFilm.navBook')}</a>
         </span>
       </nav>
