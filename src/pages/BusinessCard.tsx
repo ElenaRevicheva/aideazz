@@ -1537,7 +1537,8 @@ export default function BusinessCard() {
                         <li className="flex items-start gap-2">
                           <span className="text-pink-400">•</span>
                           <span>
-                            Scaling{' '}
+                            {/* 26 Dec 2026 (Elena approved): ALGOM dropped, EspaLuz link kept */}
+                            {t('section3.nextSteps.step1Pre')}{' '}
                             <a 
                               href="https://wa.me/50766623757" 
                               target="_blank" 
@@ -1547,17 +1548,7 @@ export default function BusinessCard() {
                             >
                               EspaLuz
                             </a>
-                            {' '}&{' '}
-                            <a 
-                              href="https://twitter.com/reviceva" 
-                              target="_blank" 
-                              rel="noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="text-purple-300 hover:text-purple-200 underline underline-offset-2 transition-colors"
-                            >
-                              ALGOM Alpha
-                            </a>
-                            {' '}to 10K+ users across LATAM
+                            {t('section3.nextSteps.step1Post')}
                           </span>
                         </li>
                         <li className="flex items-start gap-2">

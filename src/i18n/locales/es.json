@@ -699,10 +699,12 @@
     "vision": "La tesis: toda persona — profesional o no — eventualmente necesitará un agente IA personal. No un chatbot genérico, sino un sistema persistente y evolutivo que entienda su contexto, recuerde su historial, se adapte a los desafíos de la vida real y acumule valor con el tiempo.",
     "nextSteps": {
       "title": "Hoja de Ruta:",
-      "step1": "Escalar EspaLuz y ALGOM a 10K+ usuarios en LATAM y países hispanohablantes",
+      "step1": "Hacer crecer EspaLuz para las familias que se establecen en América Latina, en la web, WhatsApp y Telegram.",
       "step2": "Capa de orquestación AILA (Adaptive Intelligent Life Assistant) — bus de comunicación unificado entre agentes, memoria compartida, planificación estratégica para los 10 agentes",
       "step3": "Explorar alianzas con EdTech y empresas AI-first en Panamá y más allá",
-      "step4": "Abierta a unirme al equipo de ingeniería adecuado para escalar esta arquitectura"
+      "step4": "Abierta al puesto adecuado: liderar la implementación de IA con un equipo que entrega a usuarios reales.",
+      "step1Pre": "Hacer crecer",
+      "step1Post": " para las familias que se establecen en América Latina, en la web, WhatsApp y Telegram."
     },
     "web3": {
       "title": "En Desarrollo: Capa Web3 de Agentes IA",

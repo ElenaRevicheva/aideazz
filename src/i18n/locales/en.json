@@ -699,10 +699,12 @@
     "vision": "The thesis: every person — professional or not — will eventually need a personal AI agent. Not a generic chatbot, but a persistent, evolving system that understands their context, remembers their history, adapts to real-life challenges, and compounds value over time.",
     "nextSteps": {
       "title": "Roadmap:",
-      "step1": "Scaling EspaLuz & ALGOM to 10K+ users across LATAM and Spanish-speaking countries",
+      "step1": "Growing EspaLuz for families settling in Latin America, on the web, WhatsApp and Telegram.",
       "step2": "AILA (Adaptive Intelligent Life Assistant) orchestration layer — unified agent communication bus, shared memory, strategic planning across all 10 agents",
       "step3": "Exploring partnerships with EdTech and AI-first companies in Panama and beyond",
-      "step4": "Open to joining the right engineering team to accelerate this architecture at scale"
+      "step4": "Open to the right role: leading AI implementation with a team that ships to real users.",
+      "step1Pre": "Growing",
+      "step1Post": " for families settling in Latin America, on the web, WhatsApp and Telegram."
     },
     "web3": {
       "title": "In Development: Web3 AI Agent Layer",
