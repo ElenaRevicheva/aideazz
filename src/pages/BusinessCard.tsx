@@ -196,6 +196,12 @@ export default function BusinessCard() {
     i18n.changeLanguage(newLang);
   };
 
+  // 26 Dec 2026 (Elena): films on the hidden side of the card must not play (they halved the frame rate).
+  useEffect(() => {
+    document.documentElement.dataset.pfFlipped = isFlipped ? "1" : "0";
+    return () => { delete document.documentElement.dataset.pfFlipped; };
+  }, [isFlipped]);
+
   const handleCardFlip = () => {
     setIsFlipped((prev) => !prev);
 
@@ -597,6 +603,7 @@ export default function BusinessCard() {
           >
             {/* FRONT SIDE */}
             <div 
+              data-face="front"
               className="w-full"
               style={{ 
                 backfaceVisibility: 'hidden',
@@ -1307,6 +1314,7 @@ export default function BusinessCard() {
 
             {/* BACK SIDE */}
             <div 
+              data-face="back"
               className="absolute top-0 left-0 w-full"
               style={{ 
                 backfaceVisibility: 'hidden',
@@ -1384,9 +1392,13 @@ export default function BusinessCard() {
 
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
-                  <div className="pf-pair pf-pair-rev">
+                  <div className="pf-pair pf-pair-rev pf-pair-has-aside">
                     <FilmSheet film="amador" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
                     <div className="pf-pair-body">
+                    {/* 26 Dec 2026 (Elena): approved goals */}
+                    <div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g6k')}</div><p>{t('cardBack.goals.g6')}</p></div>
+                    </div>
+                    <div className="pf-pair-aside">{/* 26 Dec 2026 (Elena): Writing moved under the film */}
                   <div className="mb-8" onClick={(e) => e.stopPropagation()}>
                     <div className="rounded-2xl border border-purple-500/30 bg-gradient-to-br from-purple-950/50 via-slate-900/70 to-slate-950/80 p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center gap-6 shadow-[0_12px_40px_rgba(88,28,135,0.15)]">
                       <div className="flex gap-4 flex-1 min-w-0">
@@ -1413,8 +1425,6 @@ export default function BusinessCard() {
                         {t("writing.cta")}
                         <ArrowRight className="w-4 h-4" />
                       </Link>
-                    {/* 26 Dec 2026 (Elena): approved goals */}
-                    <div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g6k')}</div><p>{t('cardBack.goals.g6')}</p></div>
                     </div>
                   </div>
                     </div>

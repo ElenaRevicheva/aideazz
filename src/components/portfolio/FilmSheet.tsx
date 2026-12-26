@@ -32,24 +32,30 @@ export function FilmSheet({ film, tall, children, className = "", id }: { film: 
       if (fc) fc.style.transitionDelay = (1.7 + text.length * 0.034).toFixed(2) + "s";
     }
     const video = el.querySelector("video") as HTMLVideoElement | null;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            el.classList.add("on");
-            if (video) {
-              if (!video.src && video.dataset.src) video.src = video.dataset.src;
-              if (!reduce) video.play().catch(() => {});
-            }
-          } else if (video && !video.paused) {
-            video.pause();
-          }
+    // 26 Dec 2026 (Elena): play only when in view AND on the visible side of the flip card.
+    let inView = false;
+    const sync = () => {
+      const face = el.closest("[data-face]")?.getAttribute("data-face");
+      const flipped = document.documentElement.dataset.pfFlipped === "1";
+      const faceOk = !face || (face === "back") === flipped;
+      if (inView && faceOk) {
+        el.classList.add("on");
+        if (video) {
+          if (!video.src && video.dataset.src) video.src = video.dataset.src;
+          if (!reduce) video.play().catch(() => {});
         }
-      },
+      } else if (video && !video.paused) {
+        video.pause();
+      }
+    };
+    const io = new IntersectionObserver(
+      (entries) => { for (const e of entries) { inView = e.isIntersecting; sync(); } },
       { threshold: 0.2 }
     );
+    const mo = new MutationObserver(sync);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-pf-flipped"] });
     io.observe(el);
-    return () => io.disconnect();
+    return () => { io.disconnect(); mo.disconnect(); };
   }, [film]);
 
   return (
