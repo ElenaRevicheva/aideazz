@@ -163,3 +163,23 @@
   .pf-light .fs-sheet.fs-row{align-items:start}
   .pf-light .fs-sheet.fs-row .media{position:sticky;top:84px;align-self:start !important}
 }
+
+/* 26 Dec: living flow diagram (LabFlow.tsx) from 900px up; phones keep the stacked cards */
+.pf-light .pf-dg-live{display:none}
+@media (min-width:900px){
+  .pf-light .pf-dg-live{display:block}
+  .pf-light .pf-dg .pf-dg-cols,.pf-light .pf-dg .pf-dg-base{display:none}
+}
+.pf-light .lf{width:100%;height:auto;display:block;font-family:'FS Inter',system-ui,sans-serif}
+.pf-light .lf-col{font:600 11px 'FS Plex Mono',ui-monospace,monospace;letter-spacing:.14em;fill:#7a746b}
+.pf-light .lf-t{font-size:15px;font-weight:600;fill:#1d1b18}
+.pf-light .lf-hub{fill:#5a3aa8;font-size:16px}
+.pf-light .lf-s{font-size:12.5px;fill:#5c5850}
+.pf-light .lf-bt{fill:#3d3a35}
+.pf-light .lf-line{fill:none;stroke:rgba(90,58,168,.22);stroke-width:2}
+.pf-light .lf-dash{fill:none;stroke:rgba(90,58,168,.55);stroke-width:2;stroke-dasharray:4 10;animation:lf-run 1.6s linear infinite}
+.pf-light .lf-dot{fill:#c98a1a;filter:drop-shadow(0 0 4px rgba(201,138,26,.75))}
+.pf-light .lf-sep{stroke:rgba(60,45,25,.12);stroke-dasharray:3 6}
+.pf-light .lf-base{fill:#f1ebfa;stroke:rgba(90,58,168,.2)}
+@keyframes lf-run{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.pf-light .lf-dot{display:none}.pf-light .lf-dash{animation:none}}

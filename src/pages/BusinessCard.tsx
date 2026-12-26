@@ -11,6 +11,7 @@ import { applyPageSeo, SITE_ORIGIN } from "@/lib/seo";
 import { PORTFOLIO_INQUIRY_ANCHOR, PORTFOLIO_NEWSLETTER_ANCHOR } from "@/config/marketing";
 import { FilmSheet } from "@/components/portfolio/FilmSheet";
 import "@/components/portfolio/portfolio-light.css";
+import LabFlow from "@/components/portfolio/LabFlow";
 import ROUTE_SEO from "@/config/route-seo.json";
 import { scrollToPortfolioInquiry } from "@/lib/scrollToPortfolioInquiry";
 
@@ -721,6 +722,7 @@ export default function BusinessCard() {
                         agents coordinate through a shared board (blackboard pattern). Every line is true in production. */}
                     <div className="pf-dg">
                       <p className="pf-dg-kicker">{isSpanish ? 'Cómo funciona mi laboratorio de IA' : 'How my AI lab runs'}</p>
+                      <div className="pf-dg-live"><LabFlow isSpanish={isSpanish} /></div>
                       <div className="pf-dg-cols">
                         <div className="pf-dg-col">
                           <p className="pf-dg-label">{isSpanish ? 'Agentes de producto' : 'Product agents'}</p>
