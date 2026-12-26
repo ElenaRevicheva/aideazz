@@ -656,14 +656,14 @@ export default function BusinessCard() {
                   <FilmSheet film="mules" tall>
                     <span className="fs-pill"><i />{t('portfolioFilm.heroPill')}</span>
                     <h2 className="fs-h fs-big">{t('portfolioFilm.heroTitle1')}<br />{t('portfolioFilm.heroTitle2')}</h2>
-                    <p className="fs-sub">{t('portfolioFilm.heroSub')} <a href="#products">{t('portfolioFilm.heroSeeWork')}</a></p>
+                    <p className="fs-sub">{t('portfolioFilm.heroSub')} <a href="#products" onClick={(e) => e.stopPropagation()}>{t('portfolioFilm.heroSeeWork')}</a></p>
                     <ul className="fs-list">
                       <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18.4 5.6l-2.1 2.1"/><path d="M10 10l9 4-4 1.2-1.2 4z"/></svg><span>{t('portfolioFilm.heroB1')}</span></li>
                       <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="11" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg><span>{t('portfolioFilm.heroB2')}</span></li>
                       <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>{t('portfolioFilm.heroB3')}</span></li>
                     </ul>
                     <a className="fs-btn fs-b1" href="https://calendly.com/elena_revicheva/coffee-chat" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{t('portfolioFilm.heroCta1')}</a>
-                    <a className="fs-btn fs-b2" href="#products">{t('portfolioFilm.heroCta2')}</a>
+                    <a className="fs-btn fs-b2" href="#products" onClick={(e) => e.stopPropagation()}>{t('portfolioFilm.heroCta2')}</a>
                   </FilmSheet>
                 </div>
 
@@ -1167,7 +1167,7 @@ export default function BusinessCard() {
                       <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>{t('portfolioFilm.closeB1')}</span></li>
                       <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>{t('portfolioFilm.closeB2')}</span></li>
                     </ul>
-                    <a className="fs-btn fs-b1" href="#contact">{t('portfolioFilm.closeCta')}</a>
+                    <a className="fs-btn fs-b1" href="#contact" onClick={(e) => e.stopPropagation()}>{t('portfolioFilm.closeCta')}</a>
                   </FilmSheet>
                 </div>
 
