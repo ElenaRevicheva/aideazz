@@ -63,3 +63,7 @@
 
 @media (max-width:640px){.fs-sheet{border-radius:26px}.fs-sheet .q blockquote{font-size:18px}.fs-sheet .fs-sub{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.fs-sheet{opacity:1;transform:none;transition:none}.fs-sheet .q,.fs-sheet .plc,.fs-sheet .q figcaption{opacity:1;transition:none}.fs-sheet .tech *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}.fs-sheet .fs-pill i{animation:none}}
+
+/* 26 Dec 2026: film-only cards on the back side (no text body) */
+.fs-sheet.fs-filmonly .fs-body{display:none}
+.fs-sheet.fs-filmonly{border-radius:28px}

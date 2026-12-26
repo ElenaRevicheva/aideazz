@@ -1378,6 +1378,12 @@ export default function BusinessCard() {
                     />
                   </div>
 
+                  {/* 26 Dec 2026 (Elena): back-side films, same card as the front, film only (no new text). */}
+                  <div className="pf-back-films grid gap-6 lg:grid-cols-2 mb-8">
+                    <FilmSheet film="amador" className="fs-filmonly"><span /></FilmSheet>
+                    <FilmSheet film="flamenco" className="fs-filmonly"><span /></FilmSheet>
+                  </div>
+
                   <div className="mb-8" onClick={(e) => e.stopPropagation()}>
                     <div className="rounded-2xl border border-purple-500/30 bg-gradient-to-br from-purple-950/50 via-slate-900/70 to-slate-950/80 p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center gap-6 shadow-[0_12px_40px_rgba(88,28,135,0.15)]">
                       <div className="flex gap-4 flex-1 min-w-0">
@@ -1622,6 +1628,10 @@ export default function BusinessCard() {
                       <ArrowRight className="w-3.5 h-3.5" /> {t('cardBack.flipText')}
                     </motion.p>
                   </div>
+                  {/* Photo credits for the real photos behind the back-side films (licences require them). */}
+                  <p className="pf-credits mt-6 text-center text-[11px] text-gray-500 leading-relaxed" onClick={(e) => e.stopPropagation()}>
+                    Photos: Amador Causeway by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Isla_Naos_e_Isla_Perico.jpg" target="_blank" rel="noreferrer">Ayaita</a> (CC BY 3.0) · Flamenco Marina by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Panama_City_-_Flamenco_Marina.jpg" target="_blank" rel="noreferrer">Thomas Liptak</a> (CC BY-SA 4.0) · both animated
+                  </p>
                 </motion.div>
               </div>
             </div>
