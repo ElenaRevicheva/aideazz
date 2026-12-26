@@ -619,7 +619,8 @@
       "badge": "LIVE"
     },
     "resultsLabel": "Results:",
-    "techLabel": "Tech:"
+    "techLabel": "Tech:",
+    "resultsTechToggle": "Results & tech"
   },
   "section2": {
     "title": "Engineering Track Record",
@@ -787,6 +788,11 @@
     "closeSub": "Two years in Chiriquí, at the foot of Volcán Barú. Now in Panama City, working remotely with teams worldwide.",
     "closeB1": "Legally resident, no sponsorship needed",
     "closeB2": "Remote, UTC-5, overlaps US business hours",
-    "closeCta": "Get in touch"
+    "closeCta": "Get in touch",
+    "navProducts": "Products",
+    "navTrack": "Track record",
+    "navContact": "Contact",
+    "navBook": "Book a call",
+    "foldHint": "click to open"
   }
 }

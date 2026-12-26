@@ -619,7 +619,8 @@
       "badge": "EN VIVO"
     },
     "resultsLabel": "Resultados:",
-    "techLabel": "Tecnología:"
+    "techLabel": "Tecnología:",
+    "resultsTechToggle": "Resultados y tecnología"
   },
   "section2": {
     "title": "Trayectoria de Ingeniería",
@@ -787,6 +788,11 @@
     "closeSub": "Dos años en Chiriquí, al pie del Volcán Barú. Ahora en Ciudad de Panamá, trabajando en remoto con equipos de todo el mundo.",
     "closeB1": "Residente legal, sin necesidad de patrocinio",
     "closeB2": "Remoto, UTC-5, coincide con el horario laboral de EE. UU.",
-    "closeCta": "Contactar"
+    "closeCta": "Contactar",
+    "navProducts": "Productos",
+    "navTrack": "Trayectoria",
+    "navContact": "Contacto",
+    "navBook": "Agendar una llamada",
+    "foldHint": "clic para abrir"
   }
 }

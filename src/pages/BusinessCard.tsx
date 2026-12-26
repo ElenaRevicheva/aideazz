@@ -10,6 +10,7 @@ import { useTranslation, Trans } from "react-i18next";
 import { applyPageSeo, SITE_ORIGIN } from "@/lib/seo";
 import { PORTFOLIO_INQUIRY_ANCHOR, PORTFOLIO_NEWSLETTER_ANCHOR } from "@/config/marketing";
 import { FilmSheet } from "@/components/portfolio/FilmSheet";
+import "@/components/portfolio/portfolio-light.css";
 import ROUTE_SEO from "@/config/route-seo.json";
 import { scrollToPortfolioInquiry } from "@/lib/scrollToPortfolioInquiry";
 
@@ -460,15 +461,18 @@ export default function BusinessCard() {
   const filmBtnColor = (cls?: string) =>
     !cls || cls.includes("bg-white/10") ? "bg-[#ebebeb] hover:bg-[#dcdcdc] text-[#141414] shadow-none" : `${cls} text-white`;
   const renderFilmCard = (agent: Agent) => (
-    <FilmSheet key={agent.title} film={agent.film || "mules"}>
+    <FilmSheet key={agent.title} film={agent.film || "mules"} className="fs-row">
       <span className="fs-pill"><i />{agent.badge}</span>
       <h3 className="fs-h">{agent.title}</h3>
       <p className="fs-subtitle">{agent.subtitle}</p>
       <p className="fs-sub">{agent.desc}</p>
-      <div className="fs-meta">
-        <div><b>{t('section1.resultsLabel')}</b>{agent.traction}</div>
-        <div><b>{t('section1.techLabel')}</b>{agent.tech}</div>
-      </div>
+      <details className="fs-more">
+        <summary onClick={(e) => e.stopPropagation()}>{t('section1.resultsTechToggle')}</summary>
+        <div className="fs-meta">
+          <div><b>{t('section1.resultsLabel')}</b>{agent.traction}</div>
+          <div><b>{t('section1.techLabel')}</b>{agent.tech}</div>
+        </div>
+      </details>
       <div className={`${AGENT_BTN_ROW} fs-actions`}>
         <a
           href={agent.link}
@@ -517,7 +521,7 @@ export default function BusinessCard() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white antialiased relative overflow-hidden scroll-smooth">
+    <div className="pf-light min-h-screen bg-slate-950 text-white antialiased relative overflow-hidden scroll-smooth">
       <WhatsAppFloat />
       {/* Premium mesh gradient background */}
       <div className="fixed inset-0 bg-gradient-to-br from-slate-950 via-purple-950/80 to-slate-950" />
@@ -532,8 +536,17 @@ export default function BusinessCard() {
       }} />
       <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none opacity-25" />
 
-      {/* Language Toggle Button */}
+      {/* 26 Dec 2026 (Elena): slim top bar (runbook style); the language switch moved into it. */}
+      <nav className="pf-topbar" aria-label="Portfolio">
+        <span className="pf-tb-name">Elena Revicheva</span>
+        {!isFlipped && (<span className="pf-tb-links"><a href="#products">{t('portfolioFilm.navProducts')}</a><a href="#track">{t('portfolioFilm.navTrack')}</a><a href="#contact">{t('portfolioFilm.navContact')}</a></span>)}
+        <span className="pf-tb-right">
+          <button type="button" className="pf-tb-lang" onClick={toggleLanguage}><span className={i18n.language === 'en' ? 'on' : ''}>EN</span><span className={i18n.language === 'es' ? 'on' : ''}>ES</span></button>
+          <a className="pf-tb-cta" href="https://calendly.com/elena_revicheva/coffee-chat" target="_blank" rel="noreferrer">{t('portfolioFilm.navBook')}</a>
+        </span>
+      </nav>
       <motion.button
+        style={{ display: 'none' }}
         onClick={toggleLanguage}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
@@ -579,13 +592,13 @@ export default function BusinessCard() {
                         className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shadow-lg shadow-purple-500/50 ring-2 ring-purple-500/30 flex-shrink-0"
                       >
                         <img
-                          src="/elena-photo.jpg"
+                          src="/elena-photo-2026.jpg"
                           alt="Elena Revicheva"
-                          className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                          className="w-full h-full object-cover"
                         />
                       </motion.div>
                       <div>
-                        <h1 className="text-3xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">
+                        <h1 className="pf-name text-3xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">
                           {t('header.name')}
                         </h1>
                         <p className="text-sm text-purple-300 mt-1">
@@ -652,8 +665,8 @@ export default function BusinessCard() {
                 </motion.header>
 
                 {/* 25 Dec 2026 (Elena): opening film card from the approved v2 design. */}
-                <div className="mb-12 max-w-xl mx-auto">
-                  <FilmSheet film="mules" tall>
+                <div className="mb-12">
+                  <FilmSheet film="mules" tall className="fs-row">
                     <span className="fs-pill"><i />{t('portfolioFilm.heroPill')}</span>
                     <h2 className="fs-h fs-big">{t('portfolioFilm.heroTitle1')}<br />{t('portfolioFilm.heroTitle2')}</h2>
                     <p className="fs-sub">{t('portfolioFilm.heroSub')} <a href="#products" onClick={(e) => e.stopPropagation()}>{t('portfolioFilm.heroSeeWork')}</a></p>
@@ -690,7 +703,7 @@ export default function BusinessCard() {
                     <h2 className="text-2xl font-bold">{t('section1.cofounderTitle')}</h2>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 gap-8">
                     {aiCoFounders.map((agent) => renderFilmCard(agent))}
                   </div>
                 </motion.section>
@@ -703,90 +716,52 @@ export default function BusinessCard() {
                   className="mb-12"
                 >
                   <div className="backdrop-blur-xl bg-white/[0.02] rounded-2xl p-6 sm:p-8 border border-white/10">
-                    {/* Title */}
-                    <div className="text-center mb-6">
-                      <p className="text-xs sm:text-sm font-semibold text-purple-300 tracking-wide uppercase mb-1">Ecosystem Architecture</p>
-                      <p className="text-[10px] sm:text-xs text-gray-500">Atlas Shifted Adaptive Intelligent Personal Assistant — autonomous marketing strategist at the core</p>
-                    </div>
-
-                    {/* Hub-Spoke Layout */}
-                    <div className="relative flex flex-col items-center gap-4">
-                      {/* Top row of agents */}
-                      <div className="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-lg lg:max-w-3xl">
-                        <div className="text-center">
-                          <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 mx-auto rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center mb-1.5">
-                            <Cpu className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400" />
+                    {/* 26 Dec 2026: how the lab really runs (Elena approved the words). Two shared memories, no message bus:
+                        agents coordinate through a shared board (blackboard pattern). Every line is true in production. */}
+                    <div className="pf-dg">
+                      <p className="pf-dg-kicker">{isSpanish ? 'Cómo funciona mi laboratorio de IA' : 'How my AI lab runs'}</p>
+                      <div className="pf-dg-cols">
+                        <div className="pf-dg-col">
+                          <p className="pf-dg-label">{isSpanish ? 'Agentes de producto' : 'Product agents'}</p>
+                          <div className="pf-dg-chips">
+                            <span><b>VibeJobHunter</b>{isSpanish ? 'encuentra empleos' : 'finds jobs'}</span>
+                            <span><b>CTO AIPA</b>{isSpanish ? 'leads y consultas del sitio' : 'leads and site inquiries'}</span>
+                            <span><b>Atlas</b>{isSpanish ? 'lee el mercado de anuncios y encuentra leads' : 'reads the ad market, finds leads'}</span>
+                            <span><b>EspaLuz</b>{isSpanish ? 'atiende a familias' : 'serves families'}</span>
                           </div>
-                          <p className="text-[10px] sm:text-xs font-semibold text-blue-300">CTO AIPA</p>
-                          <p className="text-[8px] sm:text-[10px] text-gray-500">Control Tower</p>
-                        </div>
-                        <div className="text-center">
-                          <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 mx-auto rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mb-1.5">
-                            <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400" />
+                          <div className="pf-dg-arrow" aria-hidden="true">↓</div>
+                          <div className="pf-dg-hub">
+                            <b>{isSpanish ? 'Un CRM compartido' : 'One shared CRM'}</b>
+                            <span>{isSpanish ? 'No se envían mensajes entre sí: todos escriben en el mismo tablero y cada uno retoma desde ahí el trabajo de los demás.' : "They don't message each other: they all write to one board, and each picks up the others' work from there."}</span>
                           </div>
-                          <p className="text-[10px] sm:text-xs font-semibold text-emerald-300">CMO AIPA</p>
-                          <p className="text-[8px] sm:text-[10px] text-gray-500">Marketing & CRM</p>
-                        </div>
-                        <div className="text-center">
-                          <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 mx-auto rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mb-1.5">
-                            <Briefcase className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400" />
+                          <div className="pf-dg-arrow" aria-hidden="true">↓</div>
+                          <div className="pf-dg-flow">
+                            <span>{isSpanish ? 'Kit de postulación o borrador de contacto' : 'Application kit or outreach draft'}</span>
+                            <i>↓</i>
+                            <span>{isSpanish ? 'Mi aprobación con un toque' : 'My one-tap approval'}</span>
+                            <i>↓</i>
+                            <span>{isSpanish ? 'OpenClaw me entrena para la entrevista' : 'OpenClaw coaches me for the interview'}</span>
                           </div>
-                          <p className="text-[10px] sm:text-xs font-semibold text-cyan-300">VibeJob</p>
-                          <p className="text-[8px] sm:text-[10px] text-gray-500">Job Hunting</p>
                         </div>
-                      </div>
-
-                      {/* Connection lines to hub */}
-                      <div className="flex items-center justify-center w-full max-w-lg lg:max-w-3xl">
-                        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-purple-500/30 to-purple-500/50" />
-                        <div className="flex-1 h-px bg-gradient-to-r from-purple-500/30 via-purple-500/40 to-purple-500/30" />
-                        <div className="flex-1 h-px bg-gradient-to-l from-transparent via-purple-500/30 to-purple-500/50" />
-                      </div>
-
-                      {/* Central Hub — Atlas Shifted */}
-                      <div className="relative">
-                        <div className="absolute inset-0 bg-purple-500/20 blur-2xl rounded-full" />
-                        <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-purple-600/30 to-pink-600/30 border-2 border-purple-400/40 flex items-center justify-center shadow-[0_0_30px_rgba(168,85,247,0.2)]">
-                          <div className="text-center px-1.5">
-                            <p className="text-[10px] sm:text-xs font-bold bg-gradient-to-r from-teal-300 to-purple-300 bg-clip-text text-transparent leading-tight">
-                              ATLAS<br />SHIFTED
-                            </p>
-                            <p className="text-[7px] sm:text-[8px] text-gray-400 leading-tight mt-0.5">AIPA · Strategist</p>
+                        <div className="pf-dg-col">
+                          <p className="pf-dg-label">{isSpanish ? 'Agentes constructores' : 'Builder agents'}</p>
+                          <div className="pf-dg-chips">
+                            <span><b>Claude Code</b></span>
+                            <span><b>Cursor Desktop</b></span>
+                            <span><b>Cursor Cloud</b></span>
+                          </div>
+                          <div className="pf-dg-arrow" aria-hidden="true">↓</div>
+                          <div className="pf-dg-hub">
+                            <b>{isSpanish ? 'Una memoria compartida' : 'One shared memory'}</b>
+                            <span>{isSpanish ? 'Un archivo de traspaso, una memoria común y una búsqueda «pregunta primero».' : 'One handover file, one shared memory and an "ask first" search.'}</span>
+                          </div>
+                          <div className="pf-dg-arrow" aria-hidden="true">↓</div>
+                          <div className="pf-dg-note">
+                            {isSpanish ? 'Antes de construir, cada agente revisa si ya existe. En una prueba de dos semanas, 17 de 41 consultas lo devolvieron a trabajo ya hecho.' : 'Before building, an agent checks whether it already exists. In a two-week test, 17 of 41 checks sent it back to existing work.'}
                           </div>
                         </div>
                       </div>
-
-                      {/* Connection lines to bottom */}
-                      <div className="flex items-center justify-center w-full max-w-lg lg:max-w-3xl">
-                        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-purple-500/30 to-purple-500/50" />
-                        <div className="flex-1 h-px bg-gradient-to-r from-purple-500/30 via-purple-500/40 to-purple-500/30" />
-                        <div className="flex-1 h-px bg-gradient-to-l from-transparent via-purple-500/30 to-purple-500/50" />
-                      </div>
-
-                      {/* Bottom row of agents */}
-                      <div className="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-lg lg:max-w-3xl">
-                        <div className="text-center">
-                          <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 mx-auto rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center mb-1.5">
-                            <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 text-purple-400" />
-                          </div>
-                          <p className="text-[10px] sm:text-xs font-semibold text-purple-300">EspaLuz</p>
-                          <p className="text-[8px] sm:text-[10px] text-gray-500">Spanish Tutor · Relocation</p>
-                        </div>
-                        <div className="text-center">
-                          <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 mx-auto rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mb-1.5">
-                            <Activity className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400" />
-                          </div>
-                          <p className="text-[10px] sm:text-xs font-semibold text-amber-300">ALGOM</p>
-                          <p className="text-[8px] sm:text-[10px] text-gray-500">Web3 Coach</p>
-                        </div>
-                        <div className="text-center">
-                          <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 mx-auto rounded-xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center mb-1.5">
-                            <Lightbulb className="w-5 h-5 sm:w-6 sm:h-6 text-pink-400" />
-                          </div>
-                          <p className="text-[10px] sm:text-xs font-semibold text-pink-300">Creative</p>
-                          <p className="text-[8px] sm:text-[10px] text-gray-500">Art & AI Cinema</p>
-                        </div>
-                      </div>
+                      <p className="pf-dg-base">{isSpanish ? 'Debajo de todo: una cascada de cinco proveedores de IA, primero los gratuitos.' : 'Underneath: every agent runs on a five-provider AI waterfall, free providers first.'}</p>
                     </div>
 
                     {/* Shared engine capabilities — what the whole fleet runs on */}
@@ -856,7 +831,7 @@ export default function BusinessCard() {
                     <h2 className="text-2xl font-bold">{t('section1.title')}</h2>
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 gap-8">
                     {agents.map((agent) => renderFilmCard(agent))}
                   </div>
                 </motion.section>
@@ -944,11 +919,14 @@ export default function BusinessCard() {
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.6 }}
                   className="mb-12"
+                  id="track"
                 >
-                  <div className="flex items-center gap-3 mb-6">
+                  <details className="pf-fold">
+                  <summary onClick={(e) => e.stopPropagation()} className="flex items-center gap-3 mb-6">
                     <Zap className="w-6 h-6 text-blue-400" />
                     <h2 className="text-2xl font-bold">{t('section2.title')}</h2>
-                  </div>
+                    <span className="pf-fold-hint">{t('portfolioFilm.foldHint')}</span>
+                  </summary>
 
                   <div className="mb-6 backdrop-blur-xl bg-blue-600/10 rounded-xl p-4 border border-blue-500/20">
                     <p className="text-sm text-blue-200 mb-2 flex items-center gap-2">
@@ -1155,11 +1133,12 @@ export default function BusinessCard() {
                       </motion.a>
                     </div>
                   </motion.div>
+                  </details>
                 </motion.section>
 
                 {/* 25 Dec 2026 (Elena): closing film card from the approved v2 design. */}
-                <div className="mb-12 max-w-xl mx-auto">
-                  <FilmSheet film="baru" tall>
+                <div className="mb-12">
+                  <FilmSheet film="baru" tall className="fs-row">
                     <span className="fs-pill"><i />{t('portfolioFilm.closePill')}</span>
                     <h2 className="fs-h fs-big">{t('portfolioFilm.closeTitle')}</h2>
                     <p className="fs-sub">{t('portfolioFilm.closeSub')}</p>
@@ -1319,12 +1298,12 @@ export default function BusinessCard() {
                       className="w-24 h-24 mx-auto rounded-2xl overflow-hidden shadow-lg shadow-purple-500/50 ring-2 ring-purple-500/30 mb-4"
                     >
                       <img 
-                        src="/elena-photo-back.jpg" 
+                        src="/elena-photo-back-2026.jpg" 
                         alt="Elena Revicheva"
                         className="w-full h-full object-cover"
                       />
                     </motion.div>
-                    <h1 className="text-4xl font-bold mb-2">{t('cardBack.name')}</h1>
+                    <h1 className="pf-name text-4xl font-bold mb-2">{t('cardBack.name')}</h1>
                     <p className="text-purple-300 text-lg mb-3">{t('cardBack.founder')}</p>
                     <p className="text-gray-400 text-sm">
                       {t('cardBack.subtitle')}
