@@ -1343,6 +1343,8 @@ export default function BusinessCard() {
                       <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> {t('cardBack.location')}</span>
                       <span className="inline-flex items-center gap-1.5"><Languages className="w-3.5 h-3.5" /> {t('cardBack.languages').replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s+/g, ' ').trim()}</span>
                     </div>
+                    {/* 26 Dec 2026 (Elena): her approved goal, fills the space beside the photo */}
+                    <div className="pf-goal pf-goal-hero"><div className="pf-goal-k">{t('cardBack.goals.g1k')}</div><p>{t('cardBack.goals.g1')}</p></div>
                     </div>
                     <div ref={statsRef} className="pf-stats pf-stats-side grid grid-cols-3 gap-3 sm:gap-6 lg:mb-0">
                       <div className="pf-stat text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-purple-500/5">
@@ -1411,6 +1413,8 @@ export default function BusinessCard() {
                         {t("writing.cta")}
                         <ArrowRight className="w-4 h-4" />
                       </Link>
+                    {/* 26 Dec 2026 (Elena): approved goals */}
+                    <div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g6k')}</div><p>{t('cardBack.goals.g6')}</p></div>
                     </div>
                   </div>
                     </div>
@@ -1450,11 +1454,13 @@ export default function BusinessCard() {
                       {t('cardBack.desc')}
                     </p>
                   </div>
+                    {/* 26 Dec 2026 (Elena): approved goals */}
+                    <div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g3k')}</div><p>{t('cardBack.goals.g3')}</p></div>
                     </div>
                   </div>
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
-                  <div className="pf-pair pf-pair-rev">
+                  <div className="pf-pair pf-pair-rev pf-pair-has-aside">
                     <FilmSheet film="flamenco" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
                     <div className="pf-pair-body">
                   {/* VISION SECTION — labelled as the long game on purpose: without the frame it
@@ -1587,12 +1593,15 @@ export default function BusinessCard() {
                     </div>
                   </div>
                     </div>
+                    <div className="pf-pair-aside"><div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g4k')}</div><p>{t('cardBack.goals.g4')}</p></div><div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g5k')}</div><p>{t('cardBack.goals.g5')}</p></div></div>
                   </div>
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
                   <div className="pf-pair">
                     <FilmSheet film="coffee" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
                     <div className="pf-pair-body">
+                    {/* 26 Dec 2026 (Elena): approved goals */}
+                    <div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g2k')}</div><p>{t('cardBack.goals.g2')}</p></div><div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g7k')}</div><p>{t('cardBack.goals.g7')}</p></div>
                   <div className="flex flex-wrap justify-center gap-3">
                     <a
                       href="https://t.me/elenarevicheva"

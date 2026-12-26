@@ -760,7 +760,23 @@
     "email": "Hablemos",
     "coffeeChat": "Café virtual",
     "quote": "\"¿Tienes algún AIdeazz? Súbelo al ledger.\"",
-    "flipText": "Clic para ver portafolio completo"
+    "flipText": "Clic para ver portafolio completo",
+    "goals": {
+      "g1k": "Hacia dónde voy",
+      "g1": "Dirijo agentes de IA para construir y operar productos reales, con criterio ejecutivo sobre qué se construye y por qué. Tras 19 meses operando mi propio laboratorio de IA en producción, mi siguiente paso es un puesto remunerado en el que sea responsable de sistemas de IA de principio a fin, medida por resultados.",
+      "g2k": "Cómo me reconstruí",
+      "g2": "En 2022 me mudé con mi familia a Panamá y perdí mi profesión de un día para otro: un extranjero no puede ejercer el derecho aquí. Sin equipo, sin ingresos, sin español. Me reconstruí desde cero con agentes de IA y un tablero Kanban: una tarjeta a la vez, cada tarjeta hasta terminarla.",
+      "g3k": "Una pregunta distinta",
+      "g3": "Las apps de idiomas te enseñan a pedir un café. Yo me pregunté qué necesita una familia para vivir de verdad en un idioma nuevo. Esa pregunta se convirtió en EspaLuz, una compañera bilingüe en WhatsApp, Telegram y la web, con memoria propia para cada familia.",
+      "g4k": "Lo que aprendí por las malas",
+      "g4": "Durante 19 meses construí productos antes de asegurar clientes que pagaran. Funcionaban y la gente los usaba, pero construir se sentía como avanzar mientras los ingresos no llegaban. En julio de 2026 me puse una sola regla, a mí y a cada agente que dirijo: cada tarea debe acercar a un cliente que paga, o no la hacemos.",
+      "g5k": "Lo que valoro",
+      "g5": "La honestidad por encima de causar buena impresión. El CEO de una empresa de yates me preguntó si sustituir su agencia por mí aumentaría sus ganancias. Le dije que no hago milagros, replanteé el problema real (sus clientes le preguntan a ChatGPT) y le propuse medir primero, y parar si ya obtenía una buena puntuación.",
+      "g6k": "Cómo lidero",
+      "g6": "Delego la programación, las pruebas y el despliegue en tres agentes de programación con IA y en agentes que diseñé, y los lidero como lideré a personas: reglas escritas, una definición clara de terminado, traspasos por escrito y pruebas tomadas de los registros de producción. Me reservo la aprobación de todo lo que toca dinero o clientes. Cuando un proveedor retiró sus modelos, migré los seis productos en vivo a un respaldo de cinco proveedores en una semana. Una memoria compartida entre agentes los devolvió al trabajo ya existente 17 veces en 41 comprobaciones, en lugar de reconstruirlo. Antes de la IA: siete años como Subdirectora General de Gobierno Corporativo y Directora Jurídica de un operador público de gobierno electrónico, convirtiendo las decisiones del consejo en implementación y manteniendo dentro de la ley cada servicio público en línea.",
+      "g7k": "Por qué me importa",
+      "g7": "Mi meta personal es mostrarle a mi hija, con el ejemplo, cómo vivir aceptando la vida tal como viene. La estabilidad nunca está garantizada: los países cambian, las carreras pueden desaparecer y un diploma ya no asegura el futuro. Lo que perdura es la capacidad de reconstruirse, no borrando quien fuiste, sino construyendo sobre ello. Vivo un día a la vez, aprendiendo del pasado sin vivir en él y manteniendo la perspectiva sin planificar de más. La IA fue una de mis herramientas: me permitió llevar mi criterio ejecutivo y jurídico a un trabajo nuevo. Quiero que sepa que reconstruirse es posible, porque me ha visto hacerlo."
+    }
   },
   "journey": {
     "step1Title": "Lucha y Necesidad",

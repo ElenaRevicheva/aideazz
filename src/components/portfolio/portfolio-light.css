@@ -317,3 +317,21 @@
   .pf-light .pf-pair .pf-pair-body > .text-center > p{font-family:'FS Newsreader',Georgia,serif;font-size:clamp(26px,2.4vw,38px);line-height:1.2;color:var(--pf-ink) !important;max-width:none;margin:0 !important}
   .pf-light .pf-pair .pf-pair-body > .flex.flex-wrap.justify-center{justify-content:flex-start}
 }
+
+/* 26 Dec 2026 (Elena): her approved goals fill the empty space on the back side */
+.pf-light .pf-goal{margin-top:1.75rem;padding-top:1.1rem;border-top:1px solid rgba(70,50,130,.14);text-align:left}
+.pf-light .pf-goal-k{font-family:ui-monospace,'JetBrains Mono',Menlo,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6a4cc0;margin-bottom:.55rem}
+.pf-light .pf-goal p{font-size:16px;line-height:1.62;color:#3a3550 !important;margin:0}
+.pf-light .pf-goal-hero{margin-top:1.4rem;padding-top:1rem;max-width:44rem}
+.pf-light .pf-goal-hero p{font-family:'FS Newsreader',Georgia,serif;font-size:clamp(18px,1.5vw,22px);line-height:1.45;color:#2a2540 !important}
+.pf-light .pf-pair-body > .pf-goal:first-child{margin-top:0;padding-top:0;border-top:0}
+.pf-light .pf-pair-aside{margin-top:1.25rem}
+.pf-light .pf-pair-aside > .pf-goal:first-child{margin-top:0}
+@media (min-width:1024px){
+  .pf-light .pf-pair.pf-pair-has-aside{align-items:start}
+  .pf-light .pf-pair.pf-pair-has-aside .pf-pair-body{grid-column:1;grid-row:1 / span 2}
+  .pf-light .pf-pair.pf-pair-has-aside .pf-pair-film{grid-column:2;grid-row:1;position:static}
+  .pf-light .pf-pair.pf-pair-has-aside .pf-pair-aside{grid-column:2;grid-row:2;margin-top:0}
+  .pf-light .pf-pair .pf-pair-body > .pf-goal{margin-top:1.75rem !important}
+  .pf-light .pf-pair .pf-pair-body > .pf-goal:first-child{margin-top:0 !important}
+}
