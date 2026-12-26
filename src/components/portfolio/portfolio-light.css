@@ -142,3 +142,24 @@
 .pf-light h1.pf-name{font-family:'FS Newsreader',Georgia,'Times New Roman',serif !important;font-weight:380 !important;letter-spacing:-.018em !important;line-height:1.02;color:var(--pf-ink) !important;-webkit-text-fill-color:var(--pf-ink) !important;background:none !important;font-optical-sizing:auto}
 @media (min-width:1024px){.pf-light h1.pf-name{font-size:3.6rem}}
 .pf-light .pf-tb-name{font-family:'FS Newsreader',Georgia,serif;font-weight:450;font-size:18px;letter-spacing:-.01em}
+
+/* 26 Dec (2): runbook-style rows. The whole film is shown in its own 16:10 shape (no crop to the text height),
+   it sits on the page with a soft oval fade on every edge, and only the text keeps the card. Wider page on big screens. */
+.pf-light .relative.w-full.max-w-6xl{max-width:min(1480px,94vw)}
+@media (min-width:900px){
+  .pf-light .fs-sheet.fs-row{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:28px;align-items:center;background:transparent !important;border:0 !important;box-shadow:none !important;overflow:visible}
+  .pf-light .fs-sheet.fs-row .media{aspect-ratio:1/0.62 !important;height:auto !important;min-height:0 !important;align-self:center;background:transparent;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%);
+    mask-composite:intersect}
+  .pf-light .fs-sheet.fs-row .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pf-light .fs-sheet.fs-row .plc{padding:13% 14% 44px}
+  .pf-light .fs-sheet.fs-row .q{padding:60px 15% 17% 14%;background:linear-gradient(180deg,rgba(14,10,24,0) 0%,rgba(14,10,24,.42) 45%,rgba(14,10,24,.62) 100%)}
+  .pf-light .fs-sheet.fs-row .fs-body{background:#fffdf8;border:1px solid var(--pf-line);border-radius:22px;box-shadow:0 10px 34px rgba(60,45,25,.08);padding:30px 34px 26px}
+}
+/* the film stays in view while the reader scrolls a long card, so no empty gap above it */
+@media (min-width:900px){
+  .pf-light .fs-sheet.fs-row{align-items:start}
+  .pf-light .fs-sheet.fs-row .media{position:sticky;top:84px;align-self:start !important}
+}
