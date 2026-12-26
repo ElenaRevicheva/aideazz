@@ -618,7 +618,7 @@ export default function BusinessCard() {
                         className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shadow-lg shadow-purple-500/50 ring-2 ring-purple-500/30 flex-shrink-0"
                       >
                         <img
-                          src="/elena-photo-2026.jpg"
+                          src="/elena-photo-2026-full.jpg"
                           alt="Elena Revicheva"
                           className="w-full h-full object-cover"
                         />
@@ -1322,10 +1322,10 @@ export default function BusinessCard() {
                     <motion.div 
                       whileHover={{ scale: 1.05 }}
                       transition={{ duration: 0.3 }}
-                      className="pf-back-photo w-36 h-36 sm:w-44 sm:h-44 mx-auto rounded-3xl overflow-hidden shadow-lg ring-1 ring-black/5 mb-5"
+                      className="pf-back-photo w-36 h-[206px] sm:w-44 sm:h-[252px] mx-auto rounded-3xl overflow-hidden shadow-lg ring-1 ring-black/5 mb-5"
                     >
                       <img 
-                        src="/elena-photo-back-2026.jpg" 
+                        src="/elena-photo-back-2026-full.jpg" 
                         alt="Elena Revicheva"
                         className="w-full h-full object-cover"
                       />

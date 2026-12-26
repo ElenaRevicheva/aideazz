@@ -257,3 +257,30 @@
 .pf-light :is(a,button)[class~="from-emerald-600"]{background:#e3f1ee !important;background-image:none !important;color:#1f5f55 !important;border:1px solid #c6e2dc !important;box-shadow:none !important}
 .pf-light :is(a,button)[class~="from-emerald-600"] *{color:inherit !important}
 @media (min-width:1100px){.pf-light .pf-contact>:not(h2):not(.pf-ct-intro):not(.pf-ct-form):not(.pf-ct-news){text-align:center;justify-content:center}}
+
+/* 26 Dec (Elena): the phone diagram moves too. One 6-second wave runs top to bottom: the agents light up,
+   the arrow carries it to the shared CRM / memory, then each step below lights in turn. Text unchanged. */
+@media (max-width:899px){
+  .pf-light .pf-dg-chips>span,.pf-light .pf-dg-hub,.pf-light .pf-dg-flow>span,.pf-light .pf-dg-note{animation:pf-wave 6s ease-in-out infinite;will-change:box-shadow,border-color}
+  .pf-light .pf-dg-chips>span:nth-child(1){animation-delay:0s}
+  .pf-light .pf-dg-chips>span:nth-child(2){animation-delay:.25s}
+  .pf-light .pf-dg-chips>span:nth-child(3){animation-delay:.5s}
+  .pf-light .pf-dg-chips>span:nth-child(4){animation-delay:.75s}
+  .pf-light .pf-dg-hub{animation-name:pf-wave-hub;animation-delay:1.6s}
+  .pf-light .pf-dg-flow>span:nth-of-type(1),.pf-light .pf-dg-note{animation-delay:2.6s}
+  .pf-light .pf-dg-flow>span:nth-of-type(2){animation-delay:3.3s}
+  .pf-light .pf-dg-flow>span:nth-of-type(3){animation-delay:4s}
+  .pf-light .pf-dg-arrow,.pf-light .pf-dg-flow>i{display:block;position:relative;animation:pf-drop 6s ease-in-out infinite;color:#5b46b0 !important}
+  .pf-light .pf-dg-col .pf-dg-arrow:nth-of-type(1){animation-delay:1.1s}
+  .pf-light .pf-dg-col .pf-dg-arrow:nth-of-type(2){animation-delay:2.2s}
+  .pf-light .pf-dg-flow>i:nth-of-type(1){animation-delay:3s}
+  .pf-light .pf-dg-flow>i:nth-of-type(2){animation-delay:3.7s}
+}
+@keyframes pf-wave{0%,22%,100%{box-shadow:0 0 0 0 rgba(91,70,176,0);border-color:var(--pf-line,rgba(60,45,25,.14))}8%{box-shadow:0 0 0 3px rgba(91,70,176,.16),0 6px 18px rgba(91,70,176,.14);border-color:#b9a9ec}}
+@keyframes pf-wave-hub{0%,24%,100%{box-shadow:0 0 0 0 rgba(211,154,44,0)}9%{box-shadow:0 0 0 4px rgba(211,154,44,.22),0 10px 26px rgba(91,70,176,.18)}}
+@keyframes pf-drop{0%,20%,100%{transform:translateY(0);opacity:.45}8%{transform:translateY(5px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pf-light .pf-dg *{animation:none !important}}
+/* stronger wave so it reads on a phone screen */
+@keyframes pf-wave{0%,22%,100%{box-shadow:0 0 0 0 rgba(91,70,176,0);border-color:var(--pf-line,rgba(60,45,25,.14));transform:translateY(0);background-color:inherit}8%{box-shadow:0 0 0 3px rgba(91,70,176,.28),0 10px 24px rgba(91,70,176,.22);border-color:#8f78e0;transform:translateY(-2px);background-color:#f3eefc}}
+@keyframes pf-wave-hub{0%,24%,100%{box-shadow:0 0 0 0 rgba(211,154,44,0);transform:scale(1)}9%{box-shadow:0 0 0 4px rgba(211,154,44,.38),0 14px 32px rgba(91,70,176,.26);transform:scale(1.015)}}
+@keyframes pf-drop{0%,20%,100%{transform:translateY(0) scale(1);opacity:.45}8%{transform:translateY(7px) scale(1.35);opacity:1;color:#d39a2c}}
