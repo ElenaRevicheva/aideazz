@@ -284,3 +284,36 @@
 @keyframes pf-wave{0%,22%,100%{box-shadow:0 0 0 0 rgba(91,70,176,0);border-color:var(--pf-line,rgba(60,45,25,.14));transform:translateY(0);background-color:inherit}8%{box-shadow:0 0 0 3px rgba(91,70,176,.28),0 10px 24px rgba(91,70,176,.22);border-color:#8f78e0;transform:translateY(-2px);background-color:#f3eefc}}
 @keyframes pf-wave-hub{0%,24%,100%{box-shadow:0 0 0 0 rgba(211,154,44,0);transform:scale(1)}9%{box-shadow:0 0 0 4px rgba(211,154,44,.38),0 14px 32px rgba(91,70,176,.26);transform:scale(1.015)}}
 @keyframes pf-drop{0%,20%,100%{transform:translateY(0) scale(1);opacity:.45}8%{transform:translateY(7px) scale(1.35);opacity:1;color:#d39a2c}}
+
+/* 26 Dec 2026 (Elena): no empty left column beside the tall form: social buttons under the intro,
+   newsletter at the bottom so the left column ends level with the form. */
+@media (min-width:1100px){
+  .pf-light .pf-contact>.pf-ct-social{grid-column:1 !important;grid-row:5;justify-content:flex-start !important;align-self:start;margin-top:10px}
+  .pf-light .pf-contact>.pf-ct-news{grid-row:6 !important;align-self:end !important;margin-bottom:0 !important}
+}
+
+/* 26 Dec 2026 (Elena): photos melt into the page instead of a sharp-edged card */
+.pf-light .pf-back-photo,.pf-light .pf-front-photo{box-shadow:none !important;border:0 !important;--tw-ring-shadow:0 0 #0000 !important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 84%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 84%,transparent 100%);mask-composite:intersect;border-radius:0 !important}
+/* back side: the three numbers stand on the right of the name, top to bottom */
+@media (min-width:1024px){
+  .pf-light .pf-stats-side{grid-template-columns:1fr !important;min-width:210px;padding-left:36px;border-left:1px solid var(--pf-line,rgba(60,45,25,.12))}
+  .pf-light .pf-stats-side .pf-stat+.pf-stat{border-left:0 !important;border-top:1px solid var(--pf-line,rgba(60,45,25,.12)) !important}
+  .pf-light .pf-stats-side .pf-stat{padding:18px 6px 14px !important}
+  .pf-light .pf-stats-side .pf-stat-n{font-size:clamp(40px,3.6vw,58px) !important;margin-bottom:6px !important}
+}
+
+/* 26 Dec 2026 (Elena): each back-side film sits beside the block it belongs to, alternating sides like the front */
+.pf-light .pf-pair{margin-bottom:2rem}
+.pf-light .pf-pair .pf-pair-film{margin-bottom:1.25rem}
+@media (min-width:1024px){
+  .pf-light .pf-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+  .pf-light .pf-pair .pf-pair-film{margin-bottom:0;position:sticky;top:110px;align-self:start}
+  .pf-light .pf-pair.pf-pair-rev .pf-pair-film{order:2}
+  .pf-light .pf-pair .pf-pair-body>*{margin-bottom:0 !important}
+  .pf-light .pf-pair .pf-pair-body .lg\:flex-row{flex-direction:column !important;align-items:flex-start !important}
+  .pf-light .pf-pair .pf-pair-body .text-center:has(> p){text-align:left}
+  .pf-light .pf-pair .pf-pair-body > .text-center > p{font-family:'FS Newsreader',Georgia,serif;font-size:clamp(26px,2.4vw,38px);line-height:1.2;color:var(--pf-ink) !important;max-width:none;margin:0 !important}
+  .pf-light .pf-pair .pf-pair-body > .flex.flex-wrap.justify-center{justify-content:flex-start}
+}

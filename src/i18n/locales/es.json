@@ -380,7 +380,7 @@
     "inquiryErrorTimeout": "La solicitud tardó demasiado. Revisa tu conexión e inténtalo de nuevo.",
     "inquiryValidation": "Añade al menos tu nombre, correo o un breve mensaje.",
     "inquiryConsultNote": "¿No sabe qué sistemas de IA necesita realmente su negocio? Empiece con un diagnóstico rápido AI Growth Operator: Elena revisa cómo ve su sitio la búsqueda con IA y qué módulos le resultarían rentables — recibe los resultados por escrito y una llamada de 45 minutos para revisarlos. Los $100 se abonan si decide continuar.",
-    "inquiryConsultLink": "Solicitar diagnóstico AI Growth Operator — $100",
+    "inquiryConsultLink": "Solicitar diagnóstico AI Growth Operator",
     "inquiryAuditNote": "¿Listo para avanzar? Encargue una auditoría de visibilidad web y GEO / AEO / Tech SEO — dominio, hosting, formularios, integraciones y cómo aparece en buscadores y respuestas de IA. Pago seguro con PagueloFacil (tarjetas Panamá).",
     "inquiryAuditLink": "Encargar auditoría de visibilidad web y GEO / AEO / Tech SEO",
     "inquirySuccessAudit": "Consulta recibida. Si desea avanzar ahora, empiece con el diagnóstico o encargue la auditoría abajo."
@@ -482,7 +482,7 @@
     "title": "Líder de IA Aplicada e Implementación | Ex Vice-CEO y Directora Jurídica | Sistemas de IA en producción · Automatización agéntica · Adopción de IA | Fundadora @ AIdeazz",
     "stats": "7 años Vice-CEO/CLO • 15 repositorios · 7 productos en vivo · 7 agentes de IA en producción • Diseñados, dirigidos y operados por Elena; agentes de código IA (Claude Code, Cursor) generan y ejecutan el código bajo su dirección • failover LLM de 5 proveedores en cada agente",
     "location": "Panamá",
-    "bilingual": "Inglés · Ruso (nativo) · Español (básico)",
+    "bilingual": "Inglés (avanzado) · Español (intermedio)",
     "builder": "Builder & Fundadora",
     "websiteButton": "AIdeazz",
     "resumeButton": "Currículum",

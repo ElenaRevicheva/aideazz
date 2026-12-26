@@ -612,6 +612,7 @@ export default function BusinessCard() {
                 >
                   <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                      <div className="flex flex-col items-center sm:items-start flex-shrink-0">
                       <motion.div
                         whileHover={{ scale: 1.05 }}
                         transition={{ duration: 0.3 }}
@@ -623,17 +624,7 @@ export default function BusinessCard() {
                           className="w-full h-full object-cover"
                         />
                       </motion.div>
-                      <div>
-                        <h1 className="pf-name text-3xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">
-                          {t('header.name')}
-                        </h1>
-                        <p className="text-base lg:text-lg text-purple-300 mt-1">
-                          {t('header.title')}
-                        </p>
-                        <p className="text-base text-gray-300 mt-3 max-w-2xl leading-relaxed">
-                          {t('header.stats')}
-                        </p>
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-sm sm:text-base text-gray-400">
+                      <div className="pf-front-meta flex flex-col items-center sm:items-start gap-1.5 mt-4 text-sm sm:text-base text-gray-400">
                           <span className="flex items-center gap-1">
                             <MapPin className="w-3 h-3 text-purple-400" /> 
                             {t('header.location')}
@@ -647,6 +638,18 @@ export default function BusinessCard() {
                             {t('header.builder')}
                           </span>
                         </div>
+                      </div>
+                      <div>
+                        <h1 className="pf-name text-3xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">
+                          {t('header.name')}
+                        </h1>
+                        <p className="text-base lg:text-lg text-purple-300 mt-1">
+                          {t('header.title')}
+                        </p>
+                        <p className="text-base text-gray-300 mt-3 max-w-2xl leading-relaxed">
+                          {t('header.stats')}
+                        </p>
+                        
                       </div>
                     </div>
 
@@ -1225,7 +1228,7 @@ export default function BusinessCard() {
                     />
                   </div>
                   
-                  <div className="flex flex-wrap justify-center gap-4">
+                  <div className="pf-ct-social flex flex-wrap justify-center gap-4">
                     <motion.a 
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
@@ -1318,14 +1321,14 @@ export default function BusinessCard() {
                   transition={{ delay: 0.4 }}
                   className="backdrop-blur-xl bg-white/[0.03] rounded-2xl p-5 sm:p-8 lg:p-12 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_2px_8px_rgba(139,92,246,0.08)] pf-back-card max-w-3xl lg:max-w-5xl mx-auto"
                 >
-                  <div className="pf-back-hero grid lg:grid-cols-[auto,1fr] lg:items-center gap-6 lg:gap-14 text-center lg:text-left mb-10">
+                  <div className="pf-back-hero grid lg:grid-cols-[auto,1fr,auto] lg:items-center gap-6 lg:gap-14 text-center lg:text-left mb-10">
                     <motion.div 
                       whileHover={{ scale: 1.05 }}
                       transition={{ duration: 0.3 }}
-                      className="pf-back-photo w-40 h-[228px] sm:w-52 sm:h-[297px] lg:w-64 lg:h-[366px] mx-auto lg:mx-0 rounded-3xl overflow-hidden shadow-lg ring-1 ring-black/5"
+                      className="pf-back-photo w-40 h-[205px] sm:w-52 sm:h-[266px] lg:w-64 lg:h-[328px] mx-auto lg:mx-0 rounded-3xl overflow-hidden"
                     >
                       <img 
-                        src="/elena-photo-back-2026-soft.jpg" 
+                        src="/elena-photo-back-2026-soft2.jpg" 
                         alt="Elena Revicheva"
                         className="w-full h-full object-cover"
                       />
@@ -1341,20 +1344,19 @@ export default function BusinessCard() {
                       <span className="inline-flex items-center gap-1.5"><Languages className="w-3.5 h-3.5" /> {t('cardBack.languages').replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s+/g, ' ').trim()}</span>
                     </div>
                     </div>
-                  </div>
-
-                  <div ref={statsRef} className="pf-stats grid grid-cols-3 gap-3 sm:gap-6 mb-8">
-                    <div className="pf-stat text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-purple-500/5">
-                      <div className="pf-stat-n text-2xl sm:text-3xl font-bold text-purple-400 mb-1">{agentCount}</div>
-                      <div className="text-[10px] sm:text-xs text-gray-400 leading-tight">{t('cardBack.stat1')}</div>
-                    </div>
-                    <div className="pf-stat text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-blue-500/5">
-                      <div className="pf-stat-n text-2xl sm:text-3xl font-bold text-blue-400 mb-1">{monthCount}</div>
-                      <div className="text-[10px] sm:text-xs text-gray-400 leading-tight">{t('cardBack.stat2')}</div>
-                    </div>
-                    <div className="pf-stat text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-pink-500/5">
-                      <div className="pf-stat-n text-2xl sm:text-3xl font-bold text-pink-400 mb-1">OCI</div>
-                      <div className="text-[10px] sm:text-xs text-gray-400 leading-tight">{t('cardBack.stat3')}</div>
+                    <div ref={statsRef} className="pf-stats pf-stats-side grid grid-cols-3 gap-3 sm:gap-6 lg:mb-0">
+                      <div className="pf-stat text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-purple-500/5">
+                        <div className="pf-stat-n text-2xl sm:text-3xl font-bold text-purple-400 mb-1">{agentCount}</div>
+                        <div className="text-[10px] sm:text-xs text-gray-400 leading-tight">{t('cardBack.stat1')}</div>
+                      </div>
+                      <div className="pf-stat text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-blue-500/5">
+                        <div className="pf-stat-n text-2xl sm:text-3xl font-bold text-blue-400 mb-1">{monthCount}</div>
+                        <div className="text-[10px] sm:text-xs text-gray-400 leading-tight">{t('cardBack.stat2')}</div>
+                      </div>
+                      <div className="pf-stat text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-pink-500/5">
+                        <div className="pf-stat-n text-2xl sm:text-3xl font-bold text-pink-400 mb-1">OCI</div>
+                        <div className="text-[10px] sm:text-xs text-gray-400 leading-tight">{t('cardBack.stat3')}</div>
+                      </div>
                     </div>
                   </div>
 
@@ -1378,12 +1380,11 @@ export default function BusinessCard() {
                     />
                   </div>
 
-                  {/* 26 Dec 2026 (Elena): back-side films, same card as the front, film only (no new text). */}
-                  <div className="pf-back-films grid gap-6 lg:grid-cols-2 mb-8">
-                    <FilmSheet film="amador" className="fs-filmonly"><span /></FilmSheet>
-                    <FilmSheet film="flamenco" className="fs-filmonly"><span /></FilmSheet>
-                  </div>
 
+                  {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
+                  <div className="pf-pair pf-pair-rev">
+                    <FilmSheet film="amador" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
+                    <div className="pf-pair-body">
                   <div className="mb-8" onClick={(e) => e.stopPropagation()}>
                     <div className="rounded-2xl border border-purple-500/30 bg-gradient-to-br from-purple-950/50 via-slate-900/70 to-slate-950/80 p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center gap-6 shadow-[0_12px_40px_rgba(88,28,135,0.15)]">
                       <div className="flex gap-4 flex-1 min-w-0">
@@ -1412,6 +1413,8 @@ export default function BusinessCard() {
                       </Link>
                     </div>
                   </div>
+                    </div>
+                  </div>
 
                   <div className="mb-8 flex justify-center gap-3 flex-wrap">
                     <a
@@ -1438,12 +1441,22 @@ export default function BusinessCard() {
                     </a>
                   </div>
 
+                  {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
+                  <div className="pf-pair">
+                    <FilmSheet film="bridge" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
+                    <div className="pf-pair-body">
                   <div className="mb-8 text-center">
                     <p className="text-gray-300 leading-relaxed max-w-2xl mx-auto">
                       {t('cardBack.desc')}
                     </p>
                   </div>
+                    </div>
+                  </div>
 
+                  {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
+                  <div className="pf-pair pf-pair-rev">
+                    <FilmSheet film="flamenco" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
+                    <div className="pf-pair-body">
                   {/* VISION SECTION — labelled as the long game on purpose: without the frame it
                       reads as a live startup pitch, and a client or hiring manager concludes she's
                       busy building her own thing. The vision stays; the framing protects the ask. */}
@@ -1573,7 +1586,13 @@ export default function BusinessCard() {
                       </div>
                     </div>
                   </div>
+                    </div>
+                  </div>
 
+                  {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
+                  <div className="pf-pair">
+                    <FilmSheet film="coffee" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
+                    <div className="pf-pair-body">
                   <div className="flex flex-wrap justify-center gap-3">
                     <a
                       href="https://t.me/elenarevicheva"
@@ -1612,6 +1631,8 @@ export default function BusinessCard() {
                       <Coffee className="w-4 h-4" /> {t('cardBack.coffeeChat')}
                     </a>
                   </div>
+                    </div>
+                  </div>
 
                   <div className="mt-8 text-center">
                     <p className="text-sm text-purple-300 italic">
@@ -1630,7 +1651,7 @@ export default function BusinessCard() {
                   </div>
                   {/* Photo credits for the real photos behind the back-side films (licences require them). */}
                   <p className="pf-credits mt-6 text-center text-[11px] text-gray-500 leading-relaxed" onClick={(e) => e.stopPropagation()}>
-                    Photos: Amador Causeway by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Isla_Naos_e_Isla_Perico.jpg" target="_blank" rel="noreferrer">Ayaita</a> (CC BY 3.0) · Flamenco Marina by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Panama_City_-_Flamenco_Marina.jpg" target="_blank" rel="noreferrer">Thomas Liptak</a> (CC BY-SA 4.0) · both animated
+                    Photos: Amador Causeway by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Isla_Naos_e_Isla_Perico.jpg" target="_blank" rel="noreferrer">Ayaita</a> (CC BY 3.0) · Flamenco Marina by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Panama_City_-_Flamenco_Marina.jpg" target="_blank" rel="noreferrer">Thomas Liptak</a> (CC BY-SA 4.0) · both relit to dusk and animated
                   </p>
                 </motion.div>
               </div>

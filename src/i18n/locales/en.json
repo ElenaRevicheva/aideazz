@@ -380,7 +380,7 @@
     "inquiryErrorTimeout": "Request timed out. Check your connection and try again.",
     "inquiryValidation": "Please add at least your name, email, or a short message.",
     "inquiryConsultNote": "Not sure which AI systems your business actually needs? Start with a quick AI Growth Operator diagnostic: Elena checks how AI search sees your site and which modules would pay off for you — you get the results in writing, plus a 45-minute call to go through them. The $100 is credited if you continue.",
-    "inquiryConsultLink": "Get your AI Growth Operator diagnostic — $100",
+    "inquiryConsultLink": "Get your AI Growth Operator diagnostic",
     "inquiryAuditNote": "Ready to move forward? Order a web visibility & GEO / AEO / Tech SEO audit — domain, hosting, forms, integrations, and how you show up in search and AI answers. Secure payment via PagueloFacil (Panama cards).",
     "inquiryAuditLink": "Order web visibility & GEO / AEO / Tech SEO audit",
     "inquirySuccessAudit": "Inquiry received. If you’d like to go further now, start with the diagnostic or order the audit below."
@@ -482,7 +482,7 @@
     "title": "Applied AI & Implementation Lead | Former Deputy CEO & Chief Legal Officer | Production AI Systems · Agentic Automation · AI Adoption | Founder @ AIdeazz",
     "stats": "7 yrs Deputy CEO/CLO • 15 repositories · 7 live products · 7 AI agents in production • Designed, directed and operated by Elena; AI coding agents (Claude Code, Cursor) generate and run the code under her direction • 5-provider LLM failover across every agent",
     "location": "Panama",
-    "bilingual": "English · Russian (native) · Spanish (basic)",
+    "bilingual": "English (advanced) · Spanish (intermediate)",
     "builder": "Builder & Founder",
     "websiteButton": "AIdeazz",
     "resumeButton": "Resume",
