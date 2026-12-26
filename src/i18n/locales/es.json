@@ -793,6 +793,8 @@
     "navTrack": "Trayectoria",
     "navContact": "Contacto",
     "navBook": "Agendar una llamada",
+    "more": "más",
+    "readMore": "Leer más",
     "foldHint": "clic para abrir"
   }
 }

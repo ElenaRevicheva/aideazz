@@ -114,28 +114,35 @@ function WhatIBuildBlock({ onCta }: { onCta?: () => void }) {
           {t('whatIBuild.lanes')}
         </p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-        {services.map((s) => (
-          <motion.button
-            type="button"
-            key={s.titleKey}
-            onClick={goToForm}
-            aria-label={`${t(s.titleKey)} — ${t('whatIBuild.ctaHint')}`}
-            whileHover={{ scale: 1.02 }}
-            className={`group relative text-left w-full p-4 rounded-xl border ${s.cardBg} ${s.wide ? 'sm:col-span-2' : ''} flex gap-3 transition-all cursor-pointer hover:border-white/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400`}
-          >
+      {/* 26 Dec (Elena): compact services. Title + first line always visible, the rest one "+" away,
+          and "Start a project" always visible on every card (it used to appear only on hover). */}
+      <div className="pf-svc-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        {services.map((s) => {
+          const full = t(s.descKey);
+          const m = full.match(/^(.+?[.?!])\s+(.+)$/s);
+          let lead = full, rest = '';
+          if (m) { lead = m[1]; rest = m[2]; if (lead.length < 40) { const m2 = rest.match(/^(.+?[.?!])\s+(.+)$/s); if (m2) { lead = lead + ' ' + m2[1]; rest = m2[2]; } else { lead = full; rest = ''; } } }
+          return (
+          <div key={s.titleKey} className={`pf-svc relative text-left w-full p-4 rounded-xl border ${s.cardBg} flex gap-3`}>
             <div className={`w-9 h-9 shrink-0 rounded-lg border ${s.iconBg} flex items-center justify-center`}>
               <s.icon className={`w-4 h-4 ${s.iconColor}`} strokeWidth={1.75} />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1 flex flex-col">
               <p className="text-xs sm:text-sm font-bold text-white mb-1 leading-snug">{t(s.titleKey)}</p>
-              <p className="text-[11px] sm:text-xs text-gray-400 leading-relaxed">{t(s.descKey)}</p>
-              <span className="mt-2 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-purple-300 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+              {/* 26 Dec (Elena): titles visible, the whole description one "+" away, like Results & tech on the front. */}
+              <details className="pf-svc-more" onClick={(e) => e.stopPropagation()}>
+                <summary>{t('portfolioFilm.more')}</summary>
+                <p className="text-[11px] sm:text-xs text-gray-400 leading-relaxed">{lead}{rest ? ' ' + rest : ''}</p>
+              </details>
+              <button type="button" onClick={goToForm}
+                aria-label={`${t(s.titleKey)} — ${t('whatIBuild.ctaHint')}`}
+                className="pf-svc-cta mt-auto pt-2 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-purple-300 self-start">
                 {t('whatIBuild.ctaHint')} <ArrowRight className="w-3 h-3" />
-              </span>
+              </button>
             </div>
-          </motion.button>
-        ))}
+          </div>
+          );
+        })}
       </div>
       <div className="mt-6">
         <p className="text-center text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-[0.2em] mb-3">{t('whatIBuild.diffLabel')}</p>
@@ -467,7 +474,24 @@ export default function BusinessCard() {
       <span className="fs-pill"><i />{agent.badge}</span>
       <h3 className="fs-h">{agent.title}</h3>
       <p className="fs-subtitle">{agent.subtitle}</p>
-      <p className="fs-sub">{agent.desc}</p>
+      {(() => {
+        // 26 Dec (Elena): long cards left a big empty gap under the film. The approved text is unchanged:
+        // the first two paragraphs stay visible, the rest opens behind "read more".
+        const paras = String(agent.desc || '').split(/\n\s*\n/);
+        // show paragraphs until about 420 characters (at least one), so the text ends near the film
+        let k = 1, len = paras[0].length;
+        while (k < paras.length && len + paras[k].length <= 420) { len += paras[k].length; k++; }
+        // never stop on a lead-in line ("It works in one continuous loop:")
+        while (k > 1 && k < paras.length && /:\s*$/.test(paras[k - 1])) k--;
+        if (k >= paras.length) return <p className="fs-sub">{agent.desc}</p>;
+        return (<>
+          <p className="fs-sub">{paras.slice(0, k).join('\n\n')}</p>
+          <details className="fs-read">
+            <summary onClick={(e) => e.stopPropagation()}>{t('portfolioFilm.readMore')}</summary>
+            <p className="fs-sub">{paras.slice(k).join('\n\n')}</p>
+          </details>
+        </>);
+      })()}
       <details className="fs-more">
         <summary onClick={(e) => e.stopPropagation()}>{t('section1.resultsTechToggle')}</summary>
         <div className="fs-meta">
@@ -1292,13 +1316,13 @@ export default function BusinessCard() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: isFlipped ? 1 : 0 }}
                   transition={{ delay: 0.4 }}
-                  className="backdrop-blur-xl bg-white/[0.03] rounded-2xl p-5 sm:p-8 lg:p-12 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_2px_8px_rgba(139,92,246,0.08)] max-w-3xl lg:max-w-5xl mx-auto"
+                  className="backdrop-blur-xl bg-white/[0.03] rounded-2xl p-5 sm:p-8 lg:p-12 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_2px_8px_rgba(139,92,246,0.08)] pf-back-card max-w-3xl lg:max-w-5xl mx-auto"
                 >
                   <div className="text-center mb-8">
                     <motion.div 
                       whileHover={{ scale: 1.05 }}
                       transition={{ duration: 0.3 }}
-                      className="w-24 h-24 mx-auto rounded-2xl overflow-hidden shadow-lg shadow-purple-500/50 ring-2 ring-purple-500/30 mb-4"
+                      className="pf-back-photo w-36 h-36 sm:w-44 sm:h-44 mx-auto rounded-3xl overflow-hidden shadow-lg ring-1 ring-black/5 mb-5"
                     >
                       <img 
                         src="/elena-photo-back-2026.jpg" 
@@ -1312,8 +1336,8 @@ export default function BusinessCard() {
                       {t('cardBack.subtitle')}
                     </p>
                     <div className="flex items-center justify-center gap-4 mt-3 text-sm text-gray-400">
-                      <span>🇵🇦 {t('cardBack.location')}</span>
-                      <span>🧠 {t('cardBack.languages')}</span>
+                      <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> {t('cardBack.location')}</span>
+                      <span className="inline-flex items-center gap-1.5"><Languages className="w-3.5 h-3.5" /> {t('cardBack.languages').replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s+/g, ' ').trim()}</span>
                     </div>
                   </div>
 
