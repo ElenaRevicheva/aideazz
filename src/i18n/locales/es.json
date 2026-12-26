@@ -562,47 +562,47 @@
     "cofounderTitle": "Co-Fundadores de IA — Autónomos y en Vivo",
     "cto": {
       "title": "CTO AIPA",
-      "subtitle": "Cofundadora Técnica de IA",
-      "desc": "Sistema de IA autónomo para revisión de código, toma de decisiones técnicas y briefing diario en 12 repositorios activos de GitHub. Failover LLM de cinco proveedores, consciente del costo: primero los proveedores gratuitos (Gemini → Groq → Grok → OpenAI) mientras no hay presupuesto de API, y Claude pasa al primer lugar automáticamente cuando llega crédito, leído de los correos de facturación. El motor sigue activo ante la caída de cualquier proveedor, y también con la cuenta vacía. Memoria persistente en Oracle DB, automatización de webhooks de GitHub. Pipeline de voz: notas de voz → Whisper (con reintentos + respaldo OpenAI) → base de conocimiento Oracle. Capa de web en vivo vía Bright Data (Web Unlocker · SERP · Scraping Browser) impulsa un agente de investigación autónomo con Claude — /research_company, /research_employer, /research_competitor — que devuelve veredictos y ángulos listos para enviar en ~90s. Sprint Briefing Agent (AWS Lambda): cron EventBridge a las 8AM hora de Panamá → lee actividad nocturna de 12 repos + recupera notas de voz desde Oracle → Groq agrupa señales → el primer proveedor que responde redacta la narrativa (failover de 5 niveles, gratuitos primero: Gemini → Groq → Grok → Claude → OpenAI) → OpenAI TTS genera MP3 → entregado por Telegram. Bucle de memoria bidireccional completo. NUEVO (julio 2026): Lead Concierge — una consulta del portafolio se convierte en contacto de HubSpot en segundos, Claude redacta la respuesta con el contexto completo del portafolio, y un solo toque en Telegram la envía desde mi dominio y la registra en el CRM. Y como cada modelo se resuelve a través de un único conmutador de flota, las deprecaciones de proveedores (como el retiro de Llama 3.3 por Groq en agosto 2026) son un cambio de configuración de una línea — nunca una reescritura.",
-      "traction": "12 repos monitoreados • 25+ revisiones de código • Lead Concierge: consulta → borrador IA → envío con un toque • failover LLM de 5 proveedores, verificado con evals • ~$3/mes total • uptime 24/7 · cero reinicios por fallos",
+      "subtitle": "Cofundador de IA para desarrollo de negocio · la torre de control de mi laboratorio de IA",
+      "desc": "El operador de crecimiento con IA que vendo a clientes, probado primero en mi propio negocio. Cada día encuentra e investiga prospectos a partir de resultados de Google en vivo y de los sitios web de las empresas, redacta cada mensaje de prospección y cada respuesta, mantiene el CRM al día y revisa cada cambio de código. Toda acción importante llega a mi Telegram para que la apruebe con un toque.\n\nCada mañana me envía un único resumen de lo que cambió durante la noche. Cuando un proveedor de IA falla o se me acaba el crédito, alterna entre cinco proveedores, primero los gratuitos, y vuelve a poner a Claude en primer lugar dentro de la hora en que recargo. Todos los demás agentes de mi laboratorio trabajan a través de él.",
+      "traction": "3,600 oportunidades del CRM gestionadas por mis agentes · 2,000 contactos · 2,800 empresas · una respuesta redactada para cada consulta en ~12 segundos · 155 revisiones de código en 10 días · un resumen cada mañana · 5 proveedores de IA, primero los gratuitos",
       "tech": "TypeScript, Node.js, Claude, Groq (inferencia de modelos abiertos, conmutador de flota), Grok (xAI), Bright Data (Web Unlocker/SERP/Scraping Browser), OpenAI TTS/Whisper, Oracle Autonomous Database (mTLS), AWS Lambda, AWS EventBridge, AWS S3, GitHub API, Telegram, PM2",
       "action": "Ver en GitHub",
       "badge": "EN VIVO"
     },
     "geo": {
       "title": "Motor GEO + SEO",
-      "subtitle": "Visibilidad en Google, respuestas de IA y blog automático",
-      "desc": "El SEO es la parte clásica: un mapa claro de páginas para Google (sitemap, sitio bilingüe EN/ES, datos estructurados). El GEO aplica la misma idea a las respuestas de IA: hechos y autoría en tu dominio para que los asistentes te citen bien, sin relleno de palabras clave. La automatización lo une: con calendario, posts largos se redactan y publican en el blog externo y se reflejan aquí; sindicación opcional; cada corrida queda en Oracle. Los formularios guardan consultas y etiquetas de campaña en el mismo almacén de leads que ya usan CMO y CTO. NUEVO (julio 2026): la API de Auditoría de Visibilidad IA de AIdeazz Lab — un endpoint público y gratuito que califica cualquier sitio web de 0 a 100 con una pregunta: cuando alguien le pregunta a ChatGPT, Perplexity, Claude o Gemini qué vendes, ¿pueden encontrarte, entenderte y citarte? 34 chequeos con evidencia en acceso de crawlers IA, datos estructurados (GEO), respuesta-lista (AEO) y SEO técnico — con lista de arreglos priorizada. Sin registro ni costos de scraping; hasta los sitios bloqueados o solo-JavaScript reciben un diagnóstico con puntaje en vez de un error. Este sitio obtiene A+ 100/100 en su propio motor.",
-      "traction": "API pública de Auditoría de Visibilidad IA en vivo • aideazz.xyz obtiene A+ 100/100 en su propio motor • Sitemap + páginas estructuradas en vivo • Blog en piloto automático (opt-in) • Sindicación opcional • Leads + UTM en Oracle",
-      "tech": "Vite, React, blog diario bilingüe (aideazz.xyz/blog), crosspost Dev.to, FAQPage JSON-LD (AEO), API de Auditoría de Visibilidad (TypeScript/Express, 34 chequeos, self-audit semanal en CI), Claude, Google Search Console (opcional), GA4, reCAPTCHA Enterprise, Oracle DB, cron CTO AIPA",
+      "subtitle": "Motor de visibilidad en búsquedas con IA y de marketing",
+      "desc": "El motor de marketing detrás del servicio de visibilidad en búsquedas con IA que vendo, construido y probado primero en mi propio negocio. Ayuda a que un negocio sea encontrado por Google, entendido por los asistentes de IA y citado cuando los clientes potenciales preguntan qué comprar o en quién confiar.\n\nFunciona en un ciclo continuo:\n\nMedir: una auditoría pública y gratuita califica cualquier sitio web de 0 a 100 con 34 verificaciones que cubren SEO técnico, datos estructurados, acceso de los rastreadores de IA y preparación para responder preguntas. Cada verificación fallida incluye una explicación y una corrección recomendada. Mi propio sitio obtiene 100/100.\n\nPublicar: cada día, el motor convierte hechos verificados de producción en artículos claros, en palabras que cualquier dueño de negocio entiende, en inglés y en español. Actualiza el sitemap y avisa a los buscadores en el mismo minuto. La AI Ops Wiki pública convierte incidentes reales de producción en material de referencia que los asistentes de IA pueden citar.\n\nHacer que la IA entienda el negocio: datos estructurados, llms.txt, un manifiesto de datos y archivos de citas dan a Google y a los asistentes de IA información coherente sobre el negocio, su experiencia y sus servicios.\n\nMedir lo que de verdad importa: cada semana, el motor hace a los asistentes de IA preguntas reales de compradores y registra si citan el sitio, junto con las visitas, las referencias desde asistentes de IA y la fortaleza del sitio. Una puntuación técnica perfecta es útil; que te recomienden es el verdadero objetivo.\n\nLas consultas del sitio web llegan al mismo CRM con el que trabajan los demás agentes de IA del laboratorio.",
+      "traction": "34 verificaciones por auditoría · aideazz.xyz obtiene 100/100 (A+) · API pública de auditoría gratuita activa desde julio de 2026 · 259 artículos publicados desde mayo de 2026 · 33 capítulos de la AI Ops Wiki basados en incidentes reales · 298 páginas en el sitemap · informe semanal de citas en IA y de tráfico · publicación en inglés y en español",
+      "tech": "Vite, React, TypeScript, Express, SEO, AEO, GEO, JSON-LD, llms.txt, Gemini, Groq, OpenAI, Claude (failover), Perplexity, Google Search Console, GA4, PostHog, Ahrefs, IndexNow, Oracle Database, reCAPTCHA Enterprise, CTO AIPA automation",
       "action": "Ver en GitHub",
       "action2": "Audita tu sitio gratis — API de Visibilidad IA",
       "badge": "EN VIVO"
     },
     "cmo": {
       "title": "CMO AIPA + VibeJobHunter",
-      "subtitle": "Cofundador de Marketing IA y Motor de Búsqueda de Empleo",
-      "desc": "Dos agentes en uno: (1) Motor autónomo de contenido LinkedIn/Instagram — publicaciones diarias bilingües EN/ES vía Claude Sonnet 4, Make.com, Buffer. (2) Búsqueda de empleo 24/7 con pipeline LangGraph stateful (en vivo abr 2026) — grafo de 7 nodos (gate → score → route → submit → notify), checkpointer SQLite para deduplicación, interrupción para aprobación humana en puntajes límite. Escanea 218 empresas en Greenhouse, Lever, Ashby. Scoring 100 puntos con Claude. 131 tests, 4 capas de evaluación a $0.03/run. Entrega verificada: HTTP status real + confirmation ID en cada envío ATS. Investigación de web en vivo vía Bright Data alimenta un agente Claude autónomo que perfila empresas y empleadores bajo demanda.",
-      "traction": "218 empresas monitoreadas • 2.500+ empleos evaluados • tests de evaluación propios (incl. LLM-as-judge) • Pipeline LangGraph en vivo abr 2026 • Publicación bilingüe diaria",
-      "tech": "Python, FastAPI, Claude Sonnet 4, LangGraph, langgraph-checkpoint-sqlite, SQLite, Playwright, Bright Data, Resend, Telegram Bot, Make.com, Buffer API, Oracle Cloud (systemd)",
+      "subtitle": "Cofundador de marketing con IA y motor de búsqueda de empleo",
+      "desc": "El agente de calificación que construyo para clientes (encontrar, calificar, preparar y, al final, aprueba una persona), funcionando en vivo sobre un mercado que cambia cada hora: las ofertas de empleo.\n\nEncontrar y calificar: vigila 12 bolsas de empleo y las páginas de empleo de 315 empresas. Un juez entrenado con decisiones humanas registradas en el CRM aprende qué encaja y descarta lo que no.\n\nPreparar: para cada puesto preseleccionado arma un kit completo: un informe sobre la empresa, un CV adaptado a ese puesto, una carta de presentación y respuestas para la entrevista. También lee las respuestas a medida que llegan. Nunca actúa por su cuenta: una persona revisa cada kit y toma la decisión final.\n\nControl de calidad: cada mañana, una batería de pruebas automáticas (un eval harness) ejecuta unas 1,900 verificaciones sobre el agente, entre ellas 22 casos reales etiquetados a mano como clave de respuestas. Cada lunes también prueba respuestas en vivo de cada proveedor de IA. Si algo falla o el rendimiento baja, sale una alerta por Telegram. Cuando una versión más sofisticada del sistema de puntuación rindió peor en las pruebas, la mantuve apagada. La precisión vale más que la sofisticación.\n\nContenido para LinkedIn: un segundo agente convierte el trabajo real de mi laboratorio de IA en cerca de una publicación diaria en LinkedIn, en inglés o en español, publicada a través del flujo de contenido conectado, sin copiar y pegar a mano.",
+      "traction": "un juez entrenado con 495 decisiones humanas · cerca de 9 de cada 10 candidatos descartados antes de que alguien les dedique tiempo · un kit completo y preparado para cada caso preseleccionado · ~1,900 verificaciones automáticas de calidad cada mañana, con 22 casos etiquetados a mano como clave de respuestas · cerca de una publicación diaria en LinkedIn, en inglés o en español",
+      "tech": "Python, FastAPI, LangGraph, pytest eval harness, SQLite, Playwright, HubSpot, Gemini, Groq, OpenAI, Claude (failover), Make.com, Buffer, Telegram, Oracle Cloud (systemd)",
       "action": "Ver en GitHub",
       "badge": "EN VIVO"
     },
     "atlas": {
       "title": "Atlas Shifted AIPA",
-      "subtitle": "Estratega de Marketing Autónomo — La Jugada del Lunes",
-      "desc": "Observa el mercado publicitario público cada lunes, detecta qué ángulo creativo se está abriendo antes de que se sature (ENTER / WATCH / AVOID) y genera la creatividad fundamentada en evidencia — imagen + video Seedance 2.0 real vía el pipeline Atuona. Construido sobre el mismo motor Bright Data (Web Unlocker · SERP · Scraping Browser) del hackathon Web Data UNLOCKED, ahora apuntado a inteligencia de transparencia publicitaria en vivo. Registro JSONL inmutable (captura-primero) + clasificador de ángulos por embeddings de OpenAI + proyección SQLite; failover LLM de 5 niveles (Claude → OpenAI → Gemini → Grok → Groq). Solo datos públicos — sin afirmar gasto ni CTR; los estados de ventana son hipótesis priorizadas. Dogfooding en la vertical expat de EspaLuz.",
-      "traction": "Serie temporal de ángulos cada lunes en 16 carriles • Dashboard de radar en vivo + buscador de whitespace on-demand • Video creativo Seedance 2.0 real • Construido para el It's Today Media Build Challenge",
-      "tech": "TypeScript, Node.js, Express (SSE), Bright Data (Web Unlocker/SERP/Scraping Browser), OpenAI embeddings + gpt-image-1, failover Claude/OpenAI/Gemini/Grok/Groq, Runway (Seedance 2.0/Kling 3.0), SQLite, JSONL, PM2 (Oracle), cron hora de Panamá",
+      "subtitle": "Estratega de marketing autónomo · La jugada del lunes",
+      "desc": "El motor de inteligencia de mercado que pongo en marcha antes de que un negocio invierta dinero en publicidad. Cada lunes revisa los anuncios públicos de Facebook e Instagram en los mercados que sigue, identifica los ángulos creativos que usan los competidores y evalúa dónde se puede estar abriendo una oportunidad y dónde el espacio se está saturando.\n\nClasifica cada ángulo (precio, prueba social, autoridad, urgencia y otros) como ENTER, WATCH o AVOID (entrar, observar o evitar), con los anuncios capturados que respaldan cada evaluación. Luego revisa a los principales anunciantes en el Centro de Transparencia de Anuncios de Google: su estado de verificación, su actividad publicitaria visible y enlaces a sus anuncios.\n\nEl resultado es un resumen breve cada lunes en Telegram, con señales de mercado respaldadas por evidencia y direcciones creativas listas para probar. Atlas puede llevar esas direcciones más lejos y generar conceptos de anuncios en imagen y en video, incluido video con Seedance 2.0, a través del flujo de producción de mi propio estudio de cine con IA.\n\nEl radar público en vivo pone los hallazgos al alcance de cualquiera, y el buscador gratuito WHITESPACE permite ingresar un nicho y explorar los ángulos creativos menos saturados en los datos capturados. Atlas monitorea cada semana un conjunto fijo de mercados; se pueden configurar mercados adicionales a pedido.\n\nProbé el sistema primero con mi propio producto, EspaLuz. Usa solo datos publicitarios públicos: identifica patrones creativos visibles y posibles oportunidades, sin afirmar nunca tener acceso a la inversión publicitaria, los clics ni las conversiones de los competidores.",
+      "traction": "Una nueva lectura del mercado cada lunes desde junio de 2026 · 9 mercados monitoreados · más de 4,300 anuncios públicos de Meta capturados, cada uno enlazado a su página original en la Biblioteca de anuncios · revisión de anunciantes en Google con enlaces directos a sus anuncios · cada ángulo creativo clasificado como ENTER / WATCH / AVOID con evidencia · direcciones creativas listas para probar en cada resumen · conceptos de anuncios en imagen y en video con Seedance 2.0 · radar público en vivo y buscador gratuito WHITESPACE",
+      "tech": "TypeScript, Node.js, Express, Bright Data (Web Unlocker, SERP, Scraping Browser), Google Ads Transparency Center, OpenAI embeddings (Gemini fallback), angle-classification engine with keyword fallback, Claude, OpenAI, Gemini, Grok, Groq (five-provider failover), Flux 1.1 Pro (gpt-image-1 fallback), Runway (Seedance 2.0), SQLite, append-only JSONL capture log, Telegram, PM2, Oracle Cloud",
       "action": "Abrir el radar en vivo",
       "badge": "EN VIVO"
     },
     "espaluz": {
-      "title": "EspaLuz Stack",
-      "subtitle": "Compañero IA Emocionalmente Inteligente — WhatsApp + Telegram + Automatización Social",
-      "desc": "Consejero IA bilingüe, asistente de reubicación e intérprete cultural con memoria familiar — para expatriados, viajeros y locales en 21 países hispanohablantes. Mensajes de voz neuronal (edge-tts), traducción EN/ES/RU en tiempo real, inteligencia emocional (50+ estados), traducción OCR de fotos, ayuda práctica (bancos, médicos, escuelas, emergencias). Memoria PostgreSQL unificada vía LangChain.",
-      "traction": "3 bots en vivo • Localización de 21 países • Voz neuronal • Suscriptores de pago (PayPal) • Auto-publicación social en 7 plataformas vía bot Influencer",
-      "tech": "Python, Flask, Claude Sonnet 4, Groq (inferencia de modelos abiertos, conmutador de flota), edge-tts, Whisper, LangChain, PostgreSQL, WhatsApp Cloud API, Telegram Bot API, Buffer, Make.com, Oracle Cloud (systemd)",
+      "title": "EspaLuz",
+      "subtitle": "Compañero de IA multilingüe para familias, recién llegados y profesionales en América Latina · Web · WhatsApp · Telegram",
+      "desc": "Nacido de la mudanza de mi propia familia a Panamá, EspaLuz se ha convertido en una sola plataforma con seis caminos para desenvolverse en la vida, el idioma y el trabajo en América Latina. En app.espaluz.lat, cada persona elige su camino con un clic:\n\n• Aprender español: para quienes se mudaron a un país hispanohablante y están aprendiendo el idioma.\n• Viajar y explorar: para viajeros que todavía están decidiendo dónde quieren vivir.\n• Instalarse con inglés: para quienes ya hablan español y se mudan a otro país de América Latina, con el inglés como camino principal, más las palabras y costumbres propias del nuevo país.\n• Familias de habla rusa: toda la experiencia en ruso.\n• Inglés profesional: un coach de trabajo para hispanohablantes que se preparan para clientes, entrevistas, reuniones y correos profesionales.\n• Español profesional: un coach de trabajo para angloparlantes que se comunican con pacientes, clientes, prospectos de venta y sus equipos, en EE. UU. o en cualquier otro lugar.\n\nCada camino se abre en la web, en WhatsApp o en Telegram con el camino elegido ya activado. Una familia vinculada mantiene la continuidad en los tres: EspaLuz recuerda a cada miembro de la familia y las conversaciones anteriores, responde con mensajes de voz naturales, adapta su tono a la situación de cada persona y ofrece orientación local para 21 países hispanohablantes. Los dos coaches profesionales también evalúan la pronunciación a partir de notas de voz.\n\nAula infantil: mientras los padres se ocupan de la mudanza, los niños de 5 a 8 años reciben una clase diaria de diez minutos en español e inglés con Pere el perezoso y Titi el mono, ajustada a su grado escolar.\n\nLa plataforma incluye una prueba gratuita de 14 días, recordatorios antes de que termine la prueba y cobro de suscripciones con PayPal y PagueloFacil. Un agente de marketing conectado crea y publica contenido todos los días.",
+      "traction": "Seis caminos de aprendizaje y coaching con un clic · acceso por web, WhatsApp y Telegram · dos coaches profesionales de idiomas con evaluación de pronunciación · memoria familiar conectada en tres canales · Aula infantil para niños de 5 a 8 años, ajustada al grado escolar · conversaciones de voz naturales · orientación local para 21 países · prueba gratuita de 14 días y suscripción integradas · el agente de marketing publicó 30 de los últimos 30 días",
+      "tech": "React, Supabase (Edge Functions), Python, Flask, Twilio WhatsApp API, Telegram Bot API, LangChain, PostgreSQL, pgvector, Azure Speech (pronunciation assessment), edge-tts neural voices, Whisper (OpenAI and Groq), Claude, Gemini, Groq and OpenAI (provider failover), PayPal, PagueloFacil, Make.com, PostHog, Oracle Cloud (systemd)",
       "action": "EspaLuz WhatsApp",
       "action2": "EspaLuz Telegram",
       "action3": "EspaLuz Influencer",
@@ -611,13 +611,15 @@
     },
     "algom": {
       "title": "ALGOM Alpha",
-      "subtitle": "Coach Web3 y Crypto para Principiantes — Era Post-Estafa",
-      "desc": "Bot educativo Web3 con IA para traders principiantes — detección de estafas, gestión de riesgo, psicología del trading y análisis técnico básico. Paper trading autónomo (cero dinero real) con datos en tiempo real de 5 exchanges, reportes honestos de ganancias y pérdidas en X.",
+      "subtitle": "Agente autónomo de redes sociales",
+      "desc": "Un agente para X que gestiona por sí solo la cuenta de una marca: convierte datos en vivo en publicaciones, encuentra conversaciones relevantes en tiempo real y participa en ellas, y pasa cada publicación por un control de riesgo integrado antes de publicarla.",
       "traction": "~200 seguidores en X • Educación cripto para principiantes • Paper trading con resultados transparentes",
-      "tech": "Node.js, Eliza OS, Claude Sonnet 4, Groq (inferencia de modelos abiertos, conmutador de flota), CCXT (5 exchanges), CoinGecko, Twitter API v2, Oracle Cloud (PM2)",
+      "tech": "Node.js, Eliza OS, X API v2 (filtered stream), CoinGecko API, Claude and Groq (failover), live dashboard, PM2, Oracle Cloud",
       "action": "Seguir en X",
       "badge": "EN VIVO"
-    }
+    },
+    "resultsLabel": "Resultados:",
+    "techLabel": "Tecnología:"
   },
   "section2": {
     "title": "Trayectoria de Ingeniería",
@@ -690,8 +692,8 @@
     "visionBadge": "El horizonte",
     "mainTitle": "AIdeazz",
     "todayNote": "La visión hacia la que construyo — no lo que vendo hoy. Ahora mismo entrego sistemas de IA en producción para clientes y equipos, y estoy abierta al puesto adecuado. El ecosistema sigue creciendo en segundo plano.",
-    "missionLead": "<aideazz>AIdeazz</aideazz> es un ecosistema de agentes con inteligencia emocional, nacido en Panamá y con el apoyo de <isd>Innovation Smart District (ISD)</isd>. Nuestra misión es construir compañeros de IA conscientes que amplifiquen el potencial humano mediante educación, coaching y asistencia digital confiable.",
-    "desc1": "AIdeazz es un ecosistema en producción de agentes IA con contexto persistente — construido en Panamá y respaldado por Innovation Smart District (ISD). La plataforma combina arquitecturas de memoria persistente, enrutamiento LLM multi-modelo e inteligencia emocional para entregar asistentes IA que operan en educación, automatización y productividad personal.",
+    "missionLead": "<aideazz>AIdeazz</aideazz> es un ecosistema de agentes con inteligencia emocional, nacido en Panamá. Nuestra misión es construir compañeros de IA conscientes que amplifiquen el potencial humano mediante educación, coaching y asistencia digital confiable.",
+    "desc1": "AIdeazz es un ecosistema en producción de agentes IA con contexto persistente — construido en Panamá. La plataforma combina arquitecturas de memoria persistente, enrutamiento LLM multi-modelo e inteligencia emocional para entregar asistentes IA que operan en educación, automatización y productividad personal.",
     "desc2": "Diseñado no para reemplazar el juicio humano sino para potenciarlo — ayudando a los usuarios a adquirir nuevas habilidades, tomar mejores decisiones y operar más rápido a través de IA personalizada que retiene contexto a lo largo del tiempo.",
     "vision": "La tesis: toda persona — profesional o no — eventualmente necesitará un agente IA personal. No un chatbot genérico, sino un sistema persistente y evolutivo que entienda su contexto, recuerde su historial, se adapte a los desafíos de la vida real y acumule valor con el tiempo.",
     "nextSteps": {
@@ -718,9 +720,11 @@
       "link": "https://espaluz-ai-language-tutor.lovable.app/"
     },
     "product2": {
-      "name": "Atuona — Cofundador Creativo IA + Estudio de Cine IA + Galería NFT",
-      "desc": "Cofundador creativo IA agéntico detrás de atuona.xyz — un pipeline arthouse de extremo a extremo: poesía original → traducción bilingüe → imágenes Flux 2 Pro → video IA multi-proveedor (Luma Ray-3.2, Runway Gen-4.5, Google Veo 3.1, Kling — seleccionable por el operador con fallback automático) → NFTs free-mint en Polygon. NUEVO — un Estudio de Cine IA completo (atuona.xyz/aifilmstudio): un compilador ffmpeg que ensambla poemas en películas terminadas con voz en off TTS, subtítulos, tarjetas de título, transiciones y banda sonora, reproducible desde cualquier dispositivo. Motor emocional de 13 estados, memoria creativa persistente (48+ páginas), Claude Opus 4.8 + Flux 2 Pro. Libro coescrito publicado autónomamente en blockchain.",
-      "link": "https://atuona.xyz/"
+      "name": "ATUONA · Estudio de cine con IA",
+      "desc": "Películas completas hechas con IA, del guion al corte final: los mismos personajes del primer plano al último, una banda sonora construida a partir de grabaciones de músicos reales y un panel de revisores de IA que ve cada película antes del estreno y señala lo que no funciona, como lo haría una proyección de prueba.\n\nMira películas y videos producidos con IA en el canal de YouTube de AIdeazz.",
+      "link": "https://atuona.xyz/",
+      "tech": "Seedream, Nano Banana, Kling, Seedance, Wan, Runway, Flux, Depth Anything V2, OpenAI TTS, Python, FFmpeg, Node.js, Oracle Cloud",
+      "youtube": "YouTube"
     }
   },
   "contact": {
@@ -730,7 +734,7 @@
     "forInvestors": "Para inversionistas:",
     "forInvestorsDescPre": "",
     "forInvestorsLink": "Ecosistema AIdeazz (MVP)",
-    "forInvestorsDescPost": ": 9 agentes IA en vivo + AILA en diseño, infraestructura de monetización lista, respaldo ISD en Panamá. Abierta a conversaciones pre-seed.",
+    "forInvestorsDescPost": ": 9 agentes IA en vivo + AILA en diseño, infraestructura de monetización lista, construida en Panamá.",
     "location": "Basada en 🇵🇦 Panamá (zona horaria LATAM: UTC-5 / EST) • Bilingüe EN/ES",
     "twitter": "X",
     "github": "GitHub",
@@ -766,5 +770,23 @@
     "step3Desc": "Tu AIPA evoluciona contigo — enseñando idiomas, guiando decisiones, brindando apoyo emocional cuando la vida se siente abrumadora.",
     "step4Title": "Confianza y Conexión",
     "step4Desc": "Te has adaptado, crecido más fuerte y construido conexiones significativas. Tu AIPA te ayudó a prosperar a través de la transformación."
+  },
+  "portfolioFilm": {
+    "heroPill": "Panamá · Remoto",
+    "heroTitle1": "IA que hace funcionar el negocio,",
+    "heroTitle2": "no la demo",
+    "heroSub": "Elena Revicheva, Applied AI & Implementation Lead. Ex vicepresidenta ejecutiva (Deputy CEO) y directora jurídica (Chief Legal Officer).",
+    "heroSeeWork": "Ver el trabajo",
+    "heroB1": "7 productos y 7 agentes de IA funcionando en producción",
+    "heroB2": "Cada caída documentada, con su causa y su solución",
+    "heroB3": "7 años como Deputy CEO y directora jurídica en gobierno electrónico regulado",
+    "heroCta1": "Agendar una llamada",
+    "heroCta2": "Ver los productos",
+    "closePill": "América Latina",
+    "closeTitle": "En Panamá desde 2022",
+    "closeSub": "Dos años en Chiriquí, al pie del Volcán Barú. Ahora en Ciudad de Panamá, trabajando en remoto con equipos de todo el mundo.",
+    "closeB1": "Residente legal, sin necesidad de patrocinio",
+    "closeB2": "Remoto, UTC-5, coincide con el horario laboral de EE. UU.",
+    "closeCta": "Contactar"
   }
 }

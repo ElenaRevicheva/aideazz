@@ -9,6 +9,7 @@ import { Globe, Twitter, Linkedin, Mail, ExternalLink, Languages, Github, Cpu, T
 import { useTranslation, Trans } from "react-i18next";
 import { applyPageSeo, SITE_ORIGIN } from "@/lib/seo";
 import { PORTFOLIO_INQUIRY_ANCHOR, PORTFOLIO_NEWSLETTER_ANCHOR } from "@/config/marketing";
+import { FilmSheet } from "@/components/portfolio/FilmSheet";
 import ROUTE_SEO from "@/config/route-seo.json";
 import { scrollToPortfolioInquiry } from "@/lib/scrollToPortfolioInquiry";
 
@@ -52,6 +53,8 @@ interface Agent {
   link: string;
   badge: string;
   extraLinks?: AgentLink[];
+  /** 25 Dec 2026: which approved film loop sits on top of this card (v2 design). */
+  film?: string;
 }
 
 /** Shared CTA row — stacked on mobile, side-by-side on laptop with breathing room. */
@@ -367,7 +370,8 @@ export default function BusinessCard() {
       tech: t('section1.cto.tech'),
       action: t('section1.cto.action'),
       link: "https://github.com/ElenaRevicheva/AIPA_AITCF",
-      badge: t('section1.cto.badge')
+      badge: t('section1.cto.badge'),
+      film: "ants"
     },
     {
       icon: Search,
@@ -383,6 +387,7 @@ export default function BusinessCard() {
       action: t('section1.geo.action'),
       link: "https://github.com/ElenaRevicheva/aideazz",
       badge: t('section1.geo.badge'),
+      film: "locks",
       extraLinks: [
         {
           action: t('section1.geo.action2'),
@@ -404,7 +409,8 @@ export default function BusinessCard() {
       tech: t('section1.cmo.tech'),
       action: t('section1.cmo.action'),
       link: "https://github.com/ElenaRevicheva/VibeJobHunterAIPA_AIMCF",
-      badge: t('section1.cmo.badge')
+      badge: t('section1.cmo.badge'),
+      film: "gates"
     },
     {
       icon: Compass,
@@ -419,7 +425,8 @@ export default function BusinessCard() {
       tech: t('section1.atlas.tech'),
       action: t('section1.atlas.action'),
       link: "https://aideazz.xyz/atlas",
-      badge: t('section1.atlas.badge')
+      badge: t('section1.atlas.badge'),
+      film: "skyline"
     }
   ];
 
@@ -439,6 +446,7 @@ export default function BusinessCard() {
       action: t('section1.espaluz.action4'),
       link: "https://app.espaluz.lat",
       badge: t('section1.espaluz.badge'),
+      film: "palm",
       extraLinks: [
         { action: t('section1.espaluz.action'), link: "https://wa.me/50766623757", className: "bg-gradient-to-r from-green-600 to-emerald-500 hover:from-green-500 hover:to-emerald-400" },
         { action: t('section1.espaluz.action2'), link: "https://t.me/EspaLuzFamily_bot", className: "bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 hover:to-blue-400" },
@@ -447,6 +455,45 @@ export default function BusinessCard() {
     }
     // 24 Dec 2026 (Elena): ALGOM Alpha moved to "Other Products", after Atuona.
   ];
+
+  // 25 Dec 2026 (Elena): each card is an approved v2 film card; the card's own buttons and links are unchanged.
+  const filmBtnColor = (cls?: string) =>
+    !cls || cls.includes("bg-white/10") ? "bg-[#ebebeb] hover:bg-[#dcdcdc] text-[#141414] shadow-none" : `${cls} text-white`;
+  const renderFilmCard = (agent: Agent) => (
+    <FilmSheet key={agent.title} film={agent.film || "mules"}>
+      <span className="fs-pill"><i />{agent.badge}</span>
+      <h3 className="fs-h">{agent.title}</h3>
+      <p className="fs-subtitle">{agent.subtitle}</p>
+      <p className="fs-sub">{agent.desc}</p>
+      <div className="fs-meta">
+        <div><b>{t('section1.resultsLabel')}</b>{agent.traction}</div>
+        <div><b>{t('section1.techLabel')}</b>{agent.tech}</div>
+      </div>
+      <div className={`${AGENT_BTN_ROW} fs-actions`}>
+        <a
+          href={agent.link}
+          target="_blank"
+          rel="noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className={`${AGENT_BTN_BASE} bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white`}
+        >
+          {agent.action} <ExternalLink className="w-4 h-4 shrink-0" />
+        </a>
+        {agent.extraLinks?.map((extra, i) => (
+          <a
+            key={i}
+            href={extra.link}
+            target={extra.link.startsWith("/") ? undefined : "_blank"}
+            rel={extra.link.startsWith("/") ? undefined : "noreferrer"}
+            onClick={(e) => e.stopPropagation()}
+            className={`${AGENT_BTN_BASE} ${filmBtnColor(extra.className)}`}
+          >
+            {extra.action} <ExternalLink className="w-4 h-4 shrink-0" />
+          </a>
+        ))}
+      </div>
+    </FilmSheet>
+  );
 
   const techStackByCategory = {
     "Backend": ["Python", "Node.js", "TypeScript", "Flask", "FastAPI", "Express.js", "Gunicorn"],
@@ -604,6 +651,22 @@ export default function BusinessCard() {
                   </div>
                 </motion.header>
 
+                {/* 25 Dec 2026 (Elena): opening film card from the approved v2 design. */}
+                <div className="mb-12 max-w-xl mx-auto">
+                  <FilmSheet film="mules" tall>
+                    <span className="fs-pill"><i />{t('portfolioFilm.heroPill')}</span>
+                    <h2 className="fs-h fs-big">{t('portfolioFilm.heroTitle1')}<br />{t('portfolioFilm.heroTitle2')}</h2>
+                    <p className="fs-sub">{t('portfolioFilm.heroSub')} <a href="#products">{t('portfolioFilm.heroSeeWork')}</a></p>
+                    <ul className="fs-list">
+                      <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18.4 5.6l-2.1 2.1"/><path d="M10 10l9 4-4 1.2-1.2 4z"/></svg><span>{t('portfolioFilm.heroB1')}</span></li>
+                      <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="11" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg><span>{t('portfolioFilm.heroB2')}</span></li>
+                      <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>{t('portfolioFilm.heroB3')}</span></li>
+                    </ul>
+                    <a className="fs-btn fs-b1" href="https://calendly.com/elena_revicheva/coffee-chat" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{t('portfolioFilm.heroCta1')}</a>
+                    <a className="fs-btn fs-b2" href="#products">{t('portfolioFilm.heroCta2')}</a>
+                  </FilmSheet>
+                </div>
+
                 {/* WHAT I BUILD */}
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
@@ -616,6 +679,7 @@ export default function BusinessCard() {
 
                 {/* AI CO-FOUNDERS SECTION */}
                 <motion.section 
+                  id="products"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.2 }}
@@ -627,82 +691,7 @@ export default function BusinessCard() {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {aiCoFounders.map((agent, idx) => (
-                      <motion.div
-                        key={agent.title}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 + idx * 0.1 }}
-                        whileHover={{ y: -8, scale: 1.02 }}
-                        className="backdrop-blur-xl bg-white/[0.03] rounded-2xl p-6 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_2px_8px_rgba(139,92,246,0.1)] hover:shadow-[0_16px_48px_rgba(0,0,0,0.4),0_4px_16px_rgba(139,92,246,0.2)] transition-all duration-300 relative overflow-hidden group"
-                      >
-                        <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 opacity-0 group-hover:opacity-20 transition-opacity blur-xl" />
-                        
-                        <div className="relative z-10">
-                          <div className="flex items-start justify-between mb-4">
-                            <div className="flex items-center gap-3 mb-2">
-                              {/* Glassmorphic icon badge */}
-                              <div className="relative flex-shrink-0">
-                                <div className={`absolute inset-0 ${agent.iconGlow} blur-xl rounded-xl`}></div>
-                                <div className={`relative w-12 h-12 rounded-xl bg-gradient-to-br ${agent.iconBgFrom} ${agent.iconBgTo} backdrop-blur-sm border border-white/20 flex items-center justify-center shadow-lg`}>
-                                  <agent.icon className={`w-6 h-6 ${agent.iconColor}`} strokeWidth={1.5} />
-                                </div>
-                              </div>
-                              <div>
-                                <h3 className="text-xl font-bold">{agent.title}</h3>
-                                <p className="text-xs text-purple-300">{agent.subtitle}</p>
-                              </div>
-                            </div>
-                            <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-500/10 border border-green-500/30 text-xs font-semibold text-green-400">
-                              <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                              </span>
-                              {agent.badge}
-                            </span>
-                          </div>
-
-                          <p className="text-sm text-gray-300 mb-4 leading-relaxed">
-                            {agent.desc}
-                          </p>
-
-                          <div className="space-y-3 mb-4 text-xs">
-                            <div>
-                              <span className="text-blue-400 font-semibold">Traction:</span>
-                              <span className="text-gray-400 ml-2">{agent.traction}</span>
-                            </div>
-                            <div>
-                              <span className="text-purple-400 font-semibold">Tech:</span>
-                              <span className="text-gray-400 ml-2">{agent.tech}</span>
-                            </div>
-                          </div>
-
-                          <div className={AGENT_BTN_ROW}>
-                            <a
-                              href={agent.link}
-                              target="_blank"
-                              rel="noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className={`${AGENT_BTN_BASE} bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500`}
-                            >
-                              {agent.action} <ExternalLink className="w-4 h-4 shrink-0" />
-                            </a>
-                            {agent.extraLinks?.map((extra, i) => (
-                              <a
-                                key={i}
-                                href={extra.link}
-                                target={extra.link.startsWith("/") ? undefined : "_blank"}
-                                rel={extra.link.startsWith("/") ? undefined : "noreferrer"}
-                                onClick={(e) => e.stopPropagation()}
-                                className={`${AGENT_BTN_BASE} ${extra.className || "bg-white/10 hover:bg-white/20 border border-white/10"}`}
-                              >
-                                {extra.action} <ExternalLink className="w-4 h-4 shrink-0" />
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-                      </motion.div>
-                    ))}
+                    {aiCoFounders.map((agent) => renderFilmCard(agent))}
                   </div>
                 </motion.section>
 
@@ -868,82 +857,7 @@ export default function BusinessCard() {
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-6">
-                    {agents.map((agent, idx) => (
-                      <motion.div
-                        key={agent.title}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 + idx * 0.1 }}
-                        whileHover={{ y: -8, scale: 1.02 }}
-                        className="backdrop-blur-xl bg-white/[0.03] rounded-2xl p-6 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_2px_8px_rgba(139,92,246,0.1)] hover:shadow-[0_16px_48px_rgba(0,0,0,0.4),0_4px_16px_rgba(139,92,246,0.2)] transition-all duration-300 relative overflow-hidden group"
-                      >
-                        <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 opacity-0 group-hover:opacity-20 transition-opacity blur-xl" />
-                        
-                        <div className="relative z-10">
-                          <div className="flex items-start justify-between mb-4">
-                            <div className="flex items-center gap-3 mb-2">
-                              {/* Glassmorphic icon badge */}
-                              <div className="relative flex-shrink-0">
-                                <div className={`absolute inset-0 ${agent.iconGlow} blur-xl rounded-xl`}></div>
-                                <div className={`relative w-12 h-12 rounded-xl bg-gradient-to-br ${agent.iconBgFrom} ${agent.iconBgTo} backdrop-blur-sm border border-white/20 flex items-center justify-center shadow-lg`}>
-                                  <agent.icon className={`w-6 h-6 ${agent.iconColor}`} strokeWidth={1.5} />
-                                </div>
-                              </div>
-                              <div>
-                                <h3 className="text-xl font-bold">{agent.title}</h3>
-                                <p className="text-xs text-purple-300">{agent.subtitle}</p>
-                              </div>
-                            </div>
-                            <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-500/10 border border-green-500/30 text-xs font-semibold text-green-400">
-                              <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                              </span>
-                              {agent.badge}
-                            </span>
-                          </div>
-
-                          <p className="text-sm text-gray-300 mb-4 leading-relaxed">
-                            {agent.desc}
-                          </p>
-
-                          <div className="space-y-3 mb-4 text-xs">
-                            <div>
-                              <span className="text-blue-400 font-semibold">Traction:</span>
-                              <span className="text-gray-400 ml-2">{agent.traction}</span>
-                            </div>
-                            <div>
-                              <span className="text-purple-400 font-semibold">Tech:</span>
-                              <span className="text-gray-400 ml-2">{agent.tech}</span>
-                            </div>
-                          </div>
-
-                          <div className={AGENT_BTN_ROW}>
-                            <a
-                              href={agent.link}
-                              target="_blank"
-                              rel="noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className={`${AGENT_BTN_BASE} bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500`}
-                            >
-                              {agent.action} <ExternalLink className="w-4 h-4 shrink-0" />
-                            </a>
-                            {agent.extraLinks?.map((extra, i) => (
-                              <a
-                                key={i}
-                                href={extra.link}
-                                target={extra.link.startsWith("/") ? undefined : "_blank"}
-                                rel={extra.link.startsWith("/") ? undefined : "noreferrer"}
-                                onClick={(e) => e.stopPropagation()}
-                                className={`${AGENT_BTN_BASE} ${extra.className || "bg-white/10 hover:bg-white/20 border border-white/10"}`}
-                              >
-                                {extra.action} <ExternalLink className="w-4 h-4 shrink-0" />
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-                      </motion.div>
-                    ))}
+                    {agents.map((agent) => renderFilmCard(agent))}
                   </div>
                 </motion.section>
 
@@ -977,15 +891,19 @@ export default function BusinessCard() {
                         <h3 className="text-sm font-bold text-purple-300 mb-1">
                           {t('otherProducts.product2.name')}
                         </h3>
-                        <p className="text-xs text-gray-400 leading-relaxed mb-3">
+                        <p className="text-xs text-gray-400 leading-relaxed mb-2 whitespace-pre-line">
                           {t('otherProducts.product2.desc')}
                         </p>
+                        <p className="text-[11px] text-gray-500 leading-relaxed mb-3"><span className="text-purple-400 font-semibold">{t('section1.techLabel')}</span> {t('otherProducts.product2.tech')}</p>
                         <div className="flex flex-wrap gap-2">
                           <a href={t('otherProducts.product2.link')} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-purple-600/20 hover:bg-purple-600/40 transition-all text-xs font-semibold text-purple-300">
                             atuona.xyz <ExternalLink className="w-3 h-3" />
                           </a>
                           <a href="https://atuona.xyz/aifilmstudio/" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-purple-600/20 hover:bg-purple-600/40 transition-all text-xs font-semibold text-purple-300">
                             <Film className="w-3 h-3" /> AI Film Studio <ExternalLink className="w-3 h-3" />
+                          </a>
+                          <a href="https://www.youtube.com/playlist?list=PLtofx0d_p1o9thWNwy1ZAsb2Sbe6nBsjB" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-purple-600/20 hover:bg-purple-600/40 text-purple-200 text-xs font-medium transition-colors">
+                            {t('otherProducts.product2.youtube')} <ExternalLink className="w-3 h-3" />
                           </a>
                           <a href="https://github.com/ElenaRevicheva/atuona" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-white/5 hover:bg-white/15 transition-all text-xs font-semibold text-gray-400">
                             <Github className="w-3 h-3" /> Gallery
@@ -1004,9 +922,10 @@ export default function BusinessCard() {
                         <h3 className="text-sm font-bold text-purple-300 mb-1">
                           {t('section1.algom.title')} <span className="font-normal text-gray-400">· {t('section1.algom.subtitle')}</span>
                         </h3>
-                        <p className="text-xs text-gray-400 leading-relaxed mb-3">
+                        <p className="text-xs text-gray-400 leading-relaxed mb-2">
                           {t('section1.algom.desc')}
                         </p>
+                        <p className="text-[11px] text-gray-500 leading-relaxed mb-3"><span className="text-purple-400 font-semibold">{t('section1.techLabel')}</span> {t('section1.algom.tech')}</p>
                         <div className="flex flex-wrap gap-2">
                           <a href="https://x.com/reviceva" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-purple-600/20 hover:bg-purple-600/40 transition-all text-xs font-semibold text-purple-300">
                             {t('section1.algom.action')} <ExternalLink className="w-3 h-3" />
@@ -1238,8 +1157,23 @@ export default function BusinessCard() {
                   </motion.div>
                 </motion.section>
 
+                {/* 25 Dec 2026 (Elena): closing film card from the approved v2 design. */}
+                <div className="mb-12 max-w-xl mx-auto">
+                  <FilmSheet film="baru" tall>
+                    <span className="fs-pill"><i />{t('portfolioFilm.closePill')}</span>
+                    <h2 className="fs-h fs-big">{t('portfolioFilm.closeTitle')}</h2>
+                    <p className="fs-sub">{t('portfolioFilm.closeSub')}</p>
+                    <ul className="fs-list">
+                      <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>{t('portfolioFilm.closeB1')}</span></li>
+                      <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>{t('portfolioFilm.closeB2')}</span></li>
+                    </ul>
+                    <a className="fs-btn fs-b1" href="#contact">{t('portfolioFilm.closeCta')}</a>
+                  </FilmSheet>
+                </div>
+
                 {/* Contact */}
                 <motion.section 
+                  id="contact"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 1 }}

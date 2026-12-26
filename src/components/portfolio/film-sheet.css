@@ -1,0 +1,65 @@
+/* Film cards from the APPROVED v2 portfolio design (Elena, 23 Dec 2026: thinner quotes, Newsreader 250).
+   Every rule is scoped under .fs-sheet so nothing else on the page can change. */
+@font-face{font-family:'FS Newsreader';src:url(/portfolio-v2/newsreader-var.woff2) format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
+@font-face{font-family:'FS Plex Mono';src:url(/portfolio-v2/plexmono.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'FS Inter';src:url(/portfolio-v2/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+
+.fs-sheet{position:relative;width:100%;background:#fff;color:#141414;border-radius:32px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:'FS Inter',-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;opacity:0;transform:translateY(28px) scale(.985);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.fs-sheet.on{opacity:1;transform:none}
+.fs-sheet .media{position:relative;aspect-ratio:1/0.62;overflow:hidden;background:#1d1a10}
+.fs-sheet.fs-tall .media{aspect-ratio:1/0.78}
+.fs-sheet .media video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.fs-sheet:hover .media video{transform:scale(1.08)}
+.fs-sheet .q{position:absolute;left:0;right:0;bottom:0;margin:0;padding:72px 24px 20px;background:linear-gradient(180deg,rgba(14,10,24,0) 0%,rgba(14,10,24,.5) 50%,rgba(14,10,24,.74) 100%);color:#fff;opacity:0;transition:opacity 1s ease .9s}
+.fs-sheet .plc{position:absolute;top:0;left:0;right:0;padding:22px 24px 44px;display:flex;align-items:center;gap:8px;font:400 8px/1.3 'FS Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.72);background:linear-gradient(180deg,rgba(14,10,24,.42),rgba(14,10,24,0));opacity:0;transition:opacity 1.2s ease .3s;z-index:2}
+.fs-sheet .plc span{width:16px;height:1px;background:rgba(255,255,255,.55);flex:none}
+.fs-sheet .plc.wc{white-space:nowrap}
+.fs-sheet.on .plc{opacity:1}
+.fs-sheet.on .q{opacity:1;transform:none}
+.fs-sheet .q blockquote{margin:0;font:250 21px/1.24 'FS Newsreader',Georgia,serif;font-optical-sizing:auto;letter-spacing:-.012em;text-wrap:balance;color:#fdfaf3;text-shadow:0 1px 14px rgba(10,6,20,.35)}
+.fs-sheet .q .oq{margin-left:-.42em}
+.fs-sheet .q .ch{opacity:0;transition:opacity .18s linear}
+.fs-sheet.on .q .ch{opacity:1}
+.fs-sheet .q figcaption{opacity:0;transition:opacity .9s ease;margin-top:14px;display:flex;align-items:center;gap:8px;font:500 10px/1.2 'FS Inter',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f2c14e}
+.fs-sheet.on .q figcaption{opacity:.92}
+.fs-sheet .q figcaption:before{content:"";width:14px;height:1px;background:currentColor}
+.fs-sheet .tech{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.fs-sheet .tech .ln{fill:none;stroke:rgba(255,255,255,.78);stroke-width:2;stroke-dasharray:1600;stroke-dashoffset:1600}
+.fs-sheet.on .tech .ln{animation:fs-draw 3.2s cubic-bezier(.3,.6,.2,1) .3s forwards}
+.fs-sheet.on .tech .ln.d2{animation-delay:.9s}.fs-sheet.on .tech .ln.d3{animation-delay:1.5s}.fs-sheet.on .tech .ln.d4{animation-delay:2.1s}
+.fs-sheet.on .tech .ln.flow{stroke-dasharray:6 18;stroke-dashoffset:0;animation:fs-flow 2.4s linear infinite}
+.fs-sheet .tech .ring{fill:none;stroke:rgba(255,255,255,.85);stroke-width:2;opacity:0}
+.fs-sheet.on .tech .ring{animation:fs-pulse 4s ease-in-out 2.2s infinite}.fs-sheet.on .tech .ring.r2{animation-delay:3.2s}
+.fs-sheet .tech .dot{fill:#fff;opacity:0}.fs-sheet.on .tech .dot{animation:fs-fadein .6s ease 1.8s forwards}
+.fs-sheet .tech .tick{stroke:rgba(255,255,255,.85);stroke-width:2.5;fill:none;opacity:0}.fs-sheet.on .tech .tick{animation:fs-fadein .8s ease 1s forwards}
+.fs-sheet .tech .scan{fill:url(#fs-sg)}.fs-sheet.on .tech .scan{animation:fs-scan 7s linear infinite}
+.fs-sheet .tech text{font:500 22px 'FS Inter',sans-serif;letter-spacing:.18em;fill:rgba(255,255,255,.92);opacity:0}.fs-sheet.on .tech text{animation:fs-fadein 1s ease 2.4s forwards}
+@keyframes fs-draw{to{stroke-dashoffset:0}}
+@keyframes fs-flow{to{stroke-dashoffset:-240}}
+@keyframes fs-fadein{to{opacity:1}}
+@keyframes fs-pulse{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.9;transform:scale(1.1)}}
+@keyframes fs-scan{from{transform:translateY(-120px)}to{transform:translateY(1100px)}}
+
+/* Body: the approved app-card look */
+.fs-sheet .fs-body{padding:26px 26px 24px}
+.fs-sheet .fs-pill{display:inline-flex;align-items:center;gap:8px;background:#efe9fb;color:#5a3aa8;font-size:13px;font-weight:500;padding:5px 14px;border-radius:999px}
+.fs-sheet .fs-pill i{width:8px;height:8px;border-radius:50%;background:#7a52d6;animation:fs-live 2s ease-out infinite}
+@keyframes fs-live{0%{box-shadow:0 0 0 0 rgba(122,82,214,.55)}100%{box-shadow:0 0 0 9px rgba(122,82,214,0)}}
+.fs-sheet .fs-h{font-size:24px;line-height:1.22;font-weight:600;letter-spacing:-.015em;margin:18px 0 6px;color:#141414}
+.fs-sheet .fs-h.fs-big{font-size:28px;margin:20px 0 14px}
+.fs-sheet .fs-subtitle{font-size:13.5px;line-height:1.4;color:#5a3aa8;font-weight:500;margin:0 0 14px}
+.fs-sheet .fs-sub{font-size:16px;line-height:1.55;color:#1f1f1f;white-space:pre-line;margin:0}
+.fs-sheet .fs-sub a{color:#141414;text-decoration:underline;text-underline-offset:2px}
+.fs-sheet .fs-meta{margin-top:18px;padding-top:16px;border-top:1px solid #ececec;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.5;color:#3a3a3a}
+.fs-sheet .fs-meta b{font-weight:600;color:#5a3aa8;margin-right:6px}
+.fs-sheet .fs-list{list-style:none;padding:0;margin:22px 0 6px;display:flex;flex-direction:column;gap:18px}
+.fs-sheet .fs-list li{display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:16px;line-height:1.42;color:#141414}
+.fs-sheet .fs-list li svg{width:24px;height:24px;fill:none;stroke:#141414;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.fs-sheet .fs-btn{display:block;text-align:center;border-radius:999px;padding:15px;font-size:16px;font-weight:600;text-decoration:none;margin-top:12px;transition:transform .2s ease}
+.fs-sheet .fs-btn:active{transform:scale(.98)}
+.fs-sheet .fs-b1{background:#141414;color:#fff;margin-top:22px}
+.fs-sheet .fs-b2{background:#ebebeb;color:#141414}
+.fs-sheet .fs-actions{margin-top:20px}
+
+@media (max-width:640px){.fs-sheet{border-radius:26px}.fs-sheet .q blockquote{font-size:18px}.fs-sheet .fs-sub{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.fs-sheet{opacity:1;transform:none;transition:none}.fs-sheet .q,.fs-sheet .plc,.fs-sheet .q figcaption{opacity:1;transition:none}.fs-sheet .tech *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}.fs-sheet .fs-pill i{animation:none}}

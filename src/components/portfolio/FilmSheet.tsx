@@ -1,0 +1,61 @@
+import { useEffect, useRef, type ReactNode } from "react";
+import { FILM_MEDIA } from "./filmMedia";
+import "./film-sheet.css";
+
+/**
+ * 25 Dec 2026 (Elena): one card of the APPROVED v2 portfolio design. A film loop on top (place caption,
+ * thin tech lines, a Claude Academy quote typed in), the card's own content below. The video loads only
+ * when the card scrolls into view, so the page still opens fast.
+ */
+export function FilmSheet({ film, tall, children, className = "", id }: { film: keyof typeof FILM_MEDIA | string; tall?: boolean; children: ReactNode; className?: string; id?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const bq = el.querySelector(".q blockquote") as HTMLElement | null;
+    if (bq && !reduce && !bq.dataset.typed) {
+      const text = bq.textContent || "";
+      bq.dataset.typed = "1";
+      bq.setAttribute("aria-label", text);
+      bq.textContent = "";
+      [...text].forEach((c, i) => {
+        const sp = document.createElement("span");
+        sp.className = i === 0 && c === "“" ? "ch oq" : "ch";
+        sp.setAttribute("aria-hidden", "true");
+        sp.textContent = c;
+        sp.style.transitionDelay = (1.5 + i * 0.034).toFixed(3) + "s";
+        bq.appendChild(sp);
+      });
+      const fc = el.querySelector(".q figcaption") as HTMLElement | null;
+      if (fc) fc.style.transitionDelay = (1.7 + text.length * 0.034).toFixed(2) + "s";
+    }
+    const video = el.querySelector("video") as HTMLVideoElement | null;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            el.classList.add("on");
+            if (video) {
+              if (!video.src && video.dataset.src) video.src = video.dataset.src;
+              if (!reduce) video.play().catch(() => {});
+            }
+          } else if (video && !video.paused) {
+            video.pause();
+          }
+        }
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [film]);
+
+  return (
+    <div ref={ref} id={id} className={`fs-sheet${tall ? " fs-tall" : ""} ${className}`}>
+      <div className="media" dangerouslySetInnerHTML={{ __html: FILM_MEDIA[film] || "" }} />
+      <div className="fs-body">{children}</div>
+    </div>
+  );
+}
