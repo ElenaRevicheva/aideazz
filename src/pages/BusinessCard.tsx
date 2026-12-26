@@ -611,7 +611,7 @@ export default function BusinessCard() {
                   className="mb-12 backdrop-blur-xl bg-white/[0.03] rounded-2xl p-6 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_2px_8px_rgba(139,92,246,0.1)]"
                 >
                   <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                    <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                    <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-8">
                       <div className="flex flex-col items-center sm:items-start flex-shrink-0">
                       <motion.div
                         whileHover={{ scale: 1.05 }}
