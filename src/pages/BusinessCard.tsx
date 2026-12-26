@@ -1183,28 +1183,28 @@ export default function BusinessCard() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 1 }}
-                  className="backdrop-blur-xl bg-white/[0.03] rounded-2xl p-8 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_2px_8px_rgba(139,92,246,0.08)] text-center"
+                  className="pf-contact backdrop-blur-xl bg-white/[0.03] rounded-2xl p-8 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_2px_8px_rgba(139,92,246,0.08)] text-center"
                 >
                   <h2 className="text-2xl font-bold mb-4 flex items-center justify-center gap-2">
                     <Flame className="w-6 h-6 text-orange-400" />
                     {t('contact.title')}
                   </h2>
-                  <p className="text-gray-300 mb-3">
+                  <p className="pf-ct-intro pf-ct-i1 text-gray-300 mb-3">
                     <strong>{t('contact.forTeams')}</strong> {t('contact.forTeamsDesc')}
                   </p>
-                  <p className="text-gray-300 mb-3">
+                  <p className="pf-ct-intro pf-ct-i2 text-gray-300 mb-3">
                     <strong>{t('contact.forInvestors')}</strong> {t('contact.forInvestorsDescPre')}<a href="https://aideazz.xyz" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="text-purple-400 hover:text-purple-300 transition-colors font-medium underline underline-offset-2">{t('contact.forInvestorsLink')}</a>{t('contact.forInvestorsDescPost')}{' '}
                     <a href="https://aideazz.xyz/pitch.html" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-purple-400 hover:text-purple-300 transition-colors text-sm font-medium">
                       {t('section2.openTo.investment.button')} <span className="text-xs">→</span>
                     </a>
                   </p>
-                  <p className="text-gray-300 mb-6">
-                    {t('contact.location')}
+                  <p className="pf-ct-intro pf-ct-i3 text-gray-300 mb-6">
+                    {t('contact.location').replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s+/g, ' ').trim()}
                   </p>
 
                   {/* Phase 3: same inquiry + reCAPTCHA as homepage → Oracle business_leads (see CTO AIPA inquiry-proxy) */}
                   <div
-                    className="mb-10 max-w-xl mx-auto text-left"
+                    className="pf-ct-form mb-10 max-w-xl mx-auto text-left"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <InquiryForm
@@ -1215,7 +1215,7 @@ export default function BusinessCard() {
 
                   {/* Newsletter — double opt-in into Oracle newsletter_subscribers, separate from the lead path */}
                   <div
-                    className="mb-10 max-w-xl mx-auto text-left"
+                    className="pf-ct-news mb-10 max-w-xl mx-auto text-left"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <NewsletterSignup
@@ -1341,17 +1341,17 @@ export default function BusinessCard() {
                     </div>
                   </div>
 
-                  <div ref={statsRef} className="grid grid-cols-3 gap-3 sm:gap-6 mb-8">
-                    <div className="text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-purple-500/5">
-                      <div className="text-2xl sm:text-3xl font-bold text-purple-400 mb-1">{agentCount}</div>
+                  <div ref={statsRef} className="pf-stats grid grid-cols-3 gap-3 sm:gap-6 mb-8">
+                    <div className="pf-stat text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-purple-500/5">
+                      <div className="pf-stat-n text-2xl sm:text-3xl font-bold text-purple-400 mb-1">{agentCount}</div>
                       <div className="text-[10px] sm:text-xs text-gray-400 leading-tight">{t('cardBack.stat1')}</div>
                     </div>
-                    <div className="text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-blue-500/5">
-                      <div className="text-2xl sm:text-3xl font-bold text-blue-400 mb-1">{monthCount}</div>
+                    <div className="pf-stat text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-blue-500/5">
+                      <div className="pf-stat-n text-2xl sm:text-3xl font-bold text-blue-400 mb-1">{monthCount}</div>
                       <div className="text-[10px] sm:text-xs text-gray-400 leading-tight">{t('cardBack.stat2')}</div>
                     </div>
-                    <div className="text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-pink-500/5">
-                      <div className="text-2xl sm:text-3xl font-bold text-pink-400 mb-1">OCI</div>
+                    <div className="pf-stat text-center p-3 sm:p-4 rounded-xl bg-white/5 border border-white/10 shadow-lg shadow-pink-500/5">
+                      <div className="pf-stat-n text-2xl sm:text-3xl font-bold text-pink-400 mb-1">OCI</div>
                       <div className="text-[10px] sm:text-xs text-gray-400 leading-tight">{t('cardBack.stat3')}</div>
                     </div>
                   </div>

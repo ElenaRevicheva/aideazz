@@ -227,3 +227,33 @@
 /* back side: as wide as the front, so no empty strips at the sides; long paragraphs keep a readable line length */
 @media (min-width:1024px){.pf-light .pf-back-card{max-width:min(1320px,92vw) !important}.pf-light .pf-back-card p{max-width:1080px;margin-left:auto;margin-right:auto}}
 .pf-light .pf-back-card .pf-svc p,.pf-light .pf-back-card .grid p{max-width:none;margin-left:0;margin-right:0}
+
+/* 26 Dec (Elena): "Let's Build" uses the width: intro + newsletter on the left, the inquiry form on the right.
+   Same form, same fields, same HubSpot/Oracle path; only the placement changes. Phones keep the stacked layout. */
+@media (min-width:1100px){
+  .pf-light .pf-contact{display:grid !important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto auto auto auto auto 1fr;column-gap:56px;text-align:left !important;padding:48px 56px !important}
+  .pf-light .pf-contact>*{grid-column:1/-1}
+  .pf-light .pf-contact>h2{grid-column:1;grid-row:1;justify-content:flex-start !important}
+  .pf-light .pf-contact>.pf-ct-i1{grid-column:1;grid-row:2}
+  .pf-light .pf-contact>.pf-ct-i2{grid-column:1;grid-row:3}
+  .pf-light .pf-contact>.pf-ct-i3{grid-column:1;grid-row:4}
+  .pf-light .pf-contact>.pf-ct-news{grid-column:1;grid-row:5;align-self:start;margin-top:14px}
+  .pf-light .pf-contact>.pf-ct-form{grid-column:2;grid-row:1/7;align-self:start}
+  .pf-light .pf-contact>.pf-ct-form,.pf-light .pf-contact>.pf-ct-news,
+  .pf-light .pf-contact>.pf-ct-form>*,.pf-light .pf-contact>.pf-ct-news>*{max-width:none !important;margin-left:0 !important;margin-right:0 !important}
+}
+
+/* back-side numbers: editorial serif figures, a slow violet→saffron sheen, a drawn line above each; they still count up */
+.pf-light .pf-stats{gap:0 !important}
+.pf-light .pf-stat{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;position:relative;padding:26px 10px 8px !important}
+.pf-light .pf-stat+.pf-stat{border-left:1px solid var(--pf-line,rgba(60,45,25,.12)) !important}
+.pf-light .pf-stat::before{content:"";position:absolute;top:0;left:50%;height:2px;width:56px;transform:translateX(-50%) scaleX(0);transform-origin:left;background:linear-gradient(90deg,#5b46b0,#d39a2c);border-radius:2px;animation:pf-stat-line 1.4s .3s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes pf-stat-line{to{transform:translateX(-50%) scaleX(1)}}
+.pf-light .pf-stat-n{font-family:'FS Newsreader',Georgia,serif !important;font-weight:380 !important;font-size:clamp(46px,5.2vw,76px) !important;line-height:1 !important;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin-bottom:10px !important;
+  background:linear-gradient(110deg,#2c2550 0%,#5b46b0 38%,#b98426 52%,#5b46b0 66%,#2c2550 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent !important;animation:pf-sheen 7s ease-in-out infinite}
+@keyframes pf-sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.pf-light .pf-stat-n+div{font:500 11px/1.4 'FS Plex Mono',ui-monospace,monospace !important;letter-spacing:.14em;text-transform:uppercase;color:#7a7064 !important}
+@media (prefers-reduced-motion:reduce){.pf-light .pf-stat-n{animation:none}.pf-light .pf-stat::before{animation:none;transform:translateX(-50%) scaleX(1)}}
+.pf-light :is(a,button)[class~="from-emerald-600"]{background:#e3f1ee !important;background-image:none !important;color:#1f5f55 !important;border:1px solid #c6e2dc !important;box-shadow:none !important}
+.pf-light :is(a,button)[class~="from-emerald-600"] *{color:inherit !important}
+@media (min-width:1100px){.pf-light .pf-contact>:not(h2):not(.pf-ct-intro):not(.pf-ct-form):not(.pf-ct-news){text-align:center;justify-content:center}}
