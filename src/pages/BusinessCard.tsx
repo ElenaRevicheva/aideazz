@@ -196,6 +196,11 @@ export default function BusinessCard() {
     i18n.changeLanguage(newLang);
   };
 
+  // 26 Dec 2026 (Elena, "boats move like toys"): once the flip has finished, the back side lies flat (no 3D turn),
+  // because inside a 3D-turned layer the browser skipped 33-45 of 120 film frames; flat = 0 skipped. The flip animation is unchanged.
+  const [flatBack, setFlatBack] = useState(false);
+  useEffect(() => { setFlatBack(false); }, [isFlipped]);
+
   // 26 Dec 2026 (Elena): films on the hidden side of the card must not play (they halved the frame rate).
   useEffect(() => {
     document.documentElement.dataset.pfFlipped = isFlipped ? "1" : "0";
@@ -596,9 +601,10 @@ export default function BusinessCard() {
           onClick={handleCardFlip}
         >
           <motion.div
-            className="relative w-full"
+            className={`relative w-full${isFlipped && flatBack ? ' pf-flat-back' : ''}`}
             animate={{ rotateY: isFlipped ? 180 : 0 }}
             transition={{ duration: 0.8, type: "spring" }}
+            onAnimationComplete={() => { if (isFlipped) setFlatBack(true); }}
             style={{ transformStyle: 'preserve-3d' }}
           >
             {/* FRONT SIDE */}

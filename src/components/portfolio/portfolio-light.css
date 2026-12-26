@@ -335,3 +335,8 @@
   .pf-light .pf-pair .pf-pair-body > .pf-goal{margin-top:1.75rem !important}
   .pf-light .pf-pair .pf-pair-body > .pf-goal:first-child{margin-top:0 !important}
 }
+
+/* 26 Dec 2026: after the flip settles, show the back side flat so its films play at full frame rate (3D layers made the browser skip frames). */
+.pf-flat-back { transform: none !important; transform-style: flat !important; }
+.pf-flat-back > [data-face="front"] { display: none !important; }
+.pf-flat-back > [data-face="back"] { position: relative !important; transform: none !important; }
