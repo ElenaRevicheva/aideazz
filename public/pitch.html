@@ -32,10 +32,10 @@
             --border-hi: rgba(255,255,255,0.12);
             --border-cyan: rgba(242,192,99,0.35);
             --cyan: #f2c063;
-            --magenta: #ff006e;
-            --violet: #a855f7;
-            --green: #00ffa3;
-            --amber: #ffb000;
+            --magenta: #d6d0c6;
+            --violet: #d6d0c6;
+            --green: #d6d0c6;
+            --amber: #d6d0c6;
             --text: #f5f5f8;
             --muted: #7a7a88;
             --mono: 'JetBrains Mono', monospace;
@@ -58,8 +58,8 @@
             inset: -50%;
             background:
                 radial-gradient(ellipse 60% 40% at 20% 30%, rgba(242,192,99,0.08), transparent 60%),
-                radial-gradient(ellipse 50% 40% at 80% 70%, rgba(168,85,247,0.08), transparent 60%),
-                radial-gradient(ellipse 40% 30% at 50% 100%, rgba(255,0,110,0.05), transparent 60%);
+                radial-gradient(ellipse 50% 40% at 80% 70%, rgba(255,255,255,0.08), transparent 60%),
+                radial-gradient(ellipse 40% 30% at 50% 100%, rgba(255,255,255,0.05), transparent 60%);
             animation: mesh 40s linear infinite;
             z-index: 0;
             pointer-events: none;
@@ -286,9 +286,9 @@
             letter-spacing: 0.05em;
             border: 1px solid var(--border);
         }
-        .pill-live { color: var(--green); border-color: rgba(0,255,163,0.25); background: rgba(0,255,163,0.05); }
+        .pill-live { color: var(--green); border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.05); }
         .pill-early { color: var(--cyan); border-color: rgba(242,192,99,0.25); background: rgba(242,192,99,0.05); }
-        .pill-wip { color: var(--amber); border-color: rgba(255,176,0,0.25); background: rgba(255,176,0,0.05); }
+        .pill-wip { color: var(--amber); border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.05); }
         .pill-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
 
         /* Buttons */
@@ -309,7 +309,7 @@
         }
         .btn:hover { background: rgba(242,192,99,0.08); border-color: var(--border-cyan); transform: translateY(-1px); }
         .btn-primary {
-            background: linear-gradient(135deg, rgba(242,192,99,0.15), rgba(168,85,247,0.15));
+            background: linear-gradient(135deg, rgba(242,192,99,0.15), rgba(255,255,255,0.15));
             border-color: var(--border-cyan);
             color: var(--cyan);
         }
@@ -491,7 +491,7 @@
 
         /* Agent spotlight card */
         .spot {
-            background: linear-gradient(135deg, rgba(242,192,99,0.03), rgba(168,85,247,0.03));
+            background: linear-gradient(135deg, rgba(242,192,99,0.03), rgba(255,255,255,0.03));
             border: 1px solid var(--border);
             border-radius: 20px;
             padding: 28px;
@@ -709,16 +709,16 @@
             .tile, .feat, .tl-row, .spot, table {
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
-            }
-        }
-
-        /* 27 Dec 2026 polish: calmer palette (violet + saffron), less neon glow. Revert = delete this block + backup. */
-        :root { --bg:#0d0c10; --bg-2:#141219; --cyan:#f2c063; --border-cyan:rgba(242,192,99,0.35); --violet:#b4a0f5;
-                --magenta:#e8a25c; --green:#7fd1a8; --amber:#f2c063; --text:#f4f0e8; --muted:#8e8996; }
-        h1 .grad, h2 .grad { background: linear-gradient(120deg, #f4f0e8 0%, #c9b8ff 45%, #f2c063 100%); -webkit-background-clip:text; background-clip:text; }
+                    /* 27 Dec 2026 (Elena, option 2): one calm accent - near-black, off-white text, saffron only. Revert = backup. */
+        :root { --bg:#0b0b0c; --bg-2:#111112; --cyan:#e8b85c; --border-cyan:rgba(232,184,92,0.30);
+                --violet:#d6d0c6; --magenta:#d6d0c6; --green:#d6d0c6; --amber:#d6d0c6; --text:#f2eee8; --muted:#8f8b85; }
+        h1 .grad, h2 .grad { background:none !important; -webkit-text-fill-color:#e8b85c !important; color:#e8b85c !important; }
+        .pill, .pill-live, .pill-early, .pill-wip { color:#d6d0c6 !important; border-color:rgba(255,255,255,0.14) !important; background:transparent !important; }
+        .pill-dot { background:#e8b85c !important; box-shadow:none !important; }
         .spotlight { display:none !important; }
-        .grid-bg { opacity:.45; }
+        .grid-bg { opacity:.35; }
         * { text-shadow:none !important; }
+important; }
     </style>
 </head>
 <body>
@@ -745,10 +745,10 @@
         <div class="shell" style="margin-top:60px;">
             <div class="hero-eyebrow">AIDEAZZ · DECEMBER 2026 · PANAMA CITY</div>
             <div class="flex-wrap" style="gap:8px;margin:10px 0 18px;">
-                <span class="tag-mono" style="background:rgba(0,255,163,0.08);border:1px solid rgba(0,255,163,0.4);color:#00ffa3;padding:6px 12px;border-radius:999px;font-size:0.7rem;">● AI OPS WIKI · 33 INCIDENTS · LIVE</span>
+                <span class="tag-mono" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.4);color:#d6d0c6;padding:6px 12px;border-radius:999px;font-size:0.7rem;">● AI OPS WIKI · 33 INCIDENTS · LIVE</span>
                 <a href="https://aideazz.xyz/api" target="_blank" rel="noopener" class="tag-mono" style="background:rgba(242,192,99,0.10);border:1px solid var(--border-cyan);color:#f2c063;padding:6px 12px;border-radius:999px;font-size:0.7rem;text-decoration:none;" data-i18n="hero.pillApi">● AI VISIBILITY AUDIT API · LIVE · FREE</a>
                 <span class="tag-mono" style="background:rgba(242,192,99,0.08);border:1px solid var(--border-cyan);color:#f2c063;padding:6px 12px;border-radius:999px;font-size:0.7rem;">● OPEN TO AI LEAD ROLES · CLIENT PROJECTS</span>
-                <span class="tag-mono" style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.4);color:#c084fc;padding:6px 12px;border-radius:999px;font-size:0.7rem;">● OPEN TO ACCELERATOR CONVERSATIONS</span>
+                <span class="tag-mono" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.4);color:#d6d0c6;padding:6px 12px;border-radius:999px;font-size:0.7rem;">● OPEN TO ACCELERATOR CONVERSATIONS</span>
             </div>
             <h1 data-i18n="hero.title">Adaptive AI agents <span class="serif">that help you</span><br><span class="grad">thrive on the go.</span></h1>
             <p class="lead" data-i18n="hero.lead">8 AI agents in production + AILA blueprint, built since January 2025 by me and my team of AI agents. The stack is still shipping — gates, wiki, outreach, concierge — on the same shared infrastructure.</p>
@@ -869,7 +869,7 @@
                         <tr><td>OpenClaw</td><td>Interview coach + live product numbers, voice interface</td><td>Telegram</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span></td></tr>
                         <tr><td>Algom Alpha / DragonTrade</td><td>Crypto research + auto-posting</td><td>X (Twitter)</td><td><span class="pill pill-wip"><span class="pill-dot"></span>PAUSED</span></td></tr>
                         <tr><td>Atuona Creative AI</td><td>NFT gallery + automated AI film studio — clips in, finished film out</td><td>Polygon + Telegram + Web</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span> <span style="color:var(--muted);font-size:0.72rem;">11 films</span></td></tr>
-                        <tr><td>AILA</td><td>Adaptive Intelligent Life Assistant — orchestrates all 8 agents, longitudinal personal memory</td><td>Hive / Oracle</td><td><span class="pill" style="background:rgba(168,85,247,0.15);color:#c084fc;border:1px solid rgba(168,85,247,0.3);"><span class="pill-dot" style="background:#c084fc;"></span>BLUEPRINT</span></td></tr>
+                        <tr><td>AILA</td><td>Adaptive Intelligent Life Assistant — orchestrates all 8 agents, longitudinal personal memory</td><td>Hive / Oracle</td><td><span class="pill" style="background:rgba(255,255,255,0.15);color:#d6d0c6;border:1px solid rgba(255,255,255,0.3);"><span class="pill-dot" style="background:#d6d0c6;"></span>BLUEPRINT</span></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -1043,7 +1043,7 @@
                         <h3 class="mt-s">Leads found, staged, followed up</h3>
                         <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;">Prospects discovered automatically (SERP + hiring boards + product launches, Bright Data enrichment) land in HubSpot with a tested WhatsApp link and a one-click email. A send moves the deal to Sent and creates a follow-up task; Resend webhooks mark delivered / opened on the deal — true delivery data, not assumptions.</p>
                     </div>
-                    <div class="tile" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(242,192,99,0.05),rgba(168,85,247,0.05));">
+                    <div class="tile" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(242,192,99,0.05),rgba(255,255,255,0.05));">
                         <div class="tag-mono">06 / WIKI</div>
                         <h3 class="mt-s">AI Ops Wiki · 33 incidents</h3>
                         <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;">Named failure modes from production — including <span class="mono">the prompt is a source</span>. Live at <a href="https://aideazz.xyz/ai-ops-wiki.html" class="link">/ai-ops-wiki.html</a>.</p>
@@ -1074,7 +1074,7 @@
                 </div>
 
                 <div class="bento bento-3">
-                    <div class="tile" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(242,192,99,0.06),rgba(168,85,247,0.06));">
+                    <div class="tile" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(242,192,99,0.06),rgba(255,255,255,0.06));">
                         <div class="tag-mono" data-i18n="s8b.t1.tag">01 / AI VISIBILITY AUDIT API</div>
                         <h3 class="mt-s" data-i18n="s8b.t1.h">Is your site quotable by AI?</h3>
                         <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;" data-i18n="s8b.t1.p">Public REST API. <span class="mono" style="color:var(--cyan);">34</span> automated checks in four weighted categories — AI crawler access 25%, structured data (GEO) 25%, answer-readiness (AEO) 30%, technical foundation 20% — returning a 0–100 score, a grade and a prioritised fix list.</p>
@@ -1144,7 +1144,7 @@
                         <h3 class="mt-s" data-i18n="s8c.t3.h">Nothing hides from the crawlers</h3>
                         <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;" data-i18n="s8c.t3.p">robots.txt explicitly allows AI crawlers (GPTBot, ClaudeBot, PerplexityBot and more); a 173-URL sitemap plus the podcast sitemap; static pages served from an IPFS edge.</p>
                     </div>
-                    <div class="tile" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(242,192,99,0.06),rgba(168,85,247,0.06));">
+                    <div class="tile" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(242,192,99,0.06),rgba(255,255,255,0.06));">
                         <div class="tag-mono" data-i18n="s8c.t4.tag">04 / SELF-AUDIT · 27 DEC 2026</div>
                         <h3 class="mt-s" data-i18n="s8c.t4.h">The API, run on my own products</h3>
                         <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;" data-i18n="s8c.t4.p">aideazz.xyz <span class="mono" style="color:var(--cyan);">100 A+</span> · podcast <span class="mono" style="color:var(--cyan);">100 A+</span> · ops runbook <span class="mono" style="color:var(--cyan);">100 A+</span> · /api <span class="mono" style="color:var(--cyan);">98 A+</span> · wiki <span class="mono" style="color:var(--cyan);">93 A+</span> · atuona.xyz <span class="mono" style="color:var(--cyan);">93 A+</span> — up from 69 C in September.</p>
@@ -1419,14 +1419,14 @@
                     <h3 class="mt-s" data-i18n="ask.a.t">Join the right team</h3>
                     <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;" data-i18n="ask.a.b">Remote, full-time or part-time: Applied AI &amp; Implementation Lead, AI Solutions Architect, AI Automation Lead, AI Operations Lead, AI Product Lead — or a fractional Chief AI Officer. Client projects welcome. $3.5K–$5K+/mo USD. LATAM-friendly hours. Someone who can design, build, and ship AI systems end-to-end — board-level operator + production builder. Rare combination, fully verifiable above.</p>
                 </div>
-                <div class="tile tile-glow" style="border-color:rgba(168,85,247,0.35);">
-                    <div class="tag-mono" style="color:#c084fc;">● SECONDARY · ACCELERATOR / INVESTMENT</div>
+                <div class="tile tile-glow" style="border-color:rgba(255,255,255,0.35);">
+                    <div class="tag-mono" style="color:#d6d0c6;">● SECONDARY · ACCELERATOR / INVESTMENT</div>
                     <h3 class="mt-s" data-i18n="ask.b.t">Accelerator or aligned investment</h3>
                     <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;" data-i18n="ask.b.b">Grow EspaLuz with families across Latin America, extend the infrastructure runway, and test retention with a small marketing budget.</p>
                 </div>
             </div>
 
-            <div class="tile mt-m" style="background:linear-gradient(135deg,rgba(242,192,99,0.04),rgba(168,85,247,0.04));">
+            <div class="tile mt-m" style="background:linear-gradient(135deg,rgba(242,192,99,0.04),rgba(255,255,255,0.04));">
                 <div class="tag-mono">DIRECT CONTACT · ELENA REVICHEVA</div>
                 <div class="bento bento-3 mt-m" style="gap:10px;">
                     <div>
