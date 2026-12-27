@@ -144,7 +144,7 @@
   "vibeCoding": {
     "badge": "Metodología de Ingeniería",
     "title": "Desarrollo Aumentado por IA",
-    "subtitle": "Sistemas de IA en producción construidos con agentes de código IA — Claude Code, Cursor, LangGraph y orquestación multi-modelo comprimen meses de ingeniería en semanas. El resultado: 15 repositorios, 7 productos en vivo y 7 agentes de IA en producción en 15 meses, por menos de $15K en infraestructura.",
+    "subtitle": "Sistemas de IA en producción construidos con agentes de código IA — Claude Code, Cursor, LangGraph y orquestación multi-modelo comprimen meses de ingeniería en semanas. El resultado: 15 repositorios, 3 productos en vivo y 8 agentes de IA en producción desde enero de 2025, por menos de $15K en infraestructura.",
     "emotionalIntelligence": "Capa de Inteligencia Emocional",
     "emotionalDescription": "Sistemas de IA que reconocen el contexto y el estado emocional — no solo palabras clave — permitiendo agentes que responden con relevancia genuina en lugar de respuestas genéricas.",
     "adaptiveLearning": "Arquitectura de Memoria Persistente",
@@ -195,9 +195,9 @@
     "founderPhase1Title": "Liderazgo Ejecutivo (2011–2018)",
     "founderPhase1Desc": "7 años como Vicepresidenta y CLO — gobernanza a nivel directivo, transformación digital empresarial y programas multifuncionales en entornos regulados.",
     "founderPhase2Title": "Constructora de IA Aplicada (2025–Presente)",
-    "founderPhase2Desc": "Dirige agentes de código IA (Cursor, Claude Code). 15 repositorios, 7 productos en vivo y 7 agentes de IA en producción en Oracle Cloud a $0/mes. LangGraph + pgvector RAG en vivo. Failover LLM entre 5 proveedores. Tests de evaluación propios.",
-    "founderStat1": "7 en vivo",
-    "founderStat1Label": "productos · 7 agentes de IA en producción",
+    "founderPhase2Desc": "Dirige agentes de código IA (Cursor, Claude Code). 15 repositorios, 3 productos en vivo y 8 agentes de IA en producción en Oracle Cloud a $0/mes. LangGraph + pgvector RAG en vivo. Failover LLM entre 5 proveedores. Tests de evaluación propios.",
+    "founderStat1": "3 en vivo",
+    "founderStat1Label": "productos · 8 agentes de IA en producción",
     "founderStat2": "$0/mes",
     "founderStat2Label": "infra Oracle Cloud",
     "founderStat3": "5",
@@ -480,7 +480,7 @@
   "header": {
     "name": "Elena Revicheva",
     "title": "Líder de IA Aplicada e Implementación | Ex Vice-CEO y Directora Jurídica | Sistemas de IA en producción · Automatización agéntica · Adopción de IA | Fundadora @ AIdeazz",
-    "stats": "7 años Vice-CEO/CLO • 15 repositorios · 7 productos en vivo · 7 agentes de IA en producción • Diseñados, dirigidos y operados por Elena; agentes de código IA (Claude Code, Cursor) generan y ejecutan el código bajo su dirección • failover LLM de 5 proveedores en cada agente",
+    "stats": "7 años Vice-CEO/CLO • 15 repositorios · 3 productos en vivo · 8 agentes de IA en producción • Diseñados, dirigidos y operados por Elena; agentes de código IA (Claude Code, Cursor) generan y ejecutan el código bajo su dirección • failover LLM de 5 proveedores en cada agente",
     "location": "Panamá",
     "bilingual": "Bilingüe EN / ES",
     "builder": "Builder & Fundadora",
@@ -510,7 +510,7 @@
       "title": "Artículos — AIdeazz | Elena Revicheva",
       "description": "Textos sobre sistemas de IA en producción, operaciones multiagente y lo que implica publicar con fiabilidad.",
       "ogTitle": "Artículos — AIdeazz",
-      "ogDescription": "Notas desde 7 productos de IA en vivo y 7 agentes de IA en producción: arquitectura, trade-offs y lecciones.",
+      "ogDescription": "Notas desde 3 productos de IA en vivo y 8 agentes de IA en producción: arquitectura, trade-offs y lecciones.",
       "twitterTitle": "Artículos — AIdeazz | Elena Revicheva",
       "twitterDescription": "IA en producción, operación multiagente y lecciones al operar la flota de agentes AIdeazz en Oracle Cloud."
     },
@@ -550,7 +550,7 @@
     "personalTitle": "IA personal de nivel compañero",
     "personalDesc": "Memoria de largo plazo e inteligencia emocional — desde tutores bilingües de WhatsApp que recuerdan tu camino, hasta agentes autónomos de búsqueda de empleo y coaches de IA para dominios especializados.",
     "diffLabel": "Qué hace esto diferente",
-    "diff1": "15 repositorios · 7 productos en vivo · 7 agentes de IA en producción",
+    "diff1": "15 repositorios · 3 productos en vivo · 8 agentes de IA en producción",
     "diff2": "Asistente familiar bilingüe en WhatsApp, Telegram y la web",
     "diff3": "300+ oportunidades al mes registradas en CRM",
     "punch": "Entrega en días lo que las agencias cotizan en meses.",
@@ -626,18 +626,18 @@
     "title": "Trayectoria de Ingeniería",
     "background": {
       "title": "Antecedentes",
-      "text": "7 años en E-gobierno Ruso como Directora Ejecutiva en Gestión de Proyectos IT y CLO. Reubicada a Panamá en 2022 — de la gestión ejecutiva a la implementación de IA aplicada, dirigiendo agentes de código IA para construir y operar 7 productos en vivo y 7 agentes de IA en producción, que resuelven problemas reales en aprendizaje de idiomas, automatización de empleo, revisión de código y generación de contenido."
+      "text": "7 años en E-gobierno Ruso como Directora Ejecutiva en Gestión de Proyectos IT y CLO. Reubicada a Panamá en 2022 — de la gestión ejecutiva a la implementación de IA aplicada, dirigiendo agentes de código IA para construir y operar 3 productos en vivo y 8 agentes de IA en producción, que resuelven problemas reales en aprendizaje de idiomas, automatización de empleo, revisión de código y generación de contenido."
     },
     "timeline": {
       "title": "Marzo 2025 — Junio 2026",
       "subtitle": "15 Meses de Producción",
       "keyStats": "Resultado:",
-      "stat1": "15 repositorios · 7 productos en vivo · 7 agentes de IA en producción (TypeScript, Python, Node.js)",
+      "stat1": "15 repositorios · 3 productos en vivo · 8 agentes de IA en producción (TypeScript, Python, Node.js)",
       "stat2": "LangGraph pipelines · pgvector RAG · LangChain · tests de evaluación propios · 9+ servicios IA/ML integrados"
     },
     "vibeAdvantage": {
       "title": "DESARROLLO ASISTIDO POR IA A ESCALA",
-      "desc": "7 productos en vivo y 7 agentes de IA en producción en 15 meses, por <$15K de costo total de infraestructura — dirigiendo Claude Code, Cursor, LangGraph y orquestación multi-modelo:",
+      "desc": "3 productos en vivo y 8 agentes de IA en producción desde enero de 2025, por <$15K de costo total de infraestructura — dirigiendo Claude Code, Cursor, LangGraph y orquestación multi-modelo:",
       "traditional": "Equipo Tradicional:",
       "traditionalCost": "$900K+/año",
       "vibeCoding": "Dirigido con IA:",
@@ -655,7 +655,7 @@
       "strength4": "Pipelines IA multi-modal — texto, voz (TTS/Whisper), imagen (Flux 2 Pro), video multi-proveedor (Luma/Runway/Veo/Kling), ensamblaje automático de películas (ffmpeg), OCR",
       "strength5": "Entrega cross-platform — Web, Telegram, WhatsApp, Twitter, blockchain",
       "strength6": "Infraestructura y DevOps — Oracle Cloud, systemd, PM2, mTLS, CI/CD",
-      "strength7": "Ejecución 0→1 — 7 productos en vivo y 7 agentes de IA en producción",
+      "strength7": "Ejecución 0→1 — 3 productos en vivo y 8 agentes de IA en producción",
       "strength8": "Desarrollo asistido por IA — Claude Code, Cursor, prototipado rápido a producción",
       "strength9": "Diseño de producto bilingüe (EN/ES) — i18n, localización en 21 países"
     },
@@ -674,7 +674,7 @@
       "role10": "Founding Engineer",
       "investment": {
         "title": "Lo Que Aporto a Tu Equipo",
-        "desc": "7 productos en vivo y 7 agentes de IA en producción • Orquestación LLM multi-modelo (Claude/GPT/Groq/Grok) • Full-stack: frontend React + backend Python/Node • Infraestructura Oracle Cloud 24/7 • Experiencia ejecutiva en transformación digital",
+        "desc": "3 productos en vivo y 8 agentes de IA en producción • Orquestación LLM multi-modelo (Claude/GPT/Groq/Grok) • Full-stack: frontend React + backend Python/Node • Infraestructura Oracle Cloud 24/7 • Experiencia ejecutiva en transformación digital",
         "button": "Deck"
       },
       "hybrid": {
@@ -682,7 +682,7 @@
         "item1": "Entrego de punta a punta — desde arquitectura hasta despliegue en producción y feedback de usuarios",
         "item1Button": "Pitch",
         "item2": "Disciplina de fundadora: trato cada proyecto como propio — ownership, urgencia, cero desperdicio",
-        "item3": "7 años de gestión ejecutiva + 15 meses dirigiendo implementación de IA = pensamiento sistémico + velocidad de ejecución"
+        "item3": "7 años de gestión ejecutiva + dirigiendo implementación de IA desde enero de 2025 = pensamiento sistémico + velocidad de ejecución"
       },
       "closing": "Explora mi currículum",
       "wiki": "Explora mi WIKI"
@@ -753,7 +753,7 @@
     "location": "Panamá",
     "languages": "EN 🇬🇧 + ES 🇪🇸",
     "stat1": "Agentes IA en Vivo",
-    "stat2": "Meses Construyendo",
+    "stat2": "Construyendo desde",
     "stat3": "Nube (24/7)",
     "desc": "Lanzando sistemas IA en producción — desde arquitectura hasta despliegue y usuarios reales.",
     "telegram": "Telegram",
@@ -765,13 +765,13 @@
     "flipText": "Clic para ver portafolio completo",
     "goals": {
       "g1k": "Hacia dónde voy",
-      "g1": "Dirijo agentes de IA para construir y operar productos reales, con criterio ejecutivo sobre qué se construye y por qué. Tras 19 meses operando mi propio laboratorio de IA en producción, mi siguiente paso es un puesto remunerado en el que sea responsable de sistemas de IA de principio a fin, medida por resultados.",
+      "g1": "Dirijo agentes de IA para construir y operar productos reales, con criterio ejecutivo sobre qué se construye y por qué. Con mi propio laboratorio de IA en producción desde enero de 2025, mi siguiente paso es un puesto remunerado en el que sea responsable de sistemas de IA de principio a fin, medida por resultados.",
       "g2k": "Cómo me reconstruí",
       "g2": "En 2022 me mudé con mi familia a Panamá y perdí mi profesión de un día para otro: un extranjero no puede ejercer el derecho aquí. Sin equipo, sin ingresos, sin español. Me reconstruí desde cero con agentes de IA y un tablero Kanban: una tarjeta a la vez, cada tarjeta hasta terminarla.",
       "g3k": "Una pregunta distinta",
       "g3": "Las apps de idiomas te enseñan a pedir un café. Yo me pregunté qué necesita una familia para vivir de verdad en un idioma nuevo. Esa pregunta se convirtió en EspaLuz, una compañera bilingüe en WhatsApp, Telegram y la web, con memoria propia para cada familia.",
       "g4k": "Lo que aprendí por las malas",
-      "g4": "Durante 19 meses construí productos antes de asegurar clientes que pagaran. Funcionaban y la gente los usaba, pero construir se sentía como avanzar mientras los ingresos no llegaban. En julio de 2026 me puse una sola regla, a mí y a cada agente que dirijo: cada tarea debe acercar a un cliente que paga, o no la hacemos.",
+      "g4": "Mis primeros productos me enseñaron que un software que funciona todavía no es un negocio: la gente los usaba, pero los construí antes de encontrar a los compradores. Desde julio de 2026 una sola regla dirige mi laboratorio y a cada agente que trabaja en él: cada tarea debe acercar a un cliente que paga, o no la hacemos.",
       "g5k": "Lo que valoro",
       "g5": "La honestidad por encima de causar buena impresión. El CEO de una empresa de yates me preguntó si sustituir su agencia por mí aumentaría sus ganancias. Le dije que no hago milagros, replanteé el problema real (sus clientes le preguntan a ChatGPT) y le propuse medir primero, y parar si ya obtenía una buena puntuación.",
       "g6k": "Cómo lidero",
@@ -796,7 +796,7 @@
     "heroTitle2": "no la demo",
     "heroSub": "Elena Revicheva, Applied AI & Implementation Lead. Ex vicepresidenta ejecutiva (Deputy CEO) y directora jurídica (Chief Legal Officer).",
     "heroSeeWork": "Ver el trabajo",
-    "heroB1": "7 productos y 7 agentes de IA funcionando en producción",
+    "heroB1": "3 productos y 8 agentes de IA funcionando en producción",
     "heroB2": "Cada caída documentada, con su causa y su solución",
     "heroB3": "7 años como Deputy CEO y directora jurídica en gobierno electrónico regulado",
     "heroCta1": "Agendar una llamada",
@@ -810,6 +810,10 @@
     "navProducts": "Productos",
     "navTrack": "Trayectoria",
     "navContact": "Contacto",
+    "navEmployers": "Para empleadores",
+    "navBusiness": "Para empresas",
+    "navVision": "Mi visión",
+    "navMenu": "Menú",
     "navBook": "Agendar una llamada",
     "more": "más",
     "readMore": "Leer más",

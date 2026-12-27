@@ -144,7 +144,7 @@
   "vibeCoding": {
     "badge": "Engineering Approach",
     "title": "AI-Augmented Development",
-    "subtitle": "Production AI systems built with AI coding agents — Claude Code, Cursor, LangGraph and multi-model orchestration compress months of engineering into weeks. The result: 15 repositories, 7 live products and 7 AI agents in production in 15 months, for under $15K total infrastructure cost.",
+    "subtitle": "Production AI systems built with AI coding agents — Claude Code, Cursor, LangGraph and multi-model orchestration compress months of engineering into weeks. The result: 15 repositories, 3 live products and 8 AI agents in production since January 2025, for under $15K total infrastructure cost.",
     "emotionalIntelligence": "Emotional Intelligence Layer",
     "emotionalDescription": "AI systems that recognise context and emotional state — not just keywords — enabling agents that respond with genuine relevance rather than generic output.",
     "adaptiveLearning": "Persistent Memory Architecture",
@@ -195,9 +195,9 @@
     "founderPhase1Title": "Executive Leadership (2011–2018)",
     "founderPhase1Desc": "7 years as Deputy CEO & CLO — board-level governance, enterprise digital transformation, and cross-functional programs in regulated environments.",
     "founderPhase2Title": "Applied AI Builder (2025–Present)",
-    "founderPhase2Desc": "Directs AI coding agents (Cursor, Claude Code). 15 repositories, 7 live products and 7 AI agents in production on Oracle Cloud at $0/month. LangGraph stateful pipelines + pgvector RAG live. LLM failover across 5 providers. Own evaluation tests.",
-    "founderStat1": "7 live",
-    "founderStat1Label": "products · 7 AI agents in production",
+    "founderPhase2Desc": "Directs AI coding agents (Cursor, Claude Code). 15 repositories, 3 live products and 8 AI agents in production on Oracle Cloud at $0/month. LangGraph stateful pipelines + pgvector RAG live. LLM failover across 5 providers. Own evaluation tests.",
+    "founderStat1": "3 live",
+    "founderStat1Label": "products · 8 AI agents in production",
     "founderStat2": "$0/month",
     "founderStat2Label": "Oracle Cloud infra",
     "founderStat3": "5",
@@ -480,7 +480,7 @@
   "header": {
     "name": "Elena Revicheva",
     "title": "Applied AI & Implementation Lead | Former Deputy CEO & Chief Legal Officer | Production AI Systems · Agentic Automation · AI Adoption | Founder @ AIdeazz",
-    "stats": "7 yrs Deputy CEO/CLO • 15 repositories · 7 live products · 7 AI agents in production • Designed, directed and operated by Elena; AI coding agents (Claude Code, Cursor) generate and run the code under her direction • 5-provider LLM failover across every agent",
+    "stats": "7 yrs Deputy CEO/CLO • 15 repositories · 3 live products · 8 AI agents in production • Designed, directed and operated by Elena; AI coding agents (Claude Code, Cursor) generate and run the code under her direction • 5-provider LLM failover across every agent",
     "location": "Panama",
     "bilingual": "Bilingual EN / ES",
     "builder": "Builder & Founder",
@@ -510,7 +510,7 @@
       "title": "Writing — AIdeazz | Elena Revicheva",
       "description": "Articles on building production AI systems, multi-agent operations, and what it takes to ship.",
       "ogTitle": "Writing — AIdeazz",
-      "ogDescription": "Notes from 7 live AI products and 7 AI agents in production — architecture, trade-offs, and lessons learned.",
+      "ogDescription": "Notes from 3 live AI products and 8 AI agents in production — architecture, trade-offs, and lessons learned.",
       "twitterTitle": "Writing — AIdeazz | Elena Revicheva",
       "twitterDescription": "Production AI systems, multi-agent operations, and lessons from shipping the AIdeazz agent fleet on Oracle Cloud."
     },
@@ -550,7 +550,7 @@
     "personalTitle": "Companion-grade personal AI",
     "personalDesc": "Long-term memory and emotional intelligence — from bilingual WhatsApp tutors that remember your journey, to autonomous job-search agents, to AI coaches built for specialized domains.",
     "diffLabel": "What makes this different",
-    "diff1": "15 repositories · 7 live products · 7 AI agents in production",
+    "diff1": "15 repositories · 3 live products · 8 AI agents in production",
     "diff2": "Bilingual family assistant on WhatsApp, Telegram and the web",
     "diff3": "300+ opportunities a month tracked in CRM",
     "punch": "Ship in days what agencies quote in months.",
@@ -626,18 +626,18 @@
     "title": "Engineering Track Record",
     "background": {
       "title": "Background",
-      "text": "7 years in Russian E-government as Chief Executive in IT Project Management and CLO. Relocated to Panama in 2022 — moved from executive management into applied AI implementation, directing AI coding agents to build and run 7 live products and 7 AI agents in production, solving real problems across language learning, job automation, code review, and content generation."
+      "text": "7 years in Russian E-government as Chief Executive in IT Project Management and CLO. Relocated to Panama in 2022 — moved from executive management into applied AI implementation, directing AI coding agents to build and run 3 live products and 8 AI agents in production, solving real problems across language learning, job automation, code review, and content generation."
     },
     "timeline": {
       "title": "March 2025 — June 2026",
       "subtitle": "15 Months of Shipping",
       "keyStats": "Output:",
-      "stat1": "15 repositories · 7 live products · 7 AI agents in production (TypeScript, Python, Node.js)",
+      "stat1": "15 repositories · 3 live products · 8 AI agents in production (TypeScript, Python, Node.js)",
       "stat2": "LangGraph stateful pipelines · pgvector RAG · LangChain · own evaluation tests · 9 AI/ML services integrated"
     },
     "vibeAdvantage": {
       "title": "AI-ASSISTED DEVELOPMENT AT SCALE",
-      "desc": "7 live products and 7 AI agents in production in 15 months, for <$15K total infrastructure cost — directing Claude Code, Cursor, LangGraph and multi-model orchestration:",
+      "desc": "3 live products and 8 AI agents in production since January 2025, for <$15K total infrastructure cost — directing Claude Code, Cursor, LangGraph and multi-model orchestration:",
       "traditional": "Traditional Team:",
       "traditionalCost": "$900K+/year",
       "vibeCoding": "AI-directed:",
@@ -655,7 +655,7 @@
       "strength4": "Multi-modal AI pipelines — text, voice (TTS/Whisper), image (Flux 2 Pro), multi-provider video (Luma/Runway/Veo/Kling), automated film assembly (ffmpeg), OCR",
       "strength5": "Cross-platform delivery — Web, Telegram, WhatsApp, Twitter, blockchain",
       "strength6": "Infrastructure & DevOps — Oracle Cloud, systemd, PM2, mTLS, CI/CD",
-      "strength7": "0→1 execution — 7 live products and 7 AI agents in production",
+      "strength7": "0→1 execution — 3 live products and 8 AI agents in production",
       "strength8": "AI-assisted development — Claude Code, Cursor, rapid prototyping to production",
       "strength9": "Bilingual product design (EN/ES) — i18n, localization across 21 countries"
     },
@@ -674,7 +674,7 @@
       "role10": "Founding Engineer",
       "investment": {
         "title": "What I Bring to Your Team",
-        "desc": "7 live products and 7 AI agents in production • Multi-model LLM orchestration (Claude/GPT/Groq/Grok) • Full-stack: React frontend + Python/Node backend • Oracle Cloud infrastructure running 24/7 • Executive background in digital transformation",
+        "desc": "3 live products and 8 AI agents in production • Multi-model LLM orchestration (Claude/GPT/Groq/Grok) • Full-stack: React frontend + Python/Node backend • Oracle Cloud infrastructure running 24/7 • Executive background in digital transformation",
         "button": "Deck"
       },
       "hybrid": {
@@ -682,7 +682,7 @@
         "item1": "I ship end-to-end — from architecture to production deployment to user feedback",
         "item1Button": "Pitch",
         "item2": "Founder discipline: I treat every project like my own — ownership, urgency, zero waste",
-        "item3": "7 years executive management + 15 months directing AI implementation = systems thinking + execution speed"
+        "item3": "7 years executive management + AI implementation directed since January 2025 = systems thinking + execution speed"
       },
       "closing": "Explore my resume",
       "wiki": "Explore my WIKI"
@@ -753,7 +753,7 @@
     "location": "Panama",
     "languages": "EN 🇬🇧 + ES 🇪🇸",
     "stat1": "AI Agents Live",
-    "stat2": "Months Building",
+    "stat2": "Building since",
     "stat3": "Cloud (24/7)",
     "desc": "Shipping production AI systems — from architecture to deployment to real users.",
     "telegram": "Telegram",
@@ -765,13 +765,13 @@
     "flipText": "Click to see full portfolio",
     "goals": {
       "g1k": "Where I'm heading",
-      "g1": "I direct AI agents to build and run real products, with an executive's judgment on what gets built and why. After 19 months running my own AI lab in production, my next step is a paid role where I own AI systems end to end, measured by outcomes.",
+      "g1": "I direct AI agents to build and run real products, with an executive's judgment on what gets built and why. Running my own AI lab in production since January 2025, my next step is a paid role where I own AI systems end to end, measured by outcomes.",
       "g2k": "How I rebuilt",
       "g2": "In 2022 I moved my family to Panama and lost my profession overnight: a foreigner cannot practise law here. No team, no income, no Spanish. I rebuilt from scratch with AI agents and a Kanban board: one card at a time, every card to done.",
       "g3k": "A different question",
       "g3": "Language apps teach you to order coffee. I asked what a family needs to actually live in a new language. That question became EspaLuz, a bilingual companion on WhatsApp, Telegram and the web, with its own memory for each family.",
       "g4k": "What I learned the hard way",
-      "g4": "For 19 months I built products before securing paying customers. They worked and people used them, but building felt like progress while revenue did not follow. In July 2026 I set one rule for myself and every agent I run: every task must bring a paying customer closer, or we do not do it.",
+      "g4": "My first products taught me that working software is not yet a business: people used them, but I built them before I had found the buyers. Since July 2026 one rule runs my lab and every agent in it: every task must bring a paying customer closer, or we do not do it.",
       "g5k": "What I value",
       "g5": "Honesty over a good impression. A yacht-company CEO asked whether replacing his agency with me would raise his profits. I told him I don't create miracles, reframed the real problem (his clients ask ChatGPT), and proposed to measure first, and to stop if he already scored well.",
       "g6k": "How I lead",
@@ -796,7 +796,7 @@
     "heroTitle2": "not the demo",
     "heroSub": "Elena Revicheva, Applied AI & Implementation Lead. Former Deputy CEO & Chief Legal Officer.",
     "heroSeeWork": "See the work",
-    "heroB1": "7 live products and 7 AI agents running in production",
+    "heroB1": "3 live products and 8 AI agents running in production",
     "heroB2": "Every outage written down, with the cause and the fix",
     "heroB3": "7 years as Deputy CEO & CLO in regulated e-government",
     "heroCta1": "Book an intro call",
@@ -810,6 +810,10 @@
     "navProducts": "Products",
     "navTrack": "Track record",
     "navContact": "Contact",
+    "navEmployers": "For employers",
+    "navBusiness": "For businesses",
+    "navVision": "My vision",
+    "navMenu": "Menu",
     "navBook": "Book a call",
     "more": "more",
     "readMore": "Read more",

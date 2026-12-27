@@ -340,3 +340,18 @@
 .pf-flat-back { transform: none !important; transform-style: flat !important; }
 .pf-flat-back > [data-face="front"] { display: none !important; }
 .pf-flat-back > [data-face="back"] { position: relative !important; transform: none !important; }
+
+/* 26 Dec 2026: top-bar menu (both sides, both devices). Laptop: links in the bar. Phone: a menu button opens a clean panel. */
+.pf-tb-menu{display:none}
+@media (max-width:700px){
+  .pf-topbar{gap:12px;padding:0 14px}
+  .pf-tb-menu{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border:1px solid rgba(60,45,25,.16);border-radius:999px;background:#fffdf8;color:#1d1b18;cursor:pointer}
+  .pf-tb-links.open{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:#fffdf8;border-bottom:1px solid rgba(60,45,25,.12);box-shadow:0 22px 34px -20px rgba(40,30,15,.4);padding:4px 22px 12px}
+  .pf-tb-links.open a{padding:14px 0;font-size:16px;color:#1d1b18;border-bottom:1px solid rgba(60,45,25,.08)}
+  .pf-tb-links.open a:last-child{border-bottom:0}
+}
+.pf-tb-menu-book{display:none}
+@media (max-width:700px){.pf-light .pf-tb-name,.pf-tb-name{white-space:nowrap;font-size:16px}.pf-tb-cta{white-space:nowrap}.pf-tb-lang span{padding:5px 8px}}
+/* narrow phones: "Book a call" moves from the bar into the menu, so the bar stays on one line */
+@media (max-width:400px){.pf-tb-cta{display:none}.pf-tb-links.open .pf-tb-menu-book{display:block;font-weight:600}}
+@media (min-width:401px) and (max-width:700px){.pf-tb-links.open a:nth-child(4){border-bottom:0}}

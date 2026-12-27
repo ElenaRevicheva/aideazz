@@ -61,8 +61,8 @@ const PORTFOLIO_ARTICLE = `
       <article>
         <header>
           <h1>Elena Revicheva — AI Products Portfolio: Live Agents, AI Audits &amp; Fractional AI Lead</h1>
-          <p>Working portfolio with live demos. Elena Revicheva, Applied AI &amp; Implementation Lead and former Deputy CEO &amp; Chief Legal Officer, in Panama (UTC-5, remote; English, Russian native, basic Spanish): production WhatsApp/Telegram agents, end-to-end AI automation, GEO/AEO/tech-SEO for AI search, AI video pipelines, and AI reliability.</p>
-          <p>15 repositories · 7 live products · 7 AI agents in production. Designed, directed and operated by Elena Revicheva. She translates business needs into working AI systems, defines their architecture and workflows, selects and integrates the tools, sets requirements, reviews and tests the results, and oversees performance in production. AI coding agents, including Claude Code and Cursor, generate and run the code under her direction.</p>
+          <p>Working portfolio with live demos. Elena Revicheva, Applied AI &amp; Implementation Lead and former Deputy CEO &amp; Chief Legal Officer, in Panama (UTC-5, remote; bilingual English / Spanish): production WhatsApp/Telegram agents, end-to-end AI automation, GEO/AEO/tech-SEO for AI search, AI research, and AI reliability.</p>
+          <p>15 repositories · 3 live products · 8 AI agents in production. Designed, directed and operated by Elena Revicheva. She translates business needs into working AI systems, defines their architecture and workflows, selects and integrates the tools, sets requirements, reviews and tests the results, and oversees performance in production. AI coding agents, including Claude Code and Cursor, generate and run the code under her direction.</p>
           <p><small>Live = running and serving people today. Agents = the AI workers that run the products and the lab.</small></p>
           ${CONTACT_LINKS}
         </header>
@@ -81,7 +81,7 @@ const PORTFOLIO_ARTICLE = `
         </nav>
 
         <section>
-          <h2>What can Elena build for you? Six services at AIdeazz AI Lab</h2>
+          <h2>What can Elena build for you? Five services at AIdeazz AI Lab</h2>
 
           <h3>1. End-to-end AI automation</h3>
           <p>Make, n8n, or custom code. One workflow, end to end: trigger → AI → action in your tools — documented so you own it.</p>
@@ -95,10 +95,12 @@ const PORTFOLIO_ARTICLE = `
           <h3>4. AI research &amp; due diligence</h3>
           <p>Need to understand a market, a partner or a risk before you commit money? We research it across several AI engines and live sources, check every number against its original source, and deliver a report and a presentation your board can act on — in under 3 weeks.</p>
 
+          <!-- hidden 26 Dec 2026 (Elena): video ads not promoted on the portfolio
           <h3>5. AI brand films &amp; video ads</h3>
           <p>Short promo films and video ads for your business, made with AI for a fraction of a film crew's cost — on our own AI film-making machinery: script, generated shots, voice-over, music and the finished edit. Samples: real estate, yacht charter, island villas, dental tourism. See the <a href="https://atuona.xyz/aifilmstudio">AI Film Studio</a> (9 published films).</p>
 
-          <h3>6. AI reliability &amp; rescue</h3>
+          -->
+          <h3>5. AI reliability &amp; rescue</h3>
           <p>Already have AI that gives wrong answers, or breaks when a provider retires a model? Elena tests it against your real cases, adds fallbacks so one outage can't take it down, and hands you the tests — so a bad update is caught by you, not your customers.</p>
 
 
@@ -123,9 +125,9 @@ const PORTFOLIO_ARTICLE = `
         <section>
           <h2>Why work with Elena Revicheva?</h2>
           <ul>
-            <li>15 repositories · 7 live products · 7 AI agents in production — designed, directed and operated by Elena; AI coding agents (Claude Code, Cursor) generate and run the code under her direction.</li>
+            <li>15 repositories · 3 live products · 8 AI agents in production — designed, directed and operated by Elena; AI coding agents (Claude Code, Cursor) generate and run the code under her direction.</li>
             <li>7 years Deputy CEO/CLO before AI implementation: she ships systems AND explains them to boards.</li>
-            <li>Works in English; Russian native; basic Spanish. Based in Panama (UTC-5), remote-friendly.</li>
+            <li>Bilingual English / Spanish. Based in Panama (UTC-5), remote-friendly.</li>
             <li>She ships in days what agencies quote in months.</li>
           </ul>
         </section>
@@ -300,7 +302,8 @@ const ROUTES = [
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI search visibility — GEO · AEO · tech SEO', description: 'Optimized for AI crawlers, answer engines, and LLM retrieval. Free instant audit at aideazz.xyz/api.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Agents for Business & Everyday Life', description: 'AI agents on WhatsApp and Telegram: for businesses they automate customer conversations, qualify leads, manage bookings and connect to your CRM; for individuals, a personal AI assistant that remembers what matters.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI research & due diligence', description: 'Multi-engine research with every number checked against its source; report and presentation in under 3 weeks.' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI brand films & video ads', description: 'Promo films and video ads made on our own AI film-making machinery: script, generated shots, voice-over, music, finished edit.' } },
+          // hidden 26 Dec 2026 (Elena): video ads not promoted
+          // { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI brand films & video ads', description: 'Promo films and video ads made on our own AI film-making machinery: script, generated shots, voice-over, music, finished edit.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI reliability & rescue', description: 'Testing against real cases, provider-outage fallbacks, and regression tests handed to you.' } },
         ],
       },

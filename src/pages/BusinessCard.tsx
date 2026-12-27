@@ -94,7 +94,7 @@ function WhatIBuildBlock({ onCta }: { onCta?: () => void }) {
     { icon: Search, titleKey: 'whatIBuild.item3Title', descKey: 'whatIBuild.item3Desc', iconColor: 'text-emerald-300', iconBg: 'bg-emerald-500/15 border-emerald-500/30', cardBg: 'bg-emerald-600/10 border-emerald-500/25', wide: false },
     { icon: MessageCircle, titleKey: 'whatIBuild.item1Title', descKey: 'whatIBuild.item1Desc', iconColor: 'text-purple-300', iconBg: 'bg-purple-500/15 border-purple-500/30', cardBg: 'bg-purple-600/10 border-purple-500/25', wide: false },
     { icon: BookOpen, titleKey: 'whatIBuild.researchTitle', descKey: 'whatIBuild.researchDesc', iconColor: 'text-sky-300', iconBg: 'bg-sky-500/15 border-sky-500/30', cardBg: 'bg-sky-600/10 border-sky-500/25', wide: false },
-    { icon: Film, titleKey: 'whatIBuild.item4Title', descKey: 'whatIBuild.item4Desc', iconColor: 'text-pink-300', iconBg: 'bg-pink-500/15 border-pink-500/30', cardBg: 'bg-pink-600/10 border-pink-500/25', wide: false },
+    { hidden: true /* 26 Dec 2026 (Elena): video ads not promoted on the portfolio; kept, set false to show */, icon: Film, titleKey: 'whatIBuild.item4Title', descKey: 'whatIBuild.item4Desc', iconColor: 'text-pink-300', iconBg: 'bg-pink-500/15 border-pink-500/30', cardBg: 'bg-pink-600/10 border-pink-500/25', wide: false },
     { icon: ShieldCheck, titleKey: 'whatIBuild.item5Title', descKey: 'whatIBuild.item5Desc', iconColor: 'text-amber-300', iconBg: 'bg-amber-500/15 border-amber-500/30', cardBg: 'bg-amber-600/10 border-amber-500/25', wide: false },
     // 30 Nov 2026 (Elena): "Companion-grade personal AI" merged into the WhatsApp & Telegram card - one card, both senses.
   ];
@@ -117,7 +117,7 @@ function WhatIBuildBlock({ onCta }: { onCta?: () => void }) {
       {/* 26 Dec (Elena): compact services. Title + first line always visible, the rest one "+" away,
           and "Start a project" always visible on every card (it used to appear only on hover). */}
       <div className="pf-svc-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-        {services.map((s) => {
+        {services.filter((s) => !s.hidden).map((s) => {
           const full = t(s.descKey);
           const m = full.match(/^(.+?[.?!])\s+(.+)$/s);
           let lead = full, rest = '';
@@ -187,8 +187,8 @@ export default function BusinessCard() {
   // reader's language. The old resume PDFs stay in public/ at their URLs; they are only no longer linked here.
   const resumeHref = isSpanish ? '/Elena_Revicheva_Professional_Outlook_2026_ES.pdf?v=20261011c' : '/Elena_Revicheva_Professional_Outlook_2026.pdf?v=20261011c';
   const statsRef = useRef<HTMLDivElement>(null);
-  const agentCount = useCountUp(9, 1200, isFlipped);
-  const monthCount = useCountUp(15, 1200, isFlipped);
+  const agentCount = useCountUp(8, 1200, isFlipped); // 26 Dec 2026: 8 agents with output in the prod logs
+  const monthCount = useCountUp(2025, 1200, isFlipped); // "Building since" 2025
 
   const toggleLanguage = () => {
     // 26 Dec: browsers report 'en-US'; the old === 'en' test needed two clicks to reach Spanish.
@@ -206,6 +206,18 @@ export default function BusinessCard() {
     document.documentElement.dataset.pfFlipped = isFlipped ? "1" : "0";
     return () => { delete document.documentElement.dataset.pfFlipped; };
   }, [isFlipped]);
+
+  // 26 Dec 2026: top-bar menu. A path on the front flips back first; "My vision" opens the back side.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const goTo = (e: React.MouseEvent, sel: string) => {
+    e.preventDefault(); setMenuOpen(false);
+    const run = () => { const el = document.querySelector(sel); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' }); };
+    if (isFlipped) { handleCardFlip(); window.setTimeout(run, 950); } else run();
+  };
+  const openVision = (e: React.MouseEvent) => {
+    e.preventDefault(); setMenuOpen(false);
+    if (!isFlipped) handleCardFlip(); else window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleCardFlip = () => {
     setIsFlipped((prev) => !prev);
@@ -263,7 +275,7 @@ export default function BusinessCard() {
         "url": "https://aideazz.xyz/portfolio",
         "image": "https://aideazz.xyz/elena-og.jpg",
         "jobTitle": "Applied AI & Implementation Lead — former Deputy CEO & Chief Legal Officer",
-        "description": "Former Deputy CEO & Chief Legal Officer of a public e-government operator (7 years). 15 repositories · 7 live products · 7 AI agents in production. Designed, directed and operated by Elena Revicheva. She translates business needs into working AI systems, defines their architecture and workflows, selects and integrates the tools, sets requirements, reviews and tests the results, and oversees performance in production. AI coding agents, including Claude Code and Cursor, generate and run the code under her direction.",
+        "description": "Former Deputy CEO & Chief Legal Officer of a public e-government operator (7 years). 15 repositories · 3 live products · 8 AI agents in production. Designed, directed and operated by Elena Revicheva. She translates business needs into working AI systems, defines their architecture and workflows, selects and integrates the tools, sets requirements, reviews and tests the results, and oversees performance in production. AI coding agents, including Claude Code and Cursor, generate and run the code under her direction.",
         "knowsAbout": ["AI Agents", "Multi-model LLM Routing", "LangGraph", "pgvector RAG", "Claude API", "GPT API", "Whisper Voice Pipeline", "Oracle Cloud", "Python", "TypeScript", "AI Automation", "Multi-agent Orchestration", "Telegram Bot Development", "WhatsApp API"],
         "sameAs": [
           "https://linkedin.com/in/elenarevicheva",
@@ -295,7 +307,7 @@ export default function BusinessCard() {
             "itemOffered": {
               "@type": "Service",
               "name": "Fractional AI Lead for startups and service businesses",
-              "description": "AI implementation leadership backed by 7 live products and 7 AI agents in production: architecture and workflows, LLM cost control, and revenue automation (HubSpot CRM, lead concierge, payments). Fractional AI leadership and implementation: typically $3,500–5,000/month. Full-time roles and longer-term engagements welcome. Other arrangements can be discussed."
+              "description": "AI implementation leadership backed by 3 live products and 8 AI agents in production: architecture and workflows, LLM cost control, and revenue automation (HubSpot CRM, lead concierge, payments). Fractional AI leadership and implementation: typically $3,500–5,000/month. Full-time roles and longer-term engagements welcome. Other arrangements can be discussed."
             }
           }
         ]
@@ -576,10 +588,20 @@ export default function BusinessCard() {
       {/* 26 Dec 2026 (Elena): slim top bar (runbook style); the language switch moved into it. */}
       <nav className="pf-topbar" aria-label="Portfolio">
         <span className="pf-tb-name">Elena Revicheva</span>
-        {!isFlipped && (<span className="pf-tb-links"><a href="#products">{t('portfolioFilm.navProducts')}</a><a href="#track">{t('portfolioFilm.navTrack')}</a><a href="#contact">{t('portfolioFilm.navContact')}</a></span>)}
+        {/* 26 Dec 2026 (Elena): one menu for both sides and both devices; each audience gets its path, "My vision" flips the card. */}
+        <span id="pf-tb-menu" className={`pf-tb-links${menuOpen ? ' open' : ''}`}>
+          <a href="#track" onClick={(e) => goTo(e, '#track')}>{t('portfolioFilm.navEmployers')}</a>
+          <a href="#products" onClick={(e) => goTo(e, '[data-face="front"] .pf-svc-grid')}>{t('portfolioFilm.navBusiness')}</a>
+          <a href="#vision" onClick={openVision}>{t('portfolioFilm.navVision')}</a>
+          <a href="#contact" onClick={(e) => goTo(e, '#contact')}>{t('portfolioFilm.navContact')}</a>
+          <a className="pf-tb-menu-book" href="https://calendly.com/elena_revicheva/coffee-chat" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>{t('portfolioFilm.navBook')} →</a>
+        </span>
         <span className="pf-tb-right">
           <button type="button" className="pf-tb-lang" onClick={toggleLanguage}><span className={(i18n.language || 'en').startsWith('es') ? '' : 'on'}>EN</span><span className={(i18n.language || '').startsWith('es') ? 'on' : ''}>ES</span></button>
           <a className="pf-tb-cta" href="https://calendly.com/elena_revicheva/coffee-chat" target="_blank" rel="noreferrer">{t('portfolioFilm.navBook')}</a>
+          <button type="button" className="pf-tb-menu" aria-label={t('portfolioFilm.navMenu')} aria-expanded={menuOpen} aria-controls="pf-tb-menu" onClick={() => setMenuOpen((o) => !o)}>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">{menuOpen ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 6h14M3 10h14M3 14h14" />}</svg>
+          </button>
         </span>
       </nav>
       <motion.button
@@ -1572,8 +1594,8 @@ export default function BusinessCard() {
                       </ul>
                     </div>
 
-                    {/* Web3 Section */}
-                    <div className="pt-5 border-t border-white/10">
+                    {/* Web3 Section: hidden 26 Dec 2026 (Elena: not promoted on the portfolio); kept, change false to true to show */}
+                    {false && (<div className="pt-5 border-t border-white/10">
                       <div className="bg-gradient-to-r from-purple-600/10 to-blue-600/10 rounded-lg p-4 border border-purple-500/30">
                         <div className="flex items-center gap-2 mb-2">
                           <Globe className="w-5 h-5 text-purple-300" />
@@ -1597,10 +1619,10 @@ export default function BusinessCard() {
                           </span>
                         </div>
                       </div>
-                    </div>
+                    </div>)}
                   </div>
                     </div>
-                    <div className="pf-pair-aside"><div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g4k')}</div><p>{t('cardBack.goals.g4')}</p></div><div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g5k')}</div><p>{t('cardBack.goals.g5')}</p></div></div>
+                    <div className="pf-pair-aside">{/* g4 lesson hidden 26 Dec (Elena): text kept in locales */}<div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g5k')}</div><p>{t('cardBack.goals.g5')}</p></div></div>
                   </div>
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
