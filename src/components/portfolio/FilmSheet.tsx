@@ -34,10 +34,28 @@ export function FilmSheet({ film, tall, children, className = "", id }: { film: 
     const video = el.querySelector("video") as HTMLVideoElement | null;
     // 26 Dec 2026 (Elena): play only when in view AND on the visible side of the flip card.
     let inView = false;
+    let wait = 0;
+    let started = false;
     const sync = () => {
       const face = el.closest("[data-face]")?.getAttribute("data-face");
       const flipped = document.documentElement.dataset.pfFlipped === "1";
       const faceOk = !face || (face === "back") === flipped;
+      // 27 Dec 2026 (Elena): back-side films stuttered right after the flip, because they started while the
+      // card was still turning. Wait until the back lies flat (pf-flat-back), then start them one by one.
+      const settled = face !== "back" || !!el.closest(".pf-flat-back");
+      if (inView && faceOk && !settled) {
+        window.clearTimeout(wait);
+        wait = window.setTimeout(sync, 200);
+        return;
+      }
+      if (inView && faceOk && face === "back" && !started) {
+        started = true;
+        const all = [...document.querySelectorAll('[data-face="back"] .fs-sheet')];
+        const order = Math.max(0, all.indexOf(el));
+        window.clearTimeout(wait);
+        wait = window.setTimeout(sync, 120 + order * 220);
+        return;
+      }
       if (inView && faceOk) {
         el.classList.add("on");
         if (video) {
@@ -55,7 +73,7 @@ export function FilmSheet({ film, tall, children, className = "", id }: { film: 
     const mo = new MutationObserver(sync);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-pf-flipped"] });
     io.observe(el);
-    return () => { io.disconnect(); mo.disconnect(); };
+    return () => { io.disconnect(); mo.disconnect(); window.clearTimeout(wait); };
   }, [film]);
 
   return (

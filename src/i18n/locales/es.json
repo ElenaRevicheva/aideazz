@@ -739,7 +739,8 @@
   "contact": {
     "title": "Construyamos Juntos",
     "forTeams": "Para equipos contratando:",
-    "forTeamsDesc": "Construyo y opero sistemas LLM en producción — flujos de agentes, integraciones API, memoria persistente, despliegue en la nube. 9 agentes en vivo en Oracle Cloud ahora mismo, orquestación AILA en diseño.",
+    "forTeamsDesc": "Construyo y opero sistemas LLM en producción — flujos de agentes, integraciones API, memoria persistente, despliegue en la nube. 8 agentes en vivo en Oracle Cloud ahora mismo.",
+    "forBusinesses": "Para empresas:",
     "forInvestors": "Para inversionistas:",
     "forInvestorsDescPre": "",
     "forInvestorsLink": "Ecosistema AIdeazz (MVP)",

@@ -381,8 +381,8 @@
 /* 27 Dec 2026 (Elena): 'Start your project' the same size as 'Let's Build'; dark buttons in warm charcoal instead of black. Text colour unchanged. */
 .pf-light a.pf-punch-cta{padding:8px 16px !important;font-size:15px !important;border-radius:12px !important;width:auto !important;min-width:219px;line-height:1.6}
 @media (max-width:639px){.pf-light a.pf-punch-cta{font-size:14px !important;min-width:153px}}
-.pf-light .pf-tb-lang span.on,.pf-light .pf-tb-cta,.pf-tb-cta,.pf-light header button[class~="from-purple-600"],.pf-light .bg-gradient-to-r.from-purple-600.to-pink-600,.pf-light .fs-sheet .fs-btn.fs-b1{background:#3a3631 !important;background-image:none !important}
-.pf-light .pf-tb-cta:hover,.pf-light .bg-gradient-to-r.from-purple-600.to-pink-600:hover,.pf-light .fs-sheet .fs-btn.fs-b1:hover{background:#2f2c28 !important}
+.pf-light .pf-tb-lang span.on,.pf-light .pf-tb-cta,.pf-tb-cta,.pf-light header button[class~="from-purple-600"],.pf-light .bg-gradient-to-r.from-purple-600.to-pink-600,.pf-light .fs-sheet .fs-btn.fs-b1{background:#4a4540 !important;background-image:none !important}
+.pf-light .pf-tb-cta:hover,.pf-light .bg-gradient-to-r.from-purple-600.to-pink-600:hover,.pf-light .fs-sheet .fs-btn.fs-b1:hover{background:#3d3934 !important}
 
 /* 27 Dec 2026 (Elena): zig-zag on big screens - video left, then video right, alternating down the page (phones stay stacked). */
 @media (min-width:900px){
@@ -390,3 +390,22 @@
   .pf-light .pf-zig > .fs-sheet.fs-row:nth-child(odd) .media{order:2}
   .pf-light .pf-zig > .fs-sheet.fs-row:nth-child(odd) .fs-body{order:1}
 }
+
+/* 27 Dec 2026 (Elena): Let's Build reads hiring teams -> buttons -> For businesses + form -> subscribe last. */
+.pf-light .pf-ct-biz{margin:0 0 10px;font-size:15px;color:var(--pf-ink2)}
+@media (min-width:1100px){
+  .pf-light .pf-contact>.pf-ct-social{grid-row:4 !important;margin-top:18px}
+  .pf-light .pf-contact>.pf-ct-i3{grid-row:3 !important}
+  .pf-light .pf-contact>.pf-ct-form{grid-row:1/6 !important}
+  .pf-light .pf-contact>.pf-ct-news{grid-column:1/-1 !important;grid-row:7 !important;align-self:start !important;margin-top:28px !important;max-width:760px !important;justify-self:center;width:100%}
+}
+/* 27 Dec 2026 (Elena): the whole top line in one editorial serif (as her name), name a little bigger. */
+.pf-light .pf-tb-name{font-size:20px}
+.pf-light .pf-tb-links a,.pf-light .pf-tb-cta,.pf-tb-cta,.pf-light .pf-tb-lang span,.pf-light .pf-tb-lang button{font-family:'FS Newsreader',Georgia,serif !important;font-weight:450 !important;letter-spacing:0 !important}
+.pf-light .pf-tb-links a{font-size:17px}
+.pf-light .pf-tb-cta,.pf-tb-cta{font-size:16px !important}
+@media (max-width:700px){.pf-light .pf-tb-name{font-size:17px}.pf-light .pf-tb-links a{font-size:18px}}
+
+/* 27 Dec 2026 (Elena): back-side quotes sat too low; lift them to the front-side height. */
+.pf-light .fs-sheet.pf-pair-film .q{padding-bottom:34px !important}
+@media (min-width:900px){.pf-light .fs-sheet.pf-pair-film .q{padding-bottom:9% !important}}

@@ -1240,39 +1240,17 @@ export default function BusinessCard() {
                   <p className="pf-ct-intro pf-ct-i1 text-gray-300 mb-3">
                     <strong>{t('contact.forTeams')}</strong> {t('contact.forTeamsDesc')}
                   </p>
-                  <p className="pf-ct-intro pf-ct-i2 text-gray-300 mb-3">
+                  {/* 27 Dec 2026 (Elena): investors line hidden from the portfolio; texts kept in locales (contact.forInvestors*) */}
+                  {false && (<p className="pf-ct-intro pf-ct-i2 text-gray-300 mb-3">
                     <strong>{t('contact.forInvestors')}</strong> {t('contact.forInvestorsDescPre')}<a href="https://aideazz.xyz" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="text-purple-400 hover:text-purple-300 transition-colors font-medium underline underline-offset-2">{t('contact.forInvestorsLink')}</a>{t('contact.forInvestorsDescPost')}{' '}
                     <a href="https://aideazz.xyz/pitch.html" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-purple-400 hover:text-purple-300 transition-colors text-sm font-medium">
                       {t('section2.openTo.investment.button')} <span className="text-xs">→</span>
                     </a>
-                  </p>
+                  </p>)}
                   <p className="pf-ct-intro pf-ct-i3 text-gray-300 mb-6">
                     {t('contact.location').replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s+/g, ' ').trim()}
                   </p>
 
-                  {/* Phase 3: same inquiry + reCAPTCHA as homepage → Oracle business_leads (see CTO AIPA inquiry-proxy) */}
-                  <div
-                    className="pf-ct-form mb-10 max-w-xl mx-auto text-left"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <InquiryForm
-                      id={PORTFOLIO_INQUIRY_ANCHOR}
-                      className="max-w-xl mx-auto text-left relative z-20 pointer-events-auto rounded-2xl border border-purple-500/25 bg-white/[0.04] p-6 sm:p-8 scroll-mt-24"
-                    />
-                  </div>
-
-                  {/* Newsletter — double opt-in into Oracle newsletter_subscribers, separate from the lead path */}
-                  <div
-                    className="pf-ct-news mb-10 max-w-xl mx-auto text-left"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <NewsletterSignup
-                      id={PORTFOLIO_NEWSLETTER_ANCHOR}
-                      source="portfolio"
-                      className="max-w-xl mx-auto text-left relative z-20 pointer-events-auto rounded-2xl border border-emerald-500/25 bg-white/[0.04] p-6 sm:p-8 scroll-mt-24"
-                    />
-                  </div>
-                  
                   <div className="pf-ct-social flex flex-wrap justify-center gap-4">
                     <motion.a 
                       whileHover={{ scale: 1.05 }}
@@ -1328,6 +1306,32 @@ export default function BusinessCard() {
                       {t('contact.whatsapp')}
                     </motion.a>
                   </div>
+
+                  {/* Phase 3: same inquiry + reCAPTCHA as homepage → Oracle business_leads (see CTO AIPA inquiry-proxy) */}
+                  <div
+                    className="pf-ct-form mb-10 max-w-xl mx-auto text-left"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <p className="pf-ct-biz"><strong>{t('contact.forBusinesses')}</strong></p>
+                    <InquiryForm
+                      id={PORTFOLIO_INQUIRY_ANCHOR}
+                      className="max-w-xl mx-auto text-left relative z-20 pointer-events-auto rounded-2xl border border-purple-500/25 bg-white/[0.04] p-6 sm:p-8 scroll-mt-24"
+                    />
+                  </div>
+
+                  {/* Newsletter — double opt-in into Oracle newsletter_subscribers, separate from the lead path */}
+                  <div
+                    className="pf-ct-news mb-10 max-w-xl mx-auto text-left"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <NewsletterSignup
+                      id={PORTFOLIO_NEWSLETTER_ANCHOR}
+                      source="portfolio"
+                      className="max-w-xl mx-auto text-left relative z-20 pointer-events-auto rounded-2xl border border-emerald-500/25 bg-white/[0.04] p-6 sm:p-8 scroll-mt-24"
+                    />
+                  </div>
+                  
+                  
 
                   <p className="mt-6 text-sm text-purple-300 italic">
                     {t('contact.quote')}

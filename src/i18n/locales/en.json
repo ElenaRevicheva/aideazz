@@ -739,7 +739,8 @@
   "contact": {
     "title": "Let's Build",
     "forTeams": "For hiring teams:",
-    "forTeamsDesc": "I build and operate production LLM systems — agent workflows, API integrations, persistent memory, cloud deployment. 9 agents live on Oracle Cloud right now, AILA orchestration in design.",
+    "forTeamsDesc": "I build and operate production LLM systems — agent workflows, API integrations, persistent memory, cloud deployment. 8 agents live on Oracle Cloud right now.",
+    "forBusinesses": "For businesses:",
     "forInvestors": "For investors:",
     "forInvestorsDescPre": "",
     "forInvestorsLink": "AIdeazz ecosystem (MVP)",
