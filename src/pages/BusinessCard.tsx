@@ -1608,7 +1608,7 @@ export default function BusinessCard() {
                     </div>
 
                     {/* 27 Dec 2026 (Elena): her startup matters; the deck stays visible here, with a clear "not fundraising now" line */}
-                    <div className="pf-deck pt-5 mt-5 text-center">
+                    <div className="pf-deck pt-5 mt-5 flex flex-wrap justify-center gap-3">
                       {/* 27 Dec 2026 (Elena): no sentence, button only; deckNote kept in locales */}{false && <p className="text-sm text-gray-300 mb-3 max-w-2xl mx-auto">{t('section3.deckNote')}</p>}
                       <a
                         href="/pitch.html"
@@ -1619,6 +1619,18 @@ export default function BusinessCard() {
                       >
                         <FileText className="w-4 h-4 shrink-0" />
                         {t('section3.deckButton')}
+                        <ExternalLink className="w-4 h-4 shrink-0" />
+                      </a>
+                      {/* 27 Dec 2026 (Elena): the AIdeazz MVP link returned, next to the deck */}
+                      <a
+                        href="https://aideazz.xyz/"
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-sm font-semibold text-white transition-all"
+                      >
+                        <Globe className="w-4 h-4 shrink-0" />
+                        {t('contact.forInvestorsLink')}
                         <ExternalLink className="w-4 h-4 shrink-0" />
                       </a>
                     </div>
