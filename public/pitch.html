@@ -30,8 +30,8 @@
             --surface-hi: rgba(255,255,255,0.05);
             --border: rgba(255,255,255,0.06);
             --border-hi: rgba(255,255,255,0.12);
-            --border-cyan: rgba(0,212,255,0.35);
-            --cyan: #00e5ff;
+            --border-cyan: rgba(242,192,99,0.35);
+            --cyan: #f2c063;
             --magenta: #ff006e;
             --violet: #a855f7;
             --green: #00ffa3;
@@ -57,7 +57,7 @@
             position: fixed;
             inset: -50%;
             background:
-                radial-gradient(ellipse 60% 40% at 20% 30%, rgba(0,229,255,0.08), transparent 60%),
+                radial-gradient(ellipse 60% 40% at 20% 30%, rgba(242,192,99,0.08), transparent 60%),
                 radial-gradient(ellipse 50% 40% at 80% 70%, rgba(168,85,247,0.08), transparent 60%),
                 radial-gradient(ellipse 40% 30% at 50% 100%, rgba(255,0,110,0.05), transparent 60%);
             animation: mesh 40s linear infinite;
@@ -98,7 +98,7 @@
             width: 500px;
             height: 500px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(0,229,255,0.08), transparent 70%);
+            background: radial-gradient(circle, rgba(242,192,99,0.08), transparent 70%);
             pointer-events: none;
             transform: translate(-50%, -50%);
             z-index: 1;
@@ -287,7 +287,7 @@
             border: 1px solid var(--border);
         }
         .pill-live { color: var(--green); border-color: rgba(0,255,163,0.25); background: rgba(0,255,163,0.05); }
-        .pill-early { color: var(--cyan); border-color: rgba(0,229,255,0.25); background: rgba(0,229,255,0.05); }
+        .pill-early { color: var(--cyan); border-color: rgba(242,192,99,0.25); background: rgba(242,192,99,0.05); }
         .pill-wip { color: var(--amber); border-color: rgba(255,176,0,0.25); background: rgba(255,176,0,0.05); }
         .pill-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
 
@@ -307,13 +307,13 @@
             transition: all 0.2s;
             letter-spacing: 0.02em;
         }
-        .btn:hover { background: rgba(0,229,255,0.08); border-color: var(--border-cyan); transform: translateY(-1px); }
+        .btn:hover { background: rgba(242,192,99,0.08); border-color: var(--border-cyan); transform: translateY(-1px); }
         .btn-primary {
-            background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(168,85,247,0.15));
+            background: linear-gradient(135deg, rgba(242,192,99,0.15), rgba(168,85,247,0.15));
             border-color: var(--border-cyan);
             color: var(--cyan);
         }
-        .btn-primary:hover { box-shadow: 0 0 20px rgba(0,229,255,0.2); }
+        .btn-primary:hover { box-shadow: 0 0 20px rgba(242,192,99,0.2); }
 
         /* Tables */
         .tbl {
@@ -337,7 +337,7 @@
             border-bottom: 1px solid rgba(255,255,255,0.03);
             vertical-align: middle;
         }
-        .tbl tr:hover td { background: rgba(0,229,255,0.02); }
+        .tbl tr:hover td { background: rgba(242,192,99,0.02); }
         .tbl td:first-child { font-weight: 600; }
 
         /* Feature list */
@@ -442,7 +442,7 @@
             cursor: pointer;
             transition: all 0.3s;
         }
-        .dot.active { width: 22px; border-radius: 3px; background: var(--cyan); box-shadow: 0 0 10px rgba(0,229,255,0.6); }
+        .dot.active { width: 22px; border-radius: 3px; background: var(--cyan); box-shadow: 0 0 10px rgba(242,192,99,0.6); }
 
         .arrow {
             position: fixed;
@@ -459,7 +459,7 @@
             font-family: var(--mono);
             backdrop-filter: blur(16px);
         }
-        .arrow:hover { background: rgba(0,229,255,0.1); border-color: var(--border-cyan); }
+        .arrow:hover { background: rgba(242,192,99,0.1); border-color: var(--border-cyan); }
         .arrow-l { left: 16px; } .arrow-r { right: 16px; }
 
         /* Lang toggle */
@@ -491,7 +491,7 @@
 
         /* Agent spotlight card */
         .spot {
-            background: linear-gradient(135deg, rgba(0,229,255,0.03), rgba(168,85,247,0.03));
+            background: linear-gradient(135deg, rgba(242,192,99,0.03), rgba(168,85,247,0.03));
             border: 1px solid var(--border);
             border-radius: 20px;
             padding: 28px;
@@ -711,6 +711,14 @@
                 break-inside: avoid !important;
             }
         }
+
+        /* 27 Dec 2026 polish: calmer palette (violet + saffron), less neon glow. Revert = delete this block + backup. */
+        :root { --bg:#0d0c10; --bg-2:#141219; --cyan:#f2c063; --border-cyan:rgba(242,192,99,0.35); --violet:#b4a0f5;
+                --magenta:#e8a25c; --green:#7fd1a8; --amber:#f2c063; --text:#f4f0e8; --muted:#8e8996; }
+        h1 .grad, h2 .grad { background: linear-gradient(120deg, #f4f0e8 0%, #c9b8ff 45%, #f2c063 100%); -webkit-background-clip:text; background-clip:text; }
+        .spotlight { display:none !important; }
+        .grid-bg { opacity:.45; }
+        * { text-shadow:none !important; }
     </style>
 </head>
 <body>
@@ -735,33 +743,33 @@
     <!-- 1. HERO -->
     <div class="slide active" data-slide>
         <div class="shell" style="margin-top:60px;">
-            <div class="hero-eyebrow">AIDEAZZ · SEPTEMBER 2026 · PANAMA CITY</div>
+            <div class="hero-eyebrow">AIDEAZZ · DECEMBER 2026 · PANAMA CITY</div>
             <div class="flex-wrap" style="gap:8px;margin:10px 0 18px;">
-                <span class="tag-mono" style="background:rgba(0,255,163,0.08);border:1px solid rgba(0,255,163,0.4);color:#00ffa3;padding:6px 12px;border-radius:999px;font-size:0.7rem;">● AI OPS WIKI · 21 INCIDENTS · LIVE</span>
-                <a href="https://aideazz.xyz/api" target="_blank" rel="noopener" class="tag-mono" style="background:rgba(0,229,255,0.10);border:1px solid var(--border-cyan);color:#00e5ff;padding:6px 12px;border-radius:999px;font-size:0.7rem;text-decoration:none;" data-i18n="hero.pillApi">● AI VISIBILITY AUDIT API · LIVE · FREE</a>
-                <span class="tag-mono" style="background:rgba(0,229,255,0.08);border:1px solid var(--border-cyan);color:#00e5ff;padding:6px 12px;border-radius:999px;font-size:0.7rem;">● OPEN TO FOUNDING AI HIRE ROLES</span>
-                <span class="tag-mono" style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.4);color:#c084fc;padding:6px 12px;border-radius:999px;font-size:0.7rem;">● ACCELERATOR CONVERSATIONS</span>
+                <span class="tag-mono" style="background:rgba(0,255,163,0.08);border:1px solid rgba(0,255,163,0.4);color:#00ffa3;padding:6px 12px;border-radius:999px;font-size:0.7rem;">● AI OPS WIKI · 33 INCIDENTS · LIVE</span>
+                <a href="https://aideazz.xyz/api" target="_blank" rel="noopener" class="tag-mono" style="background:rgba(242,192,99,0.10);border:1px solid var(--border-cyan);color:#f2c063;padding:6px 12px;border-radius:999px;font-size:0.7rem;text-decoration:none;" data-i18n="hero.pillApi">● AI VISIBILITY AUDIT API · LIVE · FREE</a>
+                <span class="tag-mono" style="background:rgba(242,192,99,0.08);border:1px solid var(--border-cyan);color:#f2c063;padding:6px 12px;border-radius:999px;font-size:0.7rem;">● OPEN TO AI LEAD ROLES · CLIENT PROJECTS</span>
+                <span class="tag-mono" style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.4);color:#c084fc;padding:6px 12px;border-radius:999px;font-size:0.7rem;">● OPEN TO ACCELERATOR CONVERSATIONS</span>
             </div>
             <h1 data-i18n="hero.title">Adaptive AI agents <span class="serif">that help you</span><br><span class="grad">thrive on the go.</span></h1>
-            <p class="lead" data-i18n="hero.lead">9 autonomous agents in production + AILA blueprint. One developer since Jan 2025. Under $15,000. The stack is still shipping — gates, wiki, outreach, concierge — on the same shared infrastructure.</p>
-            <p class="lead" data-i18n="hero.sub" style="margin-top:12px;font-size:1rem;color:var(--muted);max-width:720px;">Built to prove I can ship. <span style="color:#00e5ff;">Primary goal: join the right team as a founding AI / applied-AI engineer.</span> Investment is welcome — stable income is the mission.</p>
+            <p class="lead" data-i18n="hero.lead">8 AI agents in production + AILA blueprint, built since January 2025 by me and my team of AI agents. The stack is still shipping — gates, wiki, outreach, concierge — on the same shared infrastructure.</p>
+            <p class="lead" data-i18n="hero.sub" style="margin-top:12px;font-size:1rem;color:var(--muted);max-width:720px;">Built first for real needs, then run in production. <span style="color:#f2c063;">Primary goal: the right role or client — leading AI implementation.</span> Open to aligned investment and accelerator conversations.</p>
 
             <div class="bento bento-4 mt-m">
                 <div class="tile tile-glow">
-                    <div class="stat-big"><span class="count" data-to="9">0</span><span style="font-size:1.4rem;color:var(--muted);">+1</span></div>
+                    <div class="stat-big"><span class="count" data-to="8">0</span><span style="font-size:1.4rem;color:var(--muted);">+1</span></div>
                     <div class="stat-sub" data-i18n="hero.stat1">Agents in production · 1 blueprint (AILA)</div>
                 </div>
                 <div class="tile tile-glow">
-                    <div class="stat-big"><span class="count" data-to="20">0</span><span style="font-size:1.4rem;color:var(--muted);">mo</span></div>
-                    <div class="stat-sub" data-i18n="hero.stat2">Solo build time — one operator, one server</div>
+                    <div class="stat-big"><span class="count" data-to="24">0</span><span style="font-size:1.4rem;color:var(--muted);">mo</span></div>
+                    <div class="stat-sub" data-i18n="hero.stat2">Build time — my AI agents and I, one server</div>
                 </div>
                 <div class="tile tile-glow">
-                    <div class="stat-big">&lt;$<span class="count" data-to="15">0</span>K</div>
-                    <div class="stat-sub" data-i18n="hero.stat3">Total capital invested</div>
+                    <div class="stat-big"><span class="count" data-to="1900">0</span><span style="font-size:1.4rem;color:var(--muted);">+</span></div>
+                    <div class="stat-sub" data-i18n="hero.stat3">Eval checks every morning</div>
                 </div>
                 <div class="tile tile-glow">
                     <div class="stat-big">~$<span class="count" data-to="0">0</span></div>
-                    <div class="stat-sub" data-i18n="hero.stat4">Monthly infra cost</div>
+                    <div class="stat-sub" data-i18n="hero.stat4">Monthly infra cost — Oracle free tier + credit</div>
                 </div>
             </div>
 
@@ -812,7 +820,7 @@
             <div class="bento bento-2 mt-m">
                 <div class="tile tile-glow">
                     <div class="tag-mono">INFRASTRUCTURE</div>
-                    <h3 class="mt-s" data-i18n="sol.c1.t">One VM. One database. 9 agents + blueprint.</h3>
+                    <h3 class="mt-s" data-i18n="sol.c1.t">One VM. One database. 8 agents + blueprint.</h3>
                     <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;" data-i18n="sol.c1.b">All agents share one Oracle Cloud VM and one Oracle Autonomous Database. A watchdog polls every product's health check and restarts what dies — failures surface in Telegram, never silently. ~$0/month on Oracle free credit grant.</p>
                 </div>
                 <div class="tile tile-glow">
@@ -828,7 +836,7 @@
                 <div class="tile tile-glow">
                     <div class="tag-mono">EVALUATION</div>
                     <h3 class="mt-s" data-i18n="sol.c4.t">Production-grade eval harness</h3>
-                    <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;" data-i18n="sol.c4.b">550-test, 4-layer VJH harness ($0.03/run). Daily blog grounding gate: fail-closed on unsourced numbers, fail-open on cadence. Named failure modes live in the AI Ops Wiki (21 incidents, 18 failure modes).</p>
+                    <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;" data-i18n="sol.c4.b">4-layer VJH eval harness, 1,900+ checks every morning. Daily blog grounding gate: fail-closed on unsourced numbers, fail-open on cadence. Named failure modes live in the AI Ops Wiki (33 incidents, 27 named concepts).</p>
                 </div>
             </div>
         </div>
@@ -838,7 +846,7 @@
     <div class="slide" data-slide>
         <div class="shell">
             <div class="strip"><span class="accent">04</span><span class="sep">//</span><span data-i18n="ag.label">WHAT'S LIVE</span></div>
-            <h2 data-i18n="ag.title">9 agents in production. <span class="grad">1 blueprint.</span></h2>
+            <h2 data-i18n="ag.title">8 agents in production. <span class="grad">1 blueprint.</span></h2>
             <p class="lead" data-i18n="ag.lead">Every agent below runs 24/7 on Oracle Cloud, coordinating through shared database tables. Verifiable via <span class="mono" style="color:var(--cyan);">pm2 list</span> + <span class="mono" style="color:var(--cyan);">systemctl is-active</span>. Real users. Real deploys. AILA is the next-layer architecture blueprint, not yet deployed.</p>
 
             <div class="tile" style="padding:10px 6px;">
@@ -852,17 +860,16 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>EspaLuz WhatsApp</td><td>Bilingual tutor, voice-first, 50+ emotion detection</td><td>WhatsApp</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span> <span style="color:var(--muted);font-size:0.72rem;">&lt;20 paying</span></td></tr>
-                        <tr><td>EspaLuz Telegram</td><td>Bilingual tutor, structured lessons</td><td>Telegram</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span></td></tr>
+                        <tr><td>EspaLuz</td><td>Bilingual tutor — voice-first, 50+ emotion detection, structured lessons</td><td>Web + WhatsApp + Telegram</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span> <span style="color:var(--muted);font-size:0.72rem;">51 real users (Nov)</span></td></tr>
                         <tr><td>EspaLuz Influencer</td><td>Automated social content EN/ES</td><td>Telegram</td><td><span class="pill pill-early"><span class="pill-dot"></span>EARLY</span></td></tr>
                         <tr><td>CTO AIPA</td><td>Ops brain — GitHub webhook → diff → LLM review → comment; outreach, concierge, briefings</td><td>Telegram + API</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span> <span style="color:var(--muted);font-size:0.72rem;">80+ commands</span></td></tr>
                         <tr><td>CMO AIPA</td><td>GEO+SEO, grounded daily blog, wiki, inbound concierge, outreach</td><td>Oracle + HubSpot + Telegram</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span> <span style="color:var(--muted);font-size:0.72rem;">gated</span></td></tr>
-                        <tr><td>Atlas</td><td>Ad-market radar + campaigns — detect → sell → measure, weekly, 7 verticals, GA4 outcomes fed back</td><td>Web + Telegram + HubSpot</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span> <span style="color:var(--muted);font-size:0.72rem;">weekly</span></td></tr>
-                        <tr><td>VibeJob Hunter</td><td>Autonomous job search, scoring, ATS automation</td><td>Telegram</td><td><span class="pill pill-wip"><span class="pill-dot"></span>VERIFYING</span></td></tr>
-                        <tr><td>OpenClaw Shortlist</td><td>YC AI company shortlist, voice interface</td><td>Telegram</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span></td></tr>
-                        <tr><td>Algom Alpha / DragonTrade</td><td>Crypto research + auto-posting</td><td>X (Twitter)</td><td><span class="pill pill-wip"><span class="pill-dot"></span>FRAGILE</span></td></tr>
-                        <tr><td>Atuona Creative AI</td><td>NFT gallery + automated AI film studio — clips in, finished film out</td><td>Polygon + Telegram + Web</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span> <span style="color:var(--muted);font-size:0.72rem;">6 films</span></td></tr>
-                        <tr><td>AILA</td><td>Adaptive Intelligent Life Assistant — orchestrates all 9 agents, longitudinal personal memory</td><td>Hive / Oracle</td><td><span class="pill" style="background:rgba(168,85,247,0.15);color:#c084fc;border:1px solid rgba(168,85,247,0.3);"><span class="pill-dot" style="background:#c084fc;"></span>BLUEPRINT</span></td></tr>
+                        <tr><td>Atlas</td><td>Ad-market radar + campaigns — detect → sell → measure, weekly, across the markets it tracks, GA4 outcomes fed back</td><td>Web + Telegram + HubSpot</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span> <span style="color:var(--muted);font-size:0.72rem;">weekly</span></td></tr>
+                        <tr><td>VibeJob Hunter</td><td>Autonomous job search, scoring, ATS automation</td><td>Telegram</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span> <span style="color:var(--muted);font-size:0.72rem;">hourly</span></td></tr>
+                        <tr><td>OpenClaw</td><td>Interview coach + live product numbers, voice interface</td><td>Telegram</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span></td></tr>
+                        <tr><td>Algom Alpha / DragonTrade</td><td>Crypto research + auto-posting</td><td>X (Twitter)</td><td><span class="pill pill-wip"><span class="pill-dot"></span>PAUSED</span></td></tr>
+                        <tr><td>Atuona Creative AI</td><td>NFT gallery + automated AI film studio — clips in, finished film out</td><td>Polygon + Telegram + Web</td><td><span class="pill pill-live"><span class="pill-dot"></span>LIVE</span> <span style="color:var(--muted);font-size:0.72rem;">11 films</span></td></tr>
+                        <tr><td>AILA</td><td>Adaptive Intelligent Life Assistant — orchestrates all 8 agents, longitudinal personal memory</td><td>Hive / Oracle</td><td><span class="pill" style="background:rgba(168,85,247,0.15);color:#c084fc;border:1px solid rgba(168,85,247,0.3);"><span class="pill-dot" style="background:#c084fc;"></span>BLUEPRINT</span></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -883,8 +890,8 @@
                     </div>
                     <div class="badges">
                         <span class="pill pill-live"><span class="pill-dot"></span>LIVE</span>
-                        <span class="pill pill-early"><span class="pill-dot"></span>&lt;20 PAYING</span>
-                        <span class="pill" style="color:var(--muted);">RETAINED SINCE 2025</span>
+                        <span class="pill pill-early"><span class="pill-dot"></span>51 REAL USERS · NOV 2026</span>
+                        <span class="pill" style="color:var(--muted);">WEB · WHATSAPP · TELEGRAM</span>
                     </div>
                 </div>
 
@@ -900,7 +907,7 @@
                     </div>
                     <div>
                         <div class="tag-mono mt-s">HONEST SIGNAL</div>
-                        <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;margin-top:10px;" data-i18n="esp.signal">Fewer than 20 paying subscribers — but they have been retained since 2025 with <strong style="color:var(--text);">zero marketing spend</strong>. People paid, stayed, kept using it. That is the retention signal worth scaling.</p>
+                        <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;margin-top:10px;" data-i18n="esp.signal">51 real people and families used EspaLuz by late November 2026 — a production count, with test accounts removed, and <strong style="color:var(--text);">zero marketing spend</strong>. Subscriptions run through PayPal; turning the first conversation into a subscription is the current focus.</p>
                         <div class="flex-wrap mt-m">
                             <a href="https://wa.me/50766623757" class="btn btn-primary" target="_blank">Try on WhatsApp</a>
                             <a href="https://t.me/EspaLuzFamily_bot" class="btn" target="_blank">Try on Telegram</a>
@@ -965,8 +972,8 @@
                         <div class="spot-sub">Autonomous scrape → score → route → apply → follow-up — 218 ATS endpoints monitored</div>
                     </div>
                     <div class="badges">
-                        <span class="pill pill-wip"><span class="pill-dot"></span>DELIVERY VERIFYING</span>
-                        <span class="pill pill-early"><span class="pill-dot"></span>550 TESTS</span>
+                        <span class="pill pill-live"><span class="pill-dot"></span>LIVE · HOURLY SCANS</span>
+                        <span class="pill pill-early"><span class="pill-dot"></span>1,900+ DAILY CHECKS</span>
                     </div>
                 </div>
 
@@ -1028,17 +1035,17 @@
                     </div>
                     <div class="tile" style="border-color:var(--border-cyan);">
                         <div class="tag-mono">04 / CONCIERGE</div>
-                        <h3 class="mt-s">Inbound → Fable 5 draft → send</h3>
-                        <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;">HubSpot chat + portfolio form → Telegram → Claude Fable 5 drafts the reply → Resend. A dedicated watchdog re-drafts through the 5-provider chain if the primary dies, so one vendor outage does not kill the inbox.</p>
+                        <h3 class="mt-s">Inbound → Claude draft → send</h3>
+                        <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;">HubSpot chat + portfolio form → Telegram → Claude drafts the reply → Resend. A dedicated watchdog re-drafts through the 5-provider chain if the primary dies, so one vendor outage does not kill the inbox.</p>
                     </div>
                     <div class="tile" style="border-color:var(--border-cyan);">
                         <div class="tag-mono">05 / HUBSPOT AUTOPILOT</div>
                         <h3 class="mt-s">Leads found, staged, followed up</h3>
                         <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;">Prospects discovered automatically (SERP + hiring boards + product launches, Bright Data enrichment) land in HubSpot with a tested WhatsApp link and a one-click email. A send moves the deal to Sent and creates a follow-up task; Resend webhooks mark delivered / opened on the deal — true delivery data, not assumptions.</p>
                     </div>
-                    <div class="tile" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(0,229,255,0.05),rgba(168,85,247,0.05));">
+                    <div class="tile" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(242,192,99,0.05),rgba(168,85,247,0.05));">
                         <div class="tag-mono">06 / WIKI</div>
-                        <h3 class="mt-s">AI Ops Wiki · 21 incidents</h3>
+                        <h3 class="mt-s">AI Ops Wiki · 33 incidents</h3>
                         <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;">Named failure modes from production — including <span class="mono">the prompt is a source</span>. Live at <a href="https://aideazz.xyz/ai-ops-wiki.html" class="link">/ai-ops-wiki.html</a>.</p>
                     </div>
                 </div>
@@ -1067,7 +1074,7 @@
                 </div>
 
                 <div class="bento bento-3">
-                    <div class="tile" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(0,229,255,0.06),rgba(168,85,247,0.06));">
+                    <div class="tile" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(242,192,99,0.06),rgba(168,85,247,0.06));">
                         <div class="tag-mono" data-i18n="s8b.t1.tag">01 / AI VISIBILITY AUDIT API</div>
                         <h3 class="mt-s" data-i18n="s8b.t1.h">Is your site quotable by AI?</h3>
                         <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;" data-i18n="s8b.t1.p">Public REST API. <span class="mono" style="color:var(--cyan);">34</span> automated checks in four weighted categories — AI crawler access 25%, structured data (GEO) 25%, answer-readiness (AEO) 30%, technical foundation 20% — returning a 0–100 score, a grade and a prioritised fix list.</p>
@@ -1085,7 +1092,7 @@
                     <div class="tile" style="border-color:var(--border-cyan);">
                         <div class="tag-mono" data-i18n="s8b.t4.tag">04 / PODCAST</div>
                         <h3 class="mt-s" data-i18n="s8b.t4.h">Building in Public On The Go</h3>
-                        <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;" data-i18n="s8b.t4.p">AI podcast by Elena Revicheva — <span class="mono" style="color:var(--cyan);">11</span> episodes live, with an RSS feed. Listen at <a href="https://podcast.aideazz.xyz" class="link" target="_blank" rel="noopener">podcast.aideazz.xyz</a>.</p>
+                        <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;" data-i18n="s8b.t4.p">AI podcast by Elena Revicheva — <span class="mono" style="color:var(--cyan);">13</span> episodes live, with an RSS feed. Listen at <a href="https://podcast.aideazz.xyz" class="link" target="_blank" rel="noopener">podcast.aideazz.xyz</a>.</p>
                     </div>
                     <div class="tile" style="border-color:var(--border-cyan);">
                         <div class="tag-mono" data-i18n="s8b.t5.tag">05 / BLOG</div>
@@ -1094,11 +1101,11 @@
                     </div>
                     <div class="tile" style="border-color:var(--border-cyan);">
                         <div class="tag-mono" data-i18n="s8b.t6.tag">06 / AI OPS WIKI</div>
-                        <h3 class="mt-s" data-i18n="s8b.t6.h">21 incidents · 18 failure modes</h3>
+                        <h3 class="mt-s" data-i18n="s8b.t6.h">33 incidents · 27 named concepts</h3>
                         <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;" data-i18n="s8b.t6.p">Real production incidents, each with its named failure pattern, written from verified records — never re-told by a model. <a href="https://aideazz.xyz/ai-ops-wiki.html" class="link">/ai-ops-wiki.html</a></p>
                     </div>
                 </div>
-                <p class="mt-s" style="font-size:0.8rem;color:var(--muted);line-height:1.55;" data-i18n="s8b.flow"><span class="mono" style="color:var(--cyan);">HOW THEY CONNECT —</span> build sessions become wiki incidents → the wiki publishes to the blog and Dev.to → all 11 podcast episodes link back to their blog posts → blog and wiki are listed for AI crawlers in llms.txt, the sitemap and a dated GEO manifest → a weekly probe checks whether AI answer engines actually cite them.</p>
+                <p class="mt-s" style="font-size:0.8rem;color:var(--muted);line-height:1.55;" data-i18n="s8b.flow"><span class="mono" style="color:var(--cyan);">HOW THEY CONNECT —</span> build sessions become wiki incidents → the wiki publishes to the blog and Dev.to → the podcast episodes link back to their blog posts → blog and wiki are listed for AI crawlers in llms.txt, the sitemap and a dated GEO manifest → a weekly probe checks whether AI answer engines actually cite them.</p>
             </div>
         </div>
     </div>
@@ -1117,7 +1124,7 @@
                     </div>
                     <div class="badges">
                         <span class="pill pill-live"><span class="pill-dot"></span>LIVE</span>
-                        <span class="pill pill-early"><span class="pill-dot"></span><span data-i18n="s8c.pill">SELF-AUDITED 19 SEP</span></span>
+                        <span class="pill pill-early"><span class="pill-dot"></span><span data-i18n="s8c.pill">SELF-AUDITED 27 DEC</span></span>
                     </div>
                 </div>
 
@@ -1130,17 +1137,17 @@
                     <div class="tile" style="border-color:var(--border-cyan);">
                         <div class="tag-mono" data-i18n="s8c.t2.tag">02 / AEO — ANSWER-READY CONTENT</div>
                         <h3 class="mt-s" data-i18n="s8c.t2.h">Content shaped as answers</h3>
-                        <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;" data-i18n="s8c.t2.p">150+ grounded blog posts (EN/ES), 21 wiki incidents with named failure modes, 11 podcast episodes linked to their posts, FAQ markup on the ops runbook — every figure traceable to a source.</p>
+                        <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;" data-i18n="s8c.t2.p">150+ grounded blog posts (EN/ES), 33 wiki incidents with named failure modes, 13 podcast episodes, FAQ markup on the ops runbook — every figure traceable to a source.</p>
                     </div>
                     <div class="tile" style="border-color:var(--border-cyan);">
                         <div class="tag-mono" data-i18n="s8c.t3.tag">03 / TECH SEO — CRAWLABLE BY DESIGN</div>
                         <h3 class="mt-s" data-i18n="s8c.t3.h">Nothing hides from the crawlers</h3>
                         <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;" data-i18n="s8c.t3.p">robots.txt explicitly allows AI crawlers (GPTBot, ClaudeBot, PerplexityBot and more); a 173-URL sitemap plus the podcast sitemap; static pages served from an IPFS edge.</p>
                     </div>
-                    <div class="tile" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(0,229,255,0.06),rgba(168,85,247,0.06));">
-                        <div class="tag-mono" data-i18n="s8c.t4.tag">04 / SELF-AUDIT · 19 SEP 2026</div>
+                    <div class="tile" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(242,192,99,0.06),rgba(168,85,247,0.06));">
+                        <div class="tag-mono" data-i18n="s8c.t4.tag">04 / SELF-AUDIT · 27 DEC 2026</div>
                         <h3 class="mt-s" data-i18n="s8c.t4.h">The API, run on my own products</h3>
-                        <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;" data-i18n="s8c.t4.p">aideazz.xyz <span class="mono" style="color:var(--cyan);">100 A+</span> · podcast <span class="mono" style="color:var(--cyan);">100 A+</span> · ops runbook <span class="mono" style="color:var(--cyan);">100 A+</span> · /api <span class="mono" style="color:var(--cyan);">98 A+</span> · wiki <span class="mono" style="color:var(--cyan);">93 A+</span> · atuona.xyz <span class="mono">69 C</span> — 0 of 6 AI crawlers allowed: the audit's own finding, fix queued.</p>
+                        <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;" data-i18n="s8c.t4.p">aideazz.xyz <span class="mono" style="color:var(--cyan);">100 A+</span> · podcast <span class="mono" style="color:var(--cyan);">100 A+</span> · ops runbook <span class="mono" style="color:var(--cyan);">100 A+</span> · /api <span class="mono" style="color:var(--cyan);">98 A+</span> · wiki <span class="mono" style="color:var(--cyan);">93 A+</span> · atuona.xyz <span class="mono" style="color:var(--cyan);">93 A+</span> — up from 69 C in September.</p>
                     </div>
                     <div class="tile" style="border-color:var(--border-cyan);">
                         <div class="tag-mono" data-i18n="s8c.t5.tag">05 / DISTRIBUTION</div>
@@ -1188,11 +1195,11 @@
                 <div class="tile tile-glow">
                     <div class="tag-mono">INBOUND + DEDUP</div>
                     <h3 class="mt-s" data-i18n="aug.c4.t">Concierge chain · duplicate guard</h3>
-                    <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;" data-i18n="aug.c4.b">Portfolio form and HubSpot chat draft via Claude Fable 5, with a watchdog that re-drafts through a 5-provider chain if the primary dies. Near-duplicate blog posts are blocked by token overlap, not slug equality. Old copies get a canonical tag — never a delete.</p>
+                    <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;" data-i18n="aug.c4.b">Portfolio form and HubSpot chat draft via Claude, with a watchdog that re-drafts through a 5-provider chain if the primary dies. Near-duplicate blog posts are blocked by token overlap, not slug equality. Old copies get a canonical tag — never a delete.</p>
                 </div>
             </div>
 
-            <div class="honest mt-m"><span>still live from May:</span> Bright Data Web Unlocker + SERP + Scraping Browser behind an autonomous Claude loop (<span class="mono" style="color:var(--cyan);">/research_company</span>, <span class="mono" style="color:var(--cyan);">/research_employer</span>, <span class="mono" style="color:var(--cyan);">/research_competitor</span>). Hackathon proof, not the newest chapter. VibeJob Hunter eval harness (131 tests, 4 layers, $0.03/run) is still the scoring spine — delivery remains VERIFYING.</div>
+            <div class="honest mt-m"><span>still live from May:</span> Bright Data Web Unlocker + SERP + Scraping Browser behind an autonomous Claude loop (<span class="mono" style="color:var(--cyan);">/research_company</span>, <span class="mono" style="color:var(--cyan);">/research_employer</span>, <span class="mono" style="color:var(--cyan);">/research_competitor</span>). Hackathon proof, not the newest chapter. VibeJob Hunter eval harness (now 1,900+ checks every morning, 4 layers) is still the scoring spine.</div>
         </div>
     </div>
 
@@ -1200,14 +1207,14 @@
     <div class="slide" data-slide>
         <div class="shell">
             <div class="strip"><span class="accent">10</span><span class="sep">//</span><span data-i18n="meth.label">METHODOLOGY</span></div>
-            <h2 data-i18n="meth.title">One developer shipping<br><span class="grad">what most teams can't.</span></h2>
+            <h2 data-i18n="meth.title">Me and my AI agents,<br><span class="grad">shipping what most teams can't.</span></h2>
             <p class="lead" data-i18n="meth.lead">Claude Code and Cursor are the actual development environment — not a shortcut, not training wheels. The permanent workflow.</p>
 
             <div class="bento bento-2 mt-m">
                 <div class="tile tile-glow">
                     <div class="tag-mono">VELOCITY</div>
                     <h3 class="mt-s" data-i18n="meth.c1.t">Idea → deployed agent in days</h3>
-                    <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;" data-i18n="meth.c1.b">Every agent was scoped, built, and shipped to production by one person. 9 systems + AILA blueprint since Jan 2025 is the proof.</p>
+                    <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;" data-i18n="meth.c1.b">I scoped every agent and directed my AI coding agents to build and ship it to production. 8 live agents + the AILA blueprint since January 2025 are the proof.</p>
                 </div>
                 <div class="tile tile-glow">
                     <div class="tag-mono">OWNERSHIP</div>
@@ -1226,7 +1233,7 @@
                 </div>
             </div>
 
-            <div class="honest"><span>2026 reality:</span> This is what a founding AI hire looks like. Not someone who codes from scratch without assistance — someone who leverages AI tools to out-execute teams.</div>
+            <div class="honest"><span>2026 reality:</span> This is what an AI implementation lead looks like. Not someone who codes from scratch without assistance — someone who leverages AI tools to out-execute teams.</div>
         </div>
     </div>
 
@@ -1238,23 +1245,23 @@
 
             <div class="bento bento-4 mt-m">
                 <div class="tile tile-glow">
-                    <div class="stat-big" data-count-to="20" data-count-prefix="<">&lt;20</div>
-                    <div class="stat-sub" data-i18n="trac.s1">EspaLuz paying subs — retained since 2025, zero marketing</div>
+                    <div class="stat-big" data-count-to="51">51</div>
+                    <div class="stat-sub" data-i18n="trac.s1">Real people who used EspaLuz — production count, 29 Nov 2026</div>
                 </div>
                 <div class="tile tile-glow">
-                    <div class="stat-big" data-count-to="550">550</div>
-                    <div class="stat-sub" data-i18n="trac.s2">Tests in VJH eval harness — 4 layers, $0.03/run</div>
+                    <div class="stat-big" data-count-to="1900" data-count-suffix="+">1900+</div>
+                    <div class="stat-sub" data-i18n="trac.s2">Eval checks every morning in the VJH harness — 4 layers</div>
                 </div>
                 <div class="tile tile-glow">
-                    <div class="stat-big" data-count-to="1581">1581</div>
+                    <div class="stat-big" data-count-to="4212">4212</div>
                     <div class="stat-sub" data-i18n="trac.s3">Commits on the ops-brain repo (AIPA_AITCF) — built in the open, verifiable on GitHub</div>
                 </div>
                 <div class="tile tile-glow">
-                    <div class="stat-big" data-count-to="21">21</div>
-                    <div class="stat-sub" data-i18n="trac.s4">AI Ops Wiki incidents — 18 named production failure modes, live</div>
+                    <div class="stat-big" data-count-to="33">33</div>
+                    <div class="stat-sub" data-i18n="trac.s4">AI Ops Wiki incidents — 27 named production failure modes, live</div>
                 </div>
                 <div class="tile tile-glow">
-                    <div class="stat-big" data-count-to="6">6</div>
+                    <div class="stat-big" data-count-to="11">11</div>
                     <div class="stat-sub" data-i18n="trac.s5">Films live in Atuona's AI film studio — automated edit, mix, −16 LUFS master</div>
                 </div>
                 <div class="tile tile-glow">
@@ -1266,12 +1273,12 @@
                     <div class="stat-sub" data-i18n="trac.s7">Lines of original code — read from the running systems, 24 Aug 2026</div>
                 </div>
                 <div class="tile tile-glow">
-                    <div class="stat-big" data-count-to="21">21</div>
-                    <div class="stat-sub" data-i18n="trac.s8">Spanish-speaking countries EspaLuz reaches</div>
+                    <div class="stat-big" data-count-to="3">3</div>
+                    <div class="stat-sub" data-i18n="trac.s8">Channels EspaLuz runs on — web, WhatsApp, Telegram</div>
                 </div>
             </div>
 
-            <div class="honest"><span>honest note:</span> Revenue is effectively zero at scale. VibeJob Hunter delivery verification is the current open problem. These are the real numbers — the story is strong enough without inflation. Every figure is traceable: <a href="https://webhook.aideazz.xyz/doc/nine-systems" class="link" target="_blank" rel="noopener">nine systems and why they exist</a> — the provenance dossier, read from production.</div>
+            <div class="honest"><span>honest note:</span> The products were built first for my own needs; paid client work started in November 2026, and the focus now is the next client and the right role. These are the real numbers — the story is strong enough without inflation. Every figure is traceable: <a href="https://webhook.aideazz.xyz/doc/nine-systems" class="link" target="_blank" rel="noopener">nine systems and why they exist</a> — the provenance dossier, read from production.</div>
         </div>
     </div>
 
@@ -1288,7 +1295,7 @@
                 </div>
                 <div class="tl-row">
                     <div class="tl-yr">2022</div>
-                    <div class="tl-txt" data-i18n="fnd.r2"><strong>Relocated to Panama City</strong> as a single mother with a one-year-old. No local network, no Spanish, no income. Rebuilt from zero.</div>
+                    <div class="tl-txt" data-i18n="fnd.r2"><strong>Relocated to Panama City</strong> with my family. No local network, no Spanish, no income — and as a foreigner, no right to practise law. Rebuilt from zero.</div>
                 </div>
                 <div class="tl-row">
                     <div class="tl-yr">Jan 2025</div>
@@ -1296,7 +1303,7 @@
                 </div>
                 <div class="tl-row">
                     <div class="tl-yr">May 2026</div>
-                    <div class="tl-txt" data-i18n="fnd.r4"><strong>9 production AI agents</strong> + AILA architecture blueprint. Solo. Under $15,000. TypeScript, Python, SQL. Bright Data Web Data UNLOCKED loop shipped on the live VM.</div>
+                    <div class="tl-txt" data-i18n="fnd.r4"><strong>9 production AI agents</strong> + AILA architecture blueprint. TypeScript, Python, SQL. Bright Data Web Data UNLOCKED loop shipped on the live VM.</div>
                 </div>
                 <div class="tl-row">
                     <div class="tl-yr">Aug 2026</div>
@@ -1354,12 +1361,14 @@
             <h2>Strategic memberships.<br><span class="grad">Organic channels.</span></h2>
 
             <div class="bento bento-2 mt-m">
+                <!-- 27 Dec 2026 (Elena): ISD card hidden, no longer collaborating; kept here
                 <div class="tile tile-glow">
                     <div class="tag-mono">ECOSYSTEM · PANAMA</div>
                     <h3 class="mt-s">Innovation Smart District (ISD)</h3>
-                    <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;">Local credibility. Access to Panama government and business leaders. Regional ecosystem support.</p>
+                    <p style="font-size:0.88rem;color:var(- -muted);line-height:1.6;">Local credibility. Access to Panama government and business leaders. Regional ecosystem support.</p>
                     <div class="flex-wrap mt-s"><a href="https://www.isdistrict.com/" class="btn" target="_blank">Visit ISD</a></div>
                 </div>
+                -->
                 <div class="tile tile-glow">
                     <div class="tag-mono">ECOSYSTEM · GLOBAL</div>
                     <h3 class="mt-s">Decentralized AI Agent Alliance (DAIAA)</h3>
@@ -1405,19 +1414,19 @@
             <p class="lead" data-i18n="ask.lead">The work is real. The systems are live. The honest goal is stable income — joining a worthy team first, investment second.</p>
 
             <div class="bento bento-2 mt-m">
-                <div class="tile tile-glow" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(0,229,255,0.06),rgba(0,229,255,0.02));">
-                    <div class="tag-mono" style="color:#00e5ff;">● PRIMARY · FOUNDING AI HIRE</div>
+                <div class="tile tile-glow" style="border-color:var(--border-cyan);background:linear-gradient(135deg,rgba(242,192,99,0.06),rgba(242,192,99,0.02));">
+                    <div class="tag-mono" style="color:#f2c063;">● PRIMARY · AI LEAD ROLES · CLIENT PROJECTS</div>
                     <h3 class="mt-s" data-i18n="ask.a.t">Join the right team</h3>
-                    <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;" data-i18n="ask.a.b">Full-time remote, founding / senior AI or applied-AI engineer — or AI Product Manager, AI Solutions Architect, AI Systems Consultant, fractional Chief AI Officer. $3.5K–$5K+/mo USD. LATAM-friendly hours. Someone who can design, build, and ship AI systems end-to-end — board-level operator + production builder. Rare combination, fully verifiable above.</p>
+                    <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;" data-i18n="ask.a.b">Remote, full-time or part-time: Applied AI &amp; Implementation Lead, AI Solutions Architect, AI Automation Lead, AI Operations Lead, AI Product Lead — or a fractional Chief AI Officer. Client projects welcome. $3.5K–$5K+/mo USD. LATAM-friendly hours. Someone who can design, build, and ship AI systems end-to-end — board-level operator + production builder. Rare combination, fully verifiable above.</p>
                 </div>
                 <div class="tile tile-glow" style="border-color:rgba(168,85,247,0.35);">
                     <div class="tag-mono" style="color:#c084fc;">● SECONDARY · ACCELERATOR / INVESTMENT</div>
-                    <h3 class="mt-s" data-i18n="ask.b.t">Fund the ecosystem</h3>
-                    <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;" data-i18n="ask.b.b">Fix EspaLuz payment tracking. Verify VibeJob Hunter delivery. Hire one engineer. Extend infra runway before Oracle credit grant expires. Small marketing budget to test retention at scale.</p>
+                    <h3 class="mt-s" data-i18n="ask.b.t">Accelerator or aligned investment</h3>
+                    <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;" data-i18n="ask.b.b">Grow EspaLuz with families across Latin America, extend the infrastructure runway, and test retention with a small marketing budget.</p>
                 </div>
             </div>
 
-            <div class="tile mt-m" style="background:linear-gradient(135deg,rgba(0,229,255,0.04),rgba(168,85,247,0.04));">
+            <div class="tile mt-m" style="background:linear-gradient(135deg,rgba(242,192,99,0.04),rgba(168,85,247,0.04));">
                 <div class="tag-mono">DIRECT CONTACT · ELENA REVICHEVA</div>
                 <div class="bento bento-3 mt-m" style="gap:10px;">
                     <div>
@@ -1436,8 +1445,8 @@
                 <div class="flex-wrap mt-m">
                     <a href="https://aideazz.xyz/portfolio" class="btn btn-primary" target="_blank" data-i18n="ask.btn.portfolio">Portfolio →</a>
                     <a href="https://aideazz.xyz/ai-ops-wiki.html" class="btn" target="_blank">AI Ops Wiki</a>
-                    <a href="/sop-ai-ops.html" class="btn" target="_blank" style="border-color:rgba(0,229,255,0.35);color:#00e5ff;">AI Operations SOP</a>
-                    <a href="https://webhook.aideazz.xyz/doc/nine-systems" class="btn" target="_blank" rel="noopener">Nine-systems dossier</a>
+                    <a href="/sop-ai-ops.html" class="btn" target="_blank" style="border-color:rgba(242,192,99,0.35);color:#f2c063;">AI Operations SOP</a>
+                    <a href="https://webhook.aideazz.xyz/doc/nine-systems" class="btn" target="_blank" rel="noopener">Systems dossier</a>
                     <a href="https://aideazz.xyz/atlas" class="btn" target="_blank" rel="noopener">Atlas radar</a>
                     <a href="https://aideazz.xyz/api" class="btn" target="_blank">Free AI Visibility Audit</a>
                     <a href="https://aideazz.xyz/blog" class="btn" target="_blank">Blog</a>
@@ -1470,19 +1479,19 @@
         's8c.title': 'Hecho para ser <span class="serif">leído y citado</span><br><span class="grad">por los motores de respuesta de IA.</span>',
         's8c.name': 'API de Auditoría de Visibilidad en IA — el producto y el instrumento',
         's8c.sub': 'La vendo, y la aplico a cada superficie propia. 34 verificaciones en cuatro categorías ponderadas, más un veredicto por cada uno de seis rastreadores de IA.',
-        's8c.pill': 'AUTOAUDITADO 19 SEP',
+        's8c.pill': 'AUTOAUDITADO 27 DIC',
         's8c.t1.tag': '01 / GEO — IDENTIDAD LEGIBLE POR MÁQUINAS',
         's8c.t1.h': 'Datos que un modelo puede citar',
         's8c.t1.p': 'JSON-LD para la organización, la persona, el sitio, preguntas frecuentes y listas; <span class="mono">llms.txt</span> y su espejo <span class="mono">.well-known</span>; un <span class="mono">geo-manifest</span> fechado que nombra la API, el blog, el wiki y el podcast.',
         's8c.t2.tag': '02 / AEO — CONTENIDO LISTO PARA RESPONDER',
         's8c.t2.h': 'Contenido con forma de respuesta',
-        's8c.t2.p': 'Más de 150 artículos fundamentados (EN/ES), 21 incidentes del wiki con modos de falla nombrados, 11 episodios de podcast enlazados a su artículo, marcado FAQ en el runbook de operaciones — cada cifra con fuente verificable.',
+        's8c.t2.p': 'Más de 150 artículos fundamentados (EN/ES), 33 incidentes del wiki con modos de falla nombrados, 13 episodios de podcast, marcado FAQ en el runbook de operaciones — cada cifra con fuente verificable.',
         's8c.t3.tag': '03 / SEO TÉCNICO — RASTREABLE POR DISEÑO',
         's8c.t3.h': 'Nada se oculta a los rastreadores',
         's8c.t3.p': 'robots.txt permite explícitamente los rastreadores de IA (GPTBot, ClaudeBot, PerplexityBot y más); un sitemap de 173 URLs más el del podcast; páginas estáticas servidas desde un edge IPFS.',
-        's8c.t4.tag': '04 / AUTOAUDITORÍA · 19 SEP 2026',
+        's8c.t4.tag': '04 / AUTOAUDITORÍA · 27 DIC 2026',
         's8c.t4.h': 'La API, aplicada a mis propios productos',
-        's8c.t4.p': 'aideazz.xyz <span class="mono" style="color:var(--cyan);">100 A+</span> · podcast <span class="mono" style="color:var(--cyan);">100 A+</span> · runbook <span class="mono" style="color:var(--cyan);">100 A+</span> · /api <span class="mono" style="color:var(--cyan);">98 A+</span> · wiki <span class="mono" style="color:var(--cyan);">93 A+</span> · atuona.xyz <span class="mono">69 C</span> — 0 de 6 rastreadores de IA permitidos: hallazgo de la propia auditoría, arreglo en cola.',
+        's8c.t4.p': 'aideazz.xyz <span class="mono" style="color:var(--cyan);">100 A+</span> · podcast <span class="mono" style="color:var(--cyan);">100 A+</span> · runbook <span class="mono" style="color:var(--cyan);">100 A+</span> · /api <span class="mono" style="color:var(--cyan);">98 A+</span> · wiki <span class="mono" style="color:var(--cyan);">93 A+</span> · atuona.xyz <span class="mono" style="color:var(--cyan);">93 A+</span> — antes 69 C en septiembre.',
         's8c.t5.tag': '05 / DISTRIBUCIÓN',
         's8c.t5.h': 'Una historia, todos los canales',
         's8c.t5.p': 'LinkedIn, Instagram y YouTube vía Buffer y Make.com — incluida una rotación diaria del propio film de la API — y X vía Algom Alpha con la API de X.',
@@ -1495,7 +1504,7 @@
         'fnd.r6': '<strong>Visibilidad en IA, medida:</strong> las superficies del laboratorio auditadas con su propia API — aideazz.xyz, el podcast y el runbook de operaciones con 100/A+, el wiki 93; la API y el podcast ahora figuran en llms.txt y el geo-manifest; el publicador nocturno del wiki se desbloqueó y ahora avisa si falla.',
         'hero.pillApi': '● API DE AUDITORÍA DE VISIBILIDAD EN IA · EN VIVO · GRATIS',
         'hero.btnApi': 'API de Auditoría de Visibilidad',
-        's8b.flow': '<span class="mono" style="color:var(--cyan);">CÓMO SE CONECTAN —</span> las sesiones de desarrollo se convierten en incidentes del wiki → el wiki publica en el blog y en Dev.to → los 11 episodios del podcast enlazan a su artículo del blog → el blog y el wiki figuran para los rastreadores de IA en llms.txt, el sitemap y un manifiesto GEO fechado → una sonda semanal verifica si los motores de respuesta de IA realmente los citan.',
+        's8b.flow': '<span class="mono" style="color:var(--cyan);">CÓMO SE CONECTAN —</span> las sesiones de desarrollo se convierten en incidentes del wiki → el wiki publica en el blog y en Dev.to → los episodios del podcast enlazan a su artículo del blog → el blog y el wiki figuran para los rastreadores de IA en llms.txt, el sitemap y un manifiesto GEO fechado → una sonda semanal verifica si los motores de respuesta de IA realmente los citan.',
         's8b.strip': 'SUPERFICIES PÚBLICAS',
         's8b.title': 'Productos que cualquiera puede usar <span class="serif">— hoy,</span><br><span class="grad">no una hoja de ruta.</span>',
         's8b.name': 'API de Auditoría de Visibilidad en IA · Podcast · Blog · Wiki',
@@ -1512,19 +1521,19 @@
         's8b.t3.p': 'Verificación instantánea en <a href="https://aideazz.xyz/api" class="link" target="_blank" rel="noopener">aideazz.xyz/api</a>, o llámela con la llave de demostración pública. La API es también la oferta de entrada para consultoría AEO/GEO.',
         's8b.t4.tag': '04 / PODCAST',
         's8b.t4.h': 'Building in Public On The Go',
-        's8b.t4.p': 'Podcast de IA de Elena Revicheva — <span class="mono" style="color:var(--cyan);">11</span> episodios en vivo, con feed RSS. Escúchelo en <a href="https://podcast.aideazz.xyz" class="link" target="_blank" rel="noopener">podcast.aideazz.xyz</a>.',
+        's8b.t4.p': 'Podcast de IA de Elena Revicheva — <span class="mono" style="color:var(--cyan);">13</span> episodios en vivo, con feed RSS. Escúchelo en <a href="https://podcast.aideazz.xyz" class="link" target="_blank" rel="noopener">podcast.aideazz.xyz</a>.',
         's8b.t5.tag': '05 / BLOG',
         's8b.t5.h': 'Más de 150 artículos, fundamentados a diario',
         's8b.t5.p': 'En inglés y español en <a href="https://aideazz.xyz/blog" class="link" target="_blank" rel="noopener">aideazz.xyz/blog</a>, con copia en Dev.to. Un artículo que cita una cifra sin fuente verificable no se publica.',
         's8b.t6.tag': '06 / AI OPS WIKI',
-        's8b.t6.h': '21 incidentes · 18 modos de falla',
+        's8b.t6.h': '33 incidentes · 27 conceptos nombrados',
         's8b.t6.p': 'Incidentes reales de producción, cada uno con su patrón de falla con nombre, redactados desde registros verificados — nunca reescritos por un modelo. <a href="https://aideazz.xyz/ai-ops-wiki.html" class="link">/ai-ops-wiki.html</a>',
         'hero.title': 'Agentes de IA adaptativos <span class="serif">que te ayudan a</span><br><span class="grad">prosperar en el camino.</span>',
-        'hero.lead': '9 agentes autónomos en producción + blueprint AILA. Una desarrolladora desde ene 2025. Menos de $15,000. El stack sigue entregando — gates, wiki, outreach, concierge — sobre la misma infraestructura compartida.',
+        'hero.lead': '8 agentes de IA en producción + blueprint AILA, construidos desde enero de 2025 por mí y mi equipo de agentes de IA. El stack sigue entregando — gates, wiki, outreach, concierge — sobre la misma infraestructura compartida.',
         'hero.stat1': 'Agentes en producción',
-        'hero.stat2': 'Tiempo de construcción — una operadora, un servidor',
-        'hero.stat3': 'Capital total invertido',
-        'hero.stat4': 'Costo mensual infra',
+        'hero.stat2': 'Tiempo de construcción — mis agentes de IA y yo, un servidor',
+        'hero.stat3': 'Pruebas de evaluación cada mañana',
+        'hero.stat4': 'Costo mensual infra — tier gratuito + crédito de Oracle',
         'hero.btn2': 'Portafolio →',
         'hero.btn3': 'Probar EspaLuz Insignia',
         'prob.label': 'EL PROBLEMA',
@@ -1539,23 +1548,23 @@
         'sol.label': 'LA SOLUCIÓN',
         'sol.title': 'Un ecosistema de agentes <span class="serif">autónomos</span>,<br>cada uno dueño de un <span class="grad">problema real</span> de punta a punta.',
         'sol.lead': 'No es una plataforma. No es un wrapper. Cada agente es un sistema de producción: raspando, calificando, decidiendo, actuando, notificando — 24/7. WhatsApp lo envía una humana. Blog, wiki, email e investigación están gated y registrados.',
-        'sol.c1.t': 'Una VM. Una base de datos. 9 agentes + blueprint.',
+        'sol.c1.t': 'Una VM. Una base de datos. 8 agentes + blueprint.',
         'sol.c1.b': 'Todos los agentes comparten una VM Oracle Cloud y una Oracle Autonomous Database. Un watchdog sondea el health check de cada producto y reinicia lo que muere — las fallas llegan a Telegram, nunca en silencio. ~$0/mes en créditos gratuitos de Oracle.',
         'sol.c2.t': 'Consciente del costo por diseño',
         'sol.c2.b': 'Cadena de respaldo de cinco proveedores — Claude, OpenAI, Gemini, Grok, Groq — ordenada por tarea: las rutas de calidad lideran con el modelo más fuerte, la clasificación con el más barato que pase el listón. Los retiros de proveedor son un cambio de config de una línea.',
         'sol.c3.t': 'Interfaces de voz en cada agente',
         'sol.c3.b': 'Transcripción Groq Whisper. Accesible vía WhatsApp y Telegram — sin instalación de app. Latencia sub-2s en EspaLuz.',
         'sol.c4.t': 'Arnés de evaluación grado producción',
-        'sol.c4.b': '550 tests, 4 capas VJH ($0.03/run). Gate de grounding del blog diario: fail-closed en cifras sin fuente, fail-open en cadencia. Modos de falla nombrados en el AI Ops Wiki (21 incidentes, 18 modos de falla; capítulos).',
+        'sol.c4.b': 'Arnés de evaluación VJH de 4 capas, más de 1.900 pruebas cada mañana. Gate de grounding del blog diario: fail-closed en cifras sin fuente, fail-open en cadencia. Modos de falla nombrados en el AI Ops Wiki (33 incidentes, 27 conceptos nombrados).',
         'ag.label': 'LO QUE ESTÁ EN VIVO',
-        'ag.title': '9 agentes en producción. <span class="grad">1 blueprint.</span>',
+        'ag.title': '8 agentes en producción. <span class="grad">1 blueprint.</span>',
         'ag.lead': 'Cada agente corre 24/7 en Oracle Cloud, coordinando a través de tablas compartidas. Verificable vía <span class="mono" style="color:var(--cyan);">pm2 list</span> + <span class="mono" style="color:var(--cyan);">systemctl is-active</span>. Usuarios reales. Despliegues reales. AILA es el blueprint de la capa siguiente, aún no desplegado.',
         'ag.th1': 'Agente', 'ag.th2': 'Función', 'ag.th3': 'Plataforma', 'ag.th4': 'Estado',
         'meth.label': 'METODOLOGÍA',
-        'meth.title': 'Una desarrolladora entregando<br><span class="grad">lo que la mayoría no puede.</span>',
+        'meth.title': 'Mis agentes de IA y yo,<br><span class="grad">entregando lo que la mayoría no puede.</span>',
         'meth.lead': 'Claude Code y Cursor son el entorno de desarrollo real — no un atajo, no ruedas de entrenamiento. El flujo de trabajo permanente.',
         'meth.c1.t': 'Idea → agente desplegado en días',
-        'meth.c1.b': 'Cada agente fue alcance, construido y desplegado a producción por una sola persona. 9 sistemas + blueprint AILA desde ene 2025 es la prueba.',
+        'meth.c1.b': 'Definí el alcance de cada agente y dirigí a mis agentes de código IA para construirlo y llevarlo a producción. 8 agentes en vivo + el blueprint AILA desde enero de 2025 son la prueba.',
         'meth.c2.t': 'Control arquitectónico total',
         'meth.c2.b': 'Sin cajas negras. Sin comprensión delegada. Cada línea revisada, cada trade-off deliberado.',
         'meth.c3.t': 'Iterando con usuarios reales',
@@ -1564,33 +1573,33 @@
         'meth.c4.b': 'Enrutamiento multi-modelo. APIs de tier gratuito donde la calidad lo permite. ~$0/mes de operación durante créditos.',
         'trac.label': 'TRACCIÓN — HONESTA',
         'trac.title': 'Los números <span class="serif">tal como son.</span>',
-        'trac.s1': 'Suscriptores pagos EspaLuz — retenidos desde 2025, cero marketing',
-        'trac.s2': 'Tests en arnés VJH — 4 capas, $0.03/run',
+        'trac.s1': 'Personas reales que usaron EspaLuz — conteo de producción, 29 nov 2026',
+        'trac.s2': 'Pruebas de evaluación cada mañana en el arnés VJH — 4 capas',
         'trac.s3': 'Commits en el repo del cerebro de operaciones (AIPA_AITCF) — construido en abierto, verificable en GitHub',
-        'trac.s4': 'Incidentes del AI Ops Wiki — 18 modos de falla de producción con nombre, en vivo',
+        'trac.s4': 'Incidentes del AI Ops Wiki — 27 modos de falla de producción con nombre, en vivo',
         'trac.s5': 'Películas en el AI film studio de Atuona — edición y mezcla automatizadas, máster −16 LUFS',
         'trac.s6': 'Roles descubiertos por VibeJob Hunter — 11 fuentes, humano en el último clic',
         'trac.s7': 'Líneas de código original — leídas de los sistemas en producción, 24 ago 2026',
-        'trac.s8': 'Países hispanohablantes que alcanza EspaLuz',
+        'trac.s8': 'Canales en los que funciona EspaLuz — web, WhatsApp, Telegram',
         'fnd.label': 'LA FUNDADORA',
         'fnd.title': 'Elena Revicheva<br><span class="serif">ejecutiva que</span> <span class="grad">entrega.</span>',
         'fnd.r1': '<strong>Chief Legal Officer → Deputy CEO de Gobernanza Corporativa</strong> — infraestructura digital del e-government regional ruso. 7 años gobernanza a nivel junta, transformación digital empresarial, entornos altamente regulados. Decidía qué se construía y lo hacía rendir cuentas.',
-        'fnd.r2': '<strong>Reubicada en Ciudad de Panamá</strong> como madre soltera con una hija de un año. Sin red local, sin español, sin ingresos. Reconstruida desde cero.',
+        'fnd.r2': '<strong>Reubicada en Ciudad de Panamá</strong> con mi familia. Sin red local, sin español, sin ingresos — y, como extranjera, sin poder ejercer como abogada. Reconstruida desde cero.',
         'fnd.r3': '<strong>Decisión:</strong> enseñarse a sí misma a construir sistemas de IA usando Claude Code y Cursor como metodología real — no como atajo.',
-        'fnd.r4': '<strong>9 agentes de IA en producción</strong> + blueprint AILA. Solo. Menos de $15,000. TypeScript, Python, SQL. Loop Bright Data Web Data UNLOCKED enviado en la VM en vivo.',
+        'fnd.r4': '<strong>9 agentes de IA en producción</strong> + blueprint AILA. TypeScript, Python, SQL. Loop Bright Data Web Data UNLOCKED enviado en la VM en vivo.',
         'fnd.r5': '<strong>El mismo stack, más estricto:</strong> gate de grounding del blog diario, AI Ops Wiki (12 capítulos), outreach de un clic con Cc + PDF que se niega a enviar si falta el archivo, concierge inbound en cadena de 5 proveedores. El portafolio es la página de dinero.',
         'ask.label': 'LA PETICIÓN · CONTACTO',
         'ask.title': 'Lista para ser contratada.<br><span class="serif">Abierta a</span> <span class="grad">inversión alineada.</span>',
         'ask.lead': 'El trabajo es real. Los sistemas están en vivo. La meta honesta es ingreso estable — primero unirme a un equipo digno, después inversión.',
         'ask.a.t': 'Unirme al equipo correcto',
-        'ask.a.b': 'Remoto tiempo completo, ingeniera de IA fundadora / senior — o Product Manager de IA, Arquitecta de Soluciones de IA, Consultora de Sistemas de IA, Chief AI Officer fraccional. $3.5K–$5K+/mes USD. Horario LATAM. Alguien que diseña, construye y entrega sistemas de IA de punta a punta — operadora a nivel junta + constructora de producción. Combinación rara, totalmente verificable arriba.',
-        'ask.b.t': 'Fondear el ecosistema',
-        'ask.b.b': 'Arreglar tracking de pagos de EspaLuz. Verificar entrega de VibeJob Hunter. Contratar un ingeniero. Extender runway antes de que expiren créditos Oracle. Presupuesto pequeño de marketing.',
-        'hero.sub': 'Construido para probar que puedo entregar. <span style="color:#00e5ff;">Meta principal: unirme al equipo correcto como ingeniera de IA fundadora / aplicada.</span> Inversión bienvenida — ingreso estable es la misión.',
+        'ask.a.b': 'Remoto, tiempo completo o parcial: Líder de IA Aplicada e Implementación, Arquitecta de Soluciones de IA, Líder de Automatización con IA, Líder de Operaciones de IA, Líder de Producto de IA — o Chief AI Officer fraccional. Proyectos con clientes bienvenidos. $3.5K–$5K+/mes USD. Horario LATAM. Alguien que diseña, construye y entrega sistemas de IA de punta a punta — operadora a nivel junta + constructora de producción. Combinación rara, totalmente verificable arriba.',
+        'ask.b.t': 'Aceleradora o inversión alineada',
+        'ask.b.b': 'Hacer crecer EspaLuz con familias en América Latina, extender el runway de infraestructura y probar la retención con un pequeño presupuesto de marketing.',
+        'hero.sub': 'Construido primero para necesidades reales, y operado en producción. <span style="color:#f2c063;">Meta principal: el rol o el cliente adecuado — liderar la implementación de IA.</span> Abierta a inversión alineada y a conversaciones con aceleradoras.',
         'ask.btn.portfolio': 'Portafolio →',
         'ask.btn.demo': 'Probar EspaLuz Demo',
         'esp.sub': 'Español ↔ Inglés · contexto consciente de la familia · WhatsApp + Telegram + Web',
-        'esp.signal': 'Menos de 20 suscriptores pagos — pero han sido retenidos desde 2025 con <strong style="color:var(--text);">cero gasto en marketing</strong>. La gente pagó, se quedó, siguió usándolo. Esa es la señal de retención que vale la pena escalar.',
+        'esp.signal': '51 personas y familias reales usaron EspaLuz hasta fines de noviembre de 2026 — un conteo de producción, sin cuentas de prueba, y con <strong style="color:var(--text);">cero gasto en marketing</strong>. Las suscripciones funcionan con PayPal; convertir la primera conversación en una suscripción es el foco actual.',
         'aug.label': 'AGOSTO 2026 · TECH QUE SE ENTREGÓ',
         'aug.title': 'El stack se volvió <span class="serif">más estricto</span> —<br><span class="grad">no más ruidoso.</span>',
         'aug.lead': 'Mayo fue el loop Bright Data. Junio–agosto fueron gates, un wiki, y que un email nunca reclame un CV que no adjuntó. La misma VM. Los mismos 9 agentes. Mejor ingeniería.',
@@ -1601,7 +1610,7 @@
         'aug.c3.t': 'Cc + PDF en el email de un clic',
         'aug.c3.b': 'Adjunto MIME vía Resend. Solo PDF, de una carpeta, ≤5 MB, magic-byte <span class="mono">%PDF-</span>. Si un archivo listado no carga, el envío se rechaza — el email nunca reclama un CV que no adjuntó.',
         'aug.c4.t': 'Cadena concierge · guarda de duplicados',
-        'aug.c4.b': 'El formulario del portafolio y el chat de HubSpot redactan vía Claude Fable 5, con un watchdog que re-redacta por una cadena de 5 proveedores si el primario muere. Casi-duplicados del blog se bloquean por overlap de tokens, no por slug. Las copias viejas reciben canonical — nunca un delete.',
+        'aug.c4.b': 'El formulario del portafolio y el chat de HubSpot redactan vía Claude, con un watchdog que re-redacta por una cadena de 5 proveedores si el primario muere. Casi-duplicados del blog se bloquean por overlap de tokens, no por slug. Las copias viejas reciben canonical — nunca un delete.',
     };
 
     const originalEn = {};
