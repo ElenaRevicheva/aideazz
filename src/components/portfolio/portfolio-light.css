@@ -370,3 +370,10 @@
   .pf-light .pf-pair{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
   .pf-light .pf-pair.pf-pair-rev,.pf-light .pf-pair.pf-pair-has-aside{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
 }
+
+/* 27 Dec 2026 (Elena): the bar says what the page is, and the card starts right under it (no empty band). */
+.pf-light .pf-tb-sub{font-family:inherit;font-weight:400;opacity:.6;font-size:.86em}
+.pf-light .pf-stage{align-items:flex-start;padding-top:14px}
+@media (max-width:700px){.pf-light .pf-stage{padding:10px 10px 24px}}
+@media (max-width:700px){.pf-light .pf-front-pad{padding-top:22px}}
+@media (min-width:701px){.pf-light .pf-front-pad{padding-top:32px}}

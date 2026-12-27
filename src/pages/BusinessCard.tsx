@@ -593,7 +593,7 @@ export default function BusinessCard() {
 
       {/* 26 Dec 2026 (Elena): slim top bar (runbook style); the language switch moved into it. */}
       <nav className="pf-topbar" aria-label="Portfolio">
-        <span className="pf-tb-name">Elena Revicheva</span>
+        <span className="pf-tb-name">Elena Revicheva<span className="pf-tb-sub"> · {t('portfolioFilm.navTitle')}</span></span>
         {/* 26 Dec 2026 (Elena): one menu for both sides and both devices; each audience gets its path, "My vision" flips the card. */}
         <span id="pf-tb-menu" className={`pf-tb-links${menuOpen ? ' open' : ''}`}>
           <a href="#track" onClick={(e) => goTo(e, '#track')}>{t('portfolioFilm.navEmployers')}</a>
@@ -621,7 +621,7 @@ export default function BusinessCard() {
         <span className="text-sm">{i18n.language === 'en' ? 'ES' : 'EN'}</span>
       </motion.button>
 
-      <div className="relative z-10 flex items-center justify-center min-h-screen p-6">
+      <div className="pf-stage relative z-10 flex items-center justify-center min-h-screen p-6">
         <div 
           ref={cardRef}
           className="relative w-full max-w-6xl cursor-pointer"
@@ -644,7 +644,7 @@ export default function BusinessCard() {
                 WebkitBackfaceVisibility: 'hidden'
               }}
             >
-              <div className="py-12">
+              <div className="py-12 pf-front-pad">
                 {/* Header */}
                 <motion.header 
                   initial={{ opacity: 0, y: -20 }}
@@ -674,10 +674,7 @@ export default function BusinessCard() {
                             <Languages className="w-3 h-3 text-blue-400" /> 
                             {t('header.bilingual')}
                           </span>
-                          <span className="flex items-center gap-1">
-                            <Zap className="w-3 h-3 text-amber-400" /> 
-                            {t('header.builder')}
-                          </span>
+                          {/* 27 Dec 2026 (Elena): 'Builder & Founder' chip removed from the front; text kept in locales */}
                         </div>
                       </div>
                       <div>
@@ -734,6 +731,16 @@ export default function BusinessCard() {
                   </div>
                 </motion.header>
 
+                {/* WHAT I BUILD */}
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.15 }}
+                  className="mb-12"
+                >
+                  <WhatIBuildBlock />
+                </motion.div>
+
                 {/* 25 Dec 2026 (Elena): opening film card from the approved v2 design. */}
                 <div className="mb-12">
                   <FilmSheet film="mules" tall className="fs-row">
@@ -749,16 +756,6 @@ export default function BusinessCard() {
                     <a className="fs-btn fs-b2" href="#products" onClick={(e) => e.stopPropagation()}>{t('portfolioFilm.heroCta2')}</a>
                   </FilmSheet>
                 </div>
-
-                {/* WHAT I BUILD */}
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 }}
-                  className="mb-12"
-                >
-                  <WhatIBuildBlock />
-                </motion.div>
 
                 {/* AI CO-FOUNDERS SECTION */}
                 <motion.section 

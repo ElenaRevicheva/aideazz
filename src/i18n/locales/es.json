@@ -479,8 +479,8 @@
   },
   "header": {
     "name": "Elena Revicheva",
-    "title": "Líder de IA Aplicada e Implementación | Ex Vice-CEO y Directora Jurídica | Sistemas de IA en producción · Automatización agéntica · Adopción de IA | Fundadora @ AIdeazz",
-    "stats": "7 años Vice-CEO/CLO • 15 repositorios · 3 productos en vivo · 8 agentes de IA en producción • Diseñados, dirigidos y operados por Elena; agentes de código IA (Claude Code, Cursor) generan y ejecutan el código bajo su dirección • failover LLM de 5 proveedores en cada agente",
+    "title": "Líder de IA Aplicada e Implementación | Ex Vice-CEO y Directora Jurídica | Sistemas de IA en producción · Automatización agéntica · Adopción de IA",
+    "stats": "7 años Vice-CEO/CLO en gobierno electrónico • 15 repositorios · 3 productos en vivo · 8 agentes de IA en producción • Yo defino la arquitectura, los requisitos y el nivel de calidad; agentes de código IA (Claude Code, Cursor) escriben el código, y yo lo reviso, lo pruebo y lo opero en producción • failover LLM de 5 proveedores en cada agente",
     "location": "Panamá",
     "bilingual": "Bilingüe EN / ES",
     "builder": "Builder & Fundadora",
@@ -815,6 +815,7 @@
     "navProducts": "Productos",
     "navTrack": "Trayectoria",
     "navContact": "Contacto",
+    "navTitle": "Portafolio",
     "navEmployers": "Para empleadores",
     "navBusiness": "Para empresas",
     "navVision": "Mi visión",

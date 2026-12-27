@@ -479,8 +479,8 @@
   },
   "header": {
     "name": "Elena Revicheva",
-    "title": "Applied AI & Implementation Lead | Former Deputy CEO & Chief Legal Officer | Production AI Systems · Agentic Automation · AI Adoption | Founder @ AIdeazz",
-    "stats": "7 yrs Deputy CEO/CLO • 15 repositories · 3 live products · 8 AI agents in production • Designed, directed and operated by Elena; AI coding agents (Claude Code, Cursor) generate and run the code under her direction • 5-provider LLM failover across every agent",
+    "title": "Applied AI & Implementation Lead | Former Deputy CEO & Chief Legal Officer | Production AI Systems · Agentic Automation · AI Adoption",
+    "stats": "7 yrs Deputy CEO/CLO in e-government • 15 repositories · 3 live products · 8 AI agents in production • I set the architecture, requirements and quality bar; AI coding agents (Claude Code, Cursor) write the code, and I review, test and run it in production • 5-provider LLM failover across every agent",
     "location": "Panama",
     "bilingual": "Bilingual EN / ES",
     "builder": "Builder & Founder",
@@ -815,6 +815,7 @@
     "navProducts": "Products",
     "navTrack": "Track record",
     "navContact": "Contact",
+    "navTitle": "Portfolio",
     "navEmployers": "For employers",
     "navBusiness": "For businesses",
     "navVision": "My vision",
