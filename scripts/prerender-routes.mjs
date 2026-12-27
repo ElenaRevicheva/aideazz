@@ -81,27 +81,30 @@ const PORTFOLIO_ARTICLE = `
         </nav>
 
         <section>
-          <h2>What can Elena build for you? Five services at AIdeazz AI Lab</h2>
+          <h2>What can Elena build for you? Six services at AIdeazz AI Lab</h2>
 
-          <h3>1. End-to-end AI automation</h3>
-          <p>Make, n8n, or custom code. One workflow, end to end: trigger → AI → action in your tools — documented so you own it.</p>
+          <h3>1. End-to-end AI Automation</h3>
+          <p>Every project starts with an evaluation: where automation makes business sense, what it should improve, and whether the expected value justifies the effort. Then I build the right solution with Make, n8n or custom code written with AI coding agents. One workflow, end to end: trigger → AI → action in your existing tools. Tested, documented and handed over, so you own it.</p>
 
-          <h3>2. AI search visibility — GEO · AEO · tech SEO</h3>
-          <p>When someone asks ChatGPT or Perplexity for what you sell, your business is the answer. Optimized for AI crawlers, answer engines, and LLM retrieval. Start with the <a href="https://aideazz.xyz/api">free AI Visibility Audit</a> — 34 checks, instant score, prioritized fixes. This site scores A+ 100/100 on its own engine.</p>
+          <h3>2. AI Search Visibility: GEO · AEO · Technical SEO</h3>
+          <p>When potential customers ask ChatGPT, Perplexity or Google for what you sell, your business should be visible, understood and ready to be cited. I optimize your website for AI crawlers and answer engines, so AI assistants find accurate information about your business and use it in their answers. Start with a <a href="https://aideazz.xyz/api">free audit of your site</a>: you get a score and the exact fixes.</p>
 
           <h3>3. AI Agents for Business &amp; Everyday Life</h3>
           <p>Deploy AI agents that do more than chat. For businesses: automate customer conversations, qualify leads, manage bookings and connect workflows to your CRM. For individuals: get a personal AI assistant that knows your context, remembers what matters and helps you get things done. Available on WhatsApp and Telegram.</p>
 
-          <h3>4. AI research &amp; due diligence</h3>
-          <p>Need to understand a market, a partner or a risk before you commit money? We research it across several AI engines and live sources, check every number against its original source, and deliver a report and a presentation your board can act on — in under 3 weeks.</p>
+          <h3>4. AI Research &amp; Due Diligence</h3>
+          <p>Need to understand a market, a partner or a risk before you commit money? We research it across several AI engines and live sources, check every number against its original source, and deliver a report and a presentation your board can act on.</p>
 
           <!-- hidden 26 Dec 2026 (Elena): video ads not promoted on the portfolio
           <h3>5. AI brand films &amp; video ads</h3>
           <p>Short promo films and video ads for your business, made with AI for a fraction of a film crew's cost — on our own AI film-making machinery: script, generated shots, voice-over, music and the finished edit. Samples: real estate, yacht charter, island villas, dental tourism. See the <a href="https://atuona.xyz/aifilmstudio">AI Film Studio</a> (9 published films).</p>
 
           -->
-          <h3>5. AI reliability &amp; rescue</h3>
-          <p>Already have AI that gives wrong answers, or breaks when a provider retires a model? Elena tests it against your real cases, adds fallbacks so one outage can't take it down, and hands you the tests — so a bad update is caught by you, not your customers.</p>
+          <h3>5. AI Reliability &amp; Rescue</h3>
+          <p>Already have AI that gives wrong answers, breaks when a provider retires a model, or costs too much to run? I test it against your real cases and set up task-specific routing across Claude, OpenAI, Gemini, Perplexity, Grok and Groq. Routine tasks run on a waterfall ranked by cost and quality, which switches providers automatically when one fails. Deep research runs several models in parallel and compares their answers before you see them. When a provider retires a model, one configuration change replaces a rewrite. You keep the tests, so quality drops are caught before your customers notice.</p>
+
+          <h3>6. AI Growth Operator</h3>
+          <p>One AI operating loop that gets you found, answers every inquiry and follows up with prospects. Your next customer may find you through ChatGPT, Google or a competitor. I connect the whole journey into one operating loop, built around the tools your business already uses: improve how AI assistants find and cite you, research the right prospects, respond to WhatsApp and website inquiries in English or Spanish, follow up on time and keep your CRM up to date. You stay in control: every important message goes out with your approval. The AI operator handles the daily work. We start with a short diagnostic to identify where automation can make the biggest commercial difference. <a href="https://aideazz.xyz/AIdeazz_AI_Growth_Operator_2026.pdf">See how it works (PDF)</a>.</p>
 
 
           <p><strong>How to start a project:</strong> email <a href="mailto:aipa@aideazz.xyz">aipa@aideazz.xyz</a>, message <a href="https://wa.me/50761666716">WhatsApp</a>, or <a href="https://calendly.com/elena_revicheva/coffee-chat">book a call</a>. Fractional AI leadership and implementation: typically $3,500–5,000/month. Full-time roles and longer-term engagements welcome. Other arrangements can be discussed.</p>
@@ -301,7 +304,7 @@ const ROUTES = [
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'End-to-end AI automation', description: 'Make, n8n, or custom code. One workflow, end to end: trigger → AI → action in your tools.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI search visibility — GEO · AEO · tech SEO', description: 'Optimized for AI crawlers, answer engines, and LLM retrieval. Free instant audit at aideazz.xyz/api.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Agents for Business & Everyday Life', description: 'AI agents on WhatsApp and Telegram: for businesses they automate customer conversations, qualify leads, manage bookings and connect to your CRM; for individuals, a personal AI assistant that remembers what matters.' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI research & due diligence', description: 'Multi-engine research with every number checked against its source; report and presentation in under 3 weeks.' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI research & due diligence', description: 'Multi-engine research with every number checked against its source; report and presentation.' } },
           // hidden 26 Dec 2026 (Elena): video ads not promoted
           // { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI brand films & video ads', description: 'Promo films and video ads made on our own AI film-making machinery: script, generated shots, voice-over, music, finished edit.' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI reliability & rescue', description: 'Testing against real cases, provider-outage fallbacks, and regression tests handed to you.' } },

@@ -91,11 +91,13 @@ function WhatIBuildBlock({ onCta }: { onCta?: () => void }) {
   };
   const services = [
     { icon: Zap, titleKey: 'whatIBuild.item2Title', descKey: 'whatIBuild.item2Desc', iconColor: 'text-blue-300', iconBg: 'bg-blue-500/15 border-blue-500/30', cardBg: 'bg-blue-600/10 border-blue-500/25', wide: false },
-    { icon: Search, titleKey: 'whatIBuild.item3Title', descKey: 'whatIBuild.item3Desc', iconColor: 'text-emerald-300', iconBg: 'bg-emerald-500/15 border-emerald-500/30', cardBg: 'bg-emerald-600/10 border-emerald-500/25', wide: false },
+    { link: { href: 'https://aideazz.xyz/api', labelKey: 'whatIBuild.auditLink' }, icon: Search, titleKey: 'whatIBuild.item3Title', descKey: 'whatIBuild.item3Desc', iconColor: 'text-emerald-300', iconBg: 'bg-emerald-500/15 border-emerald-500/30', cardBg: 'bg-emerald-600/10 border-emerald-500/25', wide: false },
     { icon: MessageCircle, titleKey: 'whatIBuild.item1Title', descKey: 'whatIBuild.item1Desc', iconColor: 'text-purple-300', iconBg: 'bg-purple-500/15 border-purple-500/30', cardBg: 'bg-purple-600/10 border-purple-500/25', wide: false },
     { icon: BookOpen, titleKey: 'whatIBuild.researchTitle', descKey: 'whatIBuild.researchDesc', iconColor: 'text-sky-300', iconBg: 'bg-sky-500/15 border-sky-500/30', cardBg: 'bg-sky-600/10 border-sky-500/25', wide: false },
     { hidden: true /* 26 Dec 2026 (Elena): video ads not promoted on the portfolio; kept, set false to show */, icon: Film, titleKey: 'whatIBuild.item4Title', descKey: 'whatIBuild.item4Desc', iconColor: 'text-pink-300', iconBg: 'bg-pink-500/15 border-pink-500/30', cardBg: 'bg-pink-600/10 border-pink-500/25', wide: false },
     { icon: ShieldCheck, titleKey: 'whatIBuild.item5Title', descKey: 'whatIBuild.item5Desc', iconColor: 'text-amber-300', iconBg: 'bg-amber-500/15 border-amber-500/30', cardBg: 'bg-amber-600/10 border-amber-500/25', wide: false },
+    // 27 Dec 2026 (Elena approved): AI Growth Operator card in the slot video ads left.
+    { link: { hrefKey: 'whatIBuild.growthHref', labelKey: 'whatIBuild.growthLink' }, icon: TrendingUp, titleKey: 'whatIBuild.growthTitle', descKey: 'whatIBuild.growthDesc', iconColor: 'text-violet-300', iconBg: 'bg-violet-500/15 border-violet-500/30', cardBg: 'bg-violet-600/10 border-violet-500/25' },
     // 30 Nov 2026 (Elena): "Companion-grade personal AI" merged into the WhatsApp & Telegram card - one card, both senses.
   ];
   return (
@@ -133,6 +135,10 @@ function WhatIBuildBlock({ onCta }: { onCta?: () => void }) {
               <details className="pf-svc-more" onClick={(e) => e.stopPropagation()}>
                 <summary>{t('portfolioFilm.more')}</summary>
                 <p className="text-[11px] sm:text-xs text-gray-400 leading-relaxed">{lead}{rest ? ' ' + rest : ''}</p>
+                {s.link && (
+                  <a href={s.link.href || t(s.link.hrefKey)} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}
+                    className="pf-svc-link mt-1.5 inline-block text-[11px] sm:text-xs font-semibold text-purple-300 underline underline-offset-2">{t(s.link.labelKey)}</a>
+                )}
               </details>
               <button type="button" onClick={goToForm}
                 aria-label={`${t(s.titleKey)} — ${t('whatIBuild.ctaHint')}`}

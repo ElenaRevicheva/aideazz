@@ -355,3 +355,8 @@
 /* narrow phones: "Book a call" moves from the bar into the menu, so the bar stays on one line */
 @media (max-width:400px){.pf-tb-cta{display:none}.pf-tb-links.open .pf-tb-menu-book{display:block;font-weight:600}}
 @media (min-width:401px) and (max-width:700px){.pf-tb-links.open a:nth-child(4){border-bottom:0}}
+
+/* 27 Dec: phone - four-digit "2025" must fit its column */
+@media (max-width:640px){.pf-light .pf-stat-n,.pf-light .pf-stats-side .pf-stat-n{font-size:clamp(28px,9vw,44px) !important;white-space:nowrap}}
+@media (max-width:640px){.pf-light .pf-stat-n{letter-spacing:0 !important;padding:0 .08em !important}.pf-light .pf-stat-n+div{letter-spacing:.08em !important}}
+@media (max-width:640px){.pf-light .pf-stats-side .pf-stat{padding-left:2px !important;padding-right:2px !important}.pf-light .pf-stat-n,.pf-light .pf-stats-side .pf-stat-n{font-size:clamp(26px,8.2vw,40px) !important;padding:0 !important}}
