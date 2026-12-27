@@ -409,3 +409,6 @@
 /* 27 Dec 2026 (Elena): back-side quotes sat too low; lift them to the front-side height. */
 .pf-light .fs-sheet.pf-pair-film .q{padding-bottom:34px !important}
 @media (min-width:900px){.pf-light .fs-sheet.pf-pair-film .q{padding-bottom:9% !important}}
+/* 27 Dec 2026 (Elena): Engineering Track text at the same reading size as the rest of the page */
+.pf-light #track .text-xs,.pf-light #track .text-\[11px\],.pf-light #track .text-\[10px\]{font-size:15px !important;line-height:1.6 !important}
+.pf-light #track .text-sm{font-size:16px !important;line-height:1.6 !important}

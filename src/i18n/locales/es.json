@@ -482,12 +482,14 @@
     "title": "Líder de IA Aplicada e Implementación | Ex Vice-CEO y Directora Jurídica | Sistemas de IA en producción · Automatización agéntica · Adopción de IA",
     "stats": "7 años Vice-CEO/CLO en gobierno electrónico • 15 repositorios · 3 productos en vivo · 8 agentes de IA en producción • Yo defino la arquitectura, los requisitos y el nivel de calidad; agentes de código IA (Claude Code, Cursor) escriben el código, y yo lo reviso, lo pruebo y lo opero en producción • failover LLM de 5 proveedores en cada agente",
     "location": "Panamá",
-    "bilingual": "Bilingüe EN / ES",
+    "bilingual": "Inglés · Español (conversacional) · Ruso (nativo)",
     "builder": "Builder & Fundadora",
     "websiteButton": "AIdeazz",
-    "resumeButton": "Currículum",
+    "resumeButton": "Perfil",
+    "resumeButtonOld": "Currículum",
     "contactButton": "Construyamos",
-    "coffeeChatButton": "Café virtual"
+    "coffeeChatButton": "Café virtual",
+    "bilingualOld": "Bilingüe EN / ES"
   },
   "writing": {
     "badge": "Artículos",
@@ -747,13 +749,14 @@
     "forInvestorsDescPre": "",
     "forInvestorsLink": "Ecosistema AIdeazz (MVP)",
     "forInvestorsDescPost": ": 9 agentes IA en vivo + AILA en diseño, infraestructura de monetización lista, construida en Panamá.",
-    "location": "Basada en 🇵🇦 Panamá (zona horaria LATAM: UTC-5 / EST) • Bilingüe EN/ES",
+    "location": "Basada en 🇵🇦 Panamá (zona horaria LATAM: UTC-5 / EST) • Inglés · Español (conversacional) · Ruso (nativo)",
     "twitter": "X",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "Conectemos",
     "whatsapp": "WhatsApp directo",
-    "quote": "\"¿Tienes algún AIdeazz? Súbelo al ledger.\""
+    "quote": "\"¿Tienes algún AIdeazz? Súbelo al ledger.\"",
+    "locationOld": "Basada en 🇵🇦 Panamá (zona horaria LATAM: UTC-5 / EST) • Bilingüe EN/ES"
   },
   "cardBack": {
     "name": "Elena Revicheva",
@@ -776,7 +779,7 @@
       "g1k": "Hacia dónde voy",
       "g1": "Dirijo agentes de IA para construir y operar productos reales, con criterio ejecutivo sobre qué se construye y por qué. Con mi propio laboratorio de IA en producción desde enero de 2025, mi siguiente paso es un puesto remunerado en el que sea responsable de sistemas de IA de principio a fin, medida por resultados.",
       "g2k": "Cómo me reconstruí",
-      "g2": "En 2022 me mudé con mi familia a Panamá y perdí mi profesión de un día para otro: un extranjero no puede ejercer el derecho aquí. Sin equipo, sin ingresos, sin español. Me reconstruí desde cero con agentes de IA y un tablero Kanban: una tarjeta a la vez, cada tarjeta hasta terminarla.",
+      "g2": "En 2022 me mudé con mi familia a Panamá y perdí mi profesión de un día para otro: un extranjero no puede ejercer el derecho aquí. Sin equipo, sin ingresos, sin español. Me reconstruí desde cero con agentes de IA y un tablero Kanban: una tarea a la vez, cada tarea hasta terminarla. La regla de Kanban es simple: limitar el trabajo en curso y terminar antes de empezar algo nuevo, para que el flujo sea visible y nada quede a medias. Mis agentes de IA trabajan igual: cada uno toma una tarea, la termina, la demuestra en producción y la entrega por escrito. Así vivo, no solo así trabajo.",
       "g3k": "Una pregunta distinta",
       "g3": "Las apps de idiomas te enseñan a pedir un café. Yo me pregunté qué necesita una familia para vivir de verdad en un idioma nuevo. Esa pregunta se convirtió en EspaLuz, una compañera bilingüe en WhatsApp, Telegram y la web, con memoria propia para cada familia.",
       "g4k": "Por qué construí primero",
@@ -789,7 +792,8 @@
       "g7": "Mi meta personal es mostrarle a mi hija, con el ejemplo, cómo vivir aceptando la vida tal como viene. La estabilidad nunca está garantizada: los países cambian, las carreras pueden desaparecer y un diploma ya no asegura el futuro. Lo que perdura es la capacidad de reconstruirse, no borrando quien fuiste, sino construyendo sobre ello. Vivo un día a la vez, aprendiendo del pasado sin vivir en él y manteniendo la perspectiva sin planificar de más. La IA fue una de mis herramientas: me permitió llevar mi criterio ejecutivo y jurídico a un trabajo nuevo. Quiero que sepa que reconstruirse es posible, porque me ha visto hacerlo.",
       "g4old": "Mis primeros productos me enseñaron que un software que funciona todavía no es un negocio: la gente los usaba, pero los construí antes de encontrar a los compradores. Desde julio de 2026 una sola regla dirige mi laboratorio y a cada agente que trabaja en él: cada tarea debe acercar a un cliente que paga, o no la hacemos.",
       "g4kold": "Lo que aprendí por las malas",
-      "g4b": "En julio de 2026, fijé una regla para mí y para cada agente que dirijo: cada tarea debe acercar ingresos, ya sea de un cliente, un empleador o un comprador. Si no lo hace, mis agentes de IA y yo no la asumimos."
+      "g4b": "En julio de 2026, fijé una regla para mí y para cada agente que dirijo: cada tarea debe acercar ingresos, ya sea de un cliente, un empleador o un comprador. Si no lo hace, mis agentes de IA y yo no la asumimos.",
+      "g2old": "En 2022 me mudé con mi familia a Panamá y perdí mi profesión de un día para otro: un extranjero no puede ejercer el derecho aquí. Sin equipo, sin ingresos, sin español. Me reconstruí desde cero con agentes de IA y un tablero Kanban: una tarjeta a la vez, cada tarjeta hasta terminarla."
     }
   },
   "journey": {

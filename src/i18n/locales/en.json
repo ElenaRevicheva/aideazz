@@ -482,12 +482,14 @@
     "title": "Applied AI & Implementation Lead | Former Deputy CEO & Chief Legal Officer | Production AI Systems · Agentic Automation · AI Adoption",
     "stats": "7 yrs Deputy CEO/CLO in e-government • 15 repositories · 3 live products · 8 AI agents in production • I set the architecture, requirements and quality bar; AI coding agents (Claude Code, Cursor) write the code, and I review, test and run it in production • 5-provider LLM failover across every agent",
     "location": "Panama",
-    "bilingual": "Bilingual EN / ES",
+    "bilingual": "English · Spanish (conversational) · Russian (native)",
     "builder": "Builder & Founder",
     "websiteButton": "AIdeazz",
-    "resumeButton": "Resume",
+    "resumeButton": "Profile",
+    "resumeButtonOld": "Resume",
     "contactButton": "Let's Build",
-    "coffeeChatButton": "Coffee chat"
+    "coffeeChatButton": "Coffee chat",
+    "bilingualOld": "Bilingual EN / ES"
   },
   "writing": {
     "badge": "Writing",
@@ -747,13 +749,14 @@
     "forInvestorsDescPre": "",
     "forInvestorsLink": "AIdeazz ecosystem (MVP)",
     "forInvestorsDescPost": ": 9 AI agents live + AILA in design, monetization infrastructure ready, built in Panama.",
-    "location": "Based in 🇵🇦 Panama (LATAM timezone: UTC-5 / EST) • Bilingual EN/ES",
+    "location": "Based in 🇵🇦 Panama (LATAM timezone: UTC-5 / EST) • English · Spanish (conversational) · Russian (native)",
     "twitter": "X",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "Let's Connect",
     "whatsapp": "WhatsApp me",
-    "quote": "\"Have any AIdeazz? Get on the ledger.\""
+    "quote": "\"Have any AIdeazz? Get on the ledger.\"",
+    "locationOld": "Based in 🇵🇦 Panama (LATAM timezone: UTC-5 / EST) • Bilingual EN/ES"
   },
   "cardBack": {
     "name": "Elena Revicheva",
@@ -776,7 +779,7 @@
       "g1k": "Where I'm heading",
       "g1": "I direct AI agents to build and run real products, with an executive's judgment on what gets built and why. Running my own AI lab in production since January 2025, my next step is a paid role where I own AI systems end to end, measured by outcomes.",
       "g2k": "How I rebuilt",
-      "g2": "In 2022 I moved my family to Panama and lost my profession overnight: a foreigner cannot practise law here. No team, no income, no Spanish. I rebuilt from scratch with AI agents and a Kanban board: one card at a time, every card to done.",
+      "g2": "In 2022 I moved my family to Panama and lost my profession overnight: a foreigner cannot practise law here. No team, no income, no Spanish. I rebuilt from scratch with AI agents and a Kanban board: one task at a time, every task to done. Kanban's rule is simple: limit work in progress and finish before starting something new, so the flow stays visible and nothing is left half-done. My AI agents work the same way: each one claims a task, finishes it, proves it in production and hands it over in writing. It is how I live, not only how I work.",
       "g3k": "A different question",
       "g3": "Language apps teach you to order coffee. I asked what a family needs to actually live in a new language. That question became EspaLuz, a bilingual companion on WhatsApp, Telegram and the web, with its own memory for each family.",
       "g4k": "Why I built first",
@@ -789,7 +792,8 @@
       "g7": "My personal goal is to show my daughter, by example, how to live on life's terms. Stability is never guaranteed: countries change, careers can disappear, and a diploma no longer secures a future. What lasts is the ability to rebuild, not by erasing who you were, but by building on it. I take life one day at a time, learning from the past without living in it, and keeping perspective without over-planning. AI was one of my tools: it let me carry my executive and legal judgment into new work. I want her to know rebuilding is possible, because she has watched me do it.",
       "g4old": "My first products taught me that working software is not yet a business: people used them, but I built them before I had found the buyers. Since July 2026 one rule runs my lab and every agent in it: every task must bring a paying customer closer, or we do not do it.",
       "g4kold": "What I learned the hard way",
-      "g4b": "In July 2026, I set one rule for myself and every agent I run: every task must bring income closer — whether from a client, an employer or a customer. If it doesn't, my AI agents and I don't take it on."
+      "g4b": "In July 2026, I set one rule for myself and every agent I run: every task must bring income closer — whether from a client, an employer or a customer. If it doesn't, my AI agents and I don't take it on.",
+      "g2old": "In 2022 I moved my family to Panama and lost my profession overnight: a foreigner cannot practise law here. No team, no income, no Spanish. I rebuilt from scratch with AI agents and a Kanban board: one card at a time, every card to done."
     }
   },
   "journey": {

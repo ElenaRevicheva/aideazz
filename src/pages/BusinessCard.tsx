@@ -997,13 +997,11 @@ export default function BusinessCard() {
                   className="mb-12"
                   id="track"
                 >
-                  <details className="pf-fold">
-                  <summary onClick={(e) => e.stopPropagation()} className="flex items-center gap-3 mb-6">
+                  {/* 27 Dec 2026 (Elena): employers see the Background line first; the full record stays behind Read more */}
+                  <div className="flex items-center gap-3 mb-4">
                     <Zap className="w-6 h-6 text-blue-400" />
                     <h2 className="text-2xl font-bold">{t('section2.title')}</h2>
-                    <span className="pf-fold-hint">{t('portfolioFilm.foldHint')}</span>
-                  </summary>
-
+                  </div>
                   <div className="mb-6 backdrop-blur-xl bg-blue-600/10 rounded-xl p-4 border border-blue-500/20">
                     <p className="text-sm text-blue-200 mb-2 flex items-center gap-2">
                       <Briefcase className="w-4 h-4 text-blue-300" />
@@ -1013,6 +1011,11 @@ export default function BusinessCard() {
                       {t('section2.background.text')}
                     </p>
                   </div>
+                  <details className="pf-fold">
+                  <summary onClick={(e) => e.stopPropagation()} className="flex items-center gap-3 mb-6">
+                    <span className="pf-fold-hint">{t('portfolioFilm.readMore')}</span>
+                  </summary>
+
 
                   <div className="mb-6 backdrop-blur-xl bg-purple-600/10 rounded-xl p-4 border border-purple-500/20">
                     <p className="text-sm text-purple-200 mb-2 flex items-center gap-2">
@@ -1514,6 +1517,7 @@ export default function BusinessCard() {
                   <div className="pf-pair pf-pair-rev pf-pair-has-aside">
                     <FilmSheet film="flamenco" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
                     <div className="pf-pair-body">
+                    {/* 27 Dec 2026 (Elena): honesty story beside the boats film */}<div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g5k')}</div><p>{t('cardBack.goals.g5')}</p></div>
                   {/* VISION SECTION — labelled as the long game on purpose: without the frame it
                       reads as a live startup pitch, and a client or hiring manager concludes she's
                       busy building her own thing. The vision stays; the framing protects the ask. */}
@@ -1663,7 +1667,7 @@ export default function BusinessCard() {
                     </div>)}
                   </div>
                     </div>
-                    <div className="pf-pair-aside">{/* 27 Dec 2026 (Elena): g4 shown again in her own words ("Why I built first") */}<div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g4k')}</div><p>{t('cardBack.goals.g4')}</p><p>{t('cardBack.goals.g4b')}</p></div><div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g5k')}</div><p>{t('cardBack.goals.g5')}</p></div></div>
+                    <div className="pf-pair-aside">{/* 27 Dec 2026 (Elena): g4 shown again in her own words ("Why I built first") */}<div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g4k')}</div><p>{t('cardBack.goals.g4')}</p><p>{t('cardBack.goals.g4b')}</p></div></div>
                   </div>
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
