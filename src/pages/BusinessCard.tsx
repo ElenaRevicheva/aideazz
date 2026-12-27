@@ -611,7 +611,7 @@ export default function BusinessCard() {
         </span>
         <span className="pf-tb-right">
           <button type="button" className="pf-tb-lang" onClick={toggleLanguage}><span className={(i18n.language || 'en').startsWith('es') ? '' : 'on'}>EN</span><span className={(i18n.language || '').startsWith('es') ? 'on' : ''}>ES</span></button>
-          <a className="pf-tb-cta" href="https://calendly.com/elena_revicheva/coffee-chat" target="_blank" rel="noreferrer">{t('portfolioFilm.navBook')}</a>
+          {/* 27 Dec 2026 (Elena): top-bar Book a call removed, it duplicated the Calendly coffee-chat button; kept here */}{false && <a className="pf-tb-cta" href="https://calendly.com/elena_revicheva/coffee-chat" target="_blank" rel="noreferrer">{t('portfolioFilm.navBook')}</a>}
           <button type="button" className="pf-tb-menu" aria-label={t('portfolioFilm.navMenu')} aria-expanded={menuOpen} aria-controls="pf-tb-menu" onClick={() => setMenuOpen((o) => !o)}>
             <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">{menuOpen ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 6h14M3 10h14M3 14h14" />}</svg>
           </button>
