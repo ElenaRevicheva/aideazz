@@ -620,7 +620,7 @@
       "subtitle": "Autonomous Social Media Agent",
       "desc": "An X agent that runs a brand account on its own, turning live data into posts, finding and joining relevant conversations in real time, and passing every post through a built-in risk check before it goes out.",
       "traction": "~200 X followers • Crypto education for beginners • Paper trading with transparent results",
-      "tech": "Node.js, Eliza OS, X API v2 (filtered stream), CoinGecko API, Claude and Groq (failover), live dashboard, PM2, Oracle Cloud",
+      "tech": "Node.js, Eliza OS, X API (filtered stream), CoinGecko API, Claude and Groq (failover), live dashboard, PM2, Oracle Cloud",
       "action": "Follow on X",
       "badge": "LIVE"
     },
@@ -635,15 +635,15 @@
       "text": "7 years in Russian E-government as Chief Executive in IT Project Management and CLO. Relocated to Panama in 2022 — moved from executive management into applied AI implementation, directing AI coding agents to build and run 3 live products and 8 AI agents in production, solving real problems across language learning, job automation, code review, and content generation."
     },
     "timeline": {
-      "title": "March 2025 — June 2026",
-      "subtitle": "15 Months of Shipping",
+      "title": "January 2025 — today",
+      "subtitle": "2 years of shipping",
       "keyStats": "Output:",
       "stat1": "15 repositories · 3 live products · 8 AI agents in production (TypeScript, Python, Node.js)",
-      "stat2": "LangGraph stateful pipelines · pgvector RAG · LangChain · own evaluation tests · 9 AI/ML services integrated"
+      "stat2": "LangGraph stateful pipelines · pgvector RAG · LangChain · eval harness (1,900+ checks every morning) · LLM-as-judge · 9 AI/ML services integrated"
     },
     "vibeAdvantage": {
       "title": "AI-ASSISTED DEVELOPMENT AT SCALE",
-      "desc": "3 live products and 8 AI agents in production since January 2025, for <$15K total infrastructure cost — directing Claude Code, Cursor, LangGraph and multi-model orchestration:",
+      "desc": "Built and run by one person directing AI coding agents: 3 live products and 8 AI agents, running 24/7 on Oracle Cloud, with a five-provider AI failover that uses free providers first.",
       "traditional": "Traditional Team:",
       "traditionalCost": "$900K+/year",
       "vibeCoding": "AI-directed:",
@@ -657,30 +657,30 @@
       "title": "Core Competencies",
       "strength1": "Multi-model LLM orchestration — Claude, GPT, Groq routing by cost/complexity",
       "strength2": "Autonomous agent architecture — persistent memory, event-driven, self-healing",
-      "strength3": "Full-stack engineering — React/TypeScript frontend + Python/Node.js backend",
-      "strength4": "Multi-modal AI pipelines — text, voice (TTS/Whisper), image (Flux 2 Pro), multi-provider video (Luma/Runway/Veo/Kling), automated film assembly (ffmpeg), OCR",
-      "strength5": "Cross-platform delivery — Web, Telegram, WhatsApp, Twitter, blockchain",
+      "strength3": "Full-stack products, end to end: React/TypeScript front end and Python/Node.js back end, built by AI coding agents to my specifications, then reviewed, tested and run in production by me",
+      "strength4": "Multi-modal AI pipelines — text, voice (TTS/Whisper), image (Flux), multi-provider video (Luma/Runway/Veo/Kling), automated film assembly (ffmpeg), OCR",
+      "strength5": "Cross-platform delivery — Web, Telegram, WhatsApp; earlier builds on X (Twitter) and blockchain",
       "strength6": "Infrastructure & DevOps — Oracle Cloud, systemd, PM2, mTLS, CI/CD",
       "strength7": "0→1 execution — 3 live products and 8 AI agents in production",
       "strength8": "AI-assisted development — Claude Code, Cursor, rapid prototyping to production",
-      "strength9": "Bilingual product design (EN/ES) — i18n, localization across 21 countries"
+      "strength9": "Bilingual product design (EN/ES) for Latin America"
     },
     "openTo": {
       "title": "I am actually open to:",
       "aiRoles": "AI roles",
       "role1": "Applied AI & Implementation Lead",
-      "role2": "Agent Systems Engineer",
-      "role3": "AI Product Engineer",
-      "role4": "Agentic AI Engineer",
-      "role5": "Internal AI Tools Engineer",
+      "role2": "AI Automation Lead",
+      "role3": "AI Enablement & Adoption Lead",
+      "role4": "AI Operations Lead",
+      "role5": "AI Product Lead",
       "role6": "AI Solutions Architect",
-      "role7": "AI Automation Engineer",
-      "role8": "Forward Deployed Engineer",
+      "role7": "Forward Deployed AI Strategist",
+      "role8": "Agent Systems Lead",
       "role9": "AI Solutions Engineer",
       "role10": "Founding Engineer",
       "investment": {
         "title": "What I Bring to Your Team",
-        "desc": "3 live products and 8 AI agents in production • Multi-model LLM orchestration (Claude/GPT/Groq/Grok) • Full-stack: React frontend + Python/Node backend • Oracle Cloud infrastructure running 24/7 • Executive background in digital transformation",
+        "desc": "3 live products and 8 AI agents in production • Multi-model LLM orchestration (Claude/GPT/Groq/Grok) • Full-stack products directed end to end (React, Python, Node.js) • Oracle Cloud infrastructure running 24/7 • Executive background in digital transformation",
         "button": "Deck"
       },
       "hybrid": {
@@ -690,7 +690,7 @@
         "item2": "Founder discipline: I treat every project like my own — ownership, urgency, zero waste",
         "item3": "7 years executive management + AI implementation directed since January 2025 = systems thinking + execution speed"
       },
-      "closing": "Explore my resume",
+      "closing": "Explore my profile",
       "wiki": "Explore my WIKI"
     }
   },
@@ -706,7 +706,7 @@
     "nextSteps": {
       "title": "Roadmap:",
       "step1": "Growing EspaLuz for families settling in Latin America, on the web, WhatsApp and Telegram.",
-      "step2": "AILA (Adaptive Intelligent Life Assistant) orchestration layer — unified agent communication bus, shared memory, strategic planning across all 10 agents",
+      "step2": "AILA (Adaptive Intelligent Life Assistant) orchestration layer — unified agent communication bus, shared memory, strategic planning across all 8 agents",
       "step3": "Exploring partnerships with EdTech and AI-first companies in Panama and beyond",
       "step4": "Open to the right role: leading AI implementation with a team that ships to real users.",
       "step1Pre": "Growing",
@@ -719,7 +719,9 @@
       "badge2": "EVM Chains",
       "badge3": "Agent Ownership",
       "badge4": "In Development"
-    }
+    },
+    "deckNote": "I'm not fundraising right now: my focus is client work and the right role. The deck is here for anyone curious about where AIdeazz is going.",
+    "deckButton": "AIdeazz vision deck"
   },
   "otherProducts": {
     "title": "Other Products in My Portfolio",

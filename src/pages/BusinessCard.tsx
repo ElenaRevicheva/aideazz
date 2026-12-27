@@ -563,10 +563,11 @@ export default function BusinessCard() {
   const techStackByCategory = {
     "Backend": ["Python", "Node.js", "TypeScript", "Flask", "FastAPI", "Express.js", "Gunicorn"],
     "Frontend": ["React", "Vite", "Tailwind CSS", "shadcn/ui", "Framer Motion", "i18next"],
-    "AI / LLM": ["Claude Opus 4.8", "Claude Sonnet 4.5", "Groq (open-model inference)", "OpenAI GPT", "Whisper", "Flux 2 Pro", "Luma Ray 3", "edge-tts", "LangChain", "LangGraph", "pgvector (RAG)", "MCP", "Eliza OS"],
-    "Database & Infra": ["Oracle Autonomous DB 26ai (mTLS)", "PostgreSQL", "SQLite", "Oracle Cloud (OCI)", "systemd", "PM2", "Docker"],
-    "Integrations": ["GitHub API", "Telegram Bot API", "WhatsApp Cloud API", "Twitter API v2", "PayPal IPN", "Buffer", "Make.com", "CCXT (5 exchanges)", "Playwright"],
-    "Web3": ["Polygon", "Thirdweb SDK", "IPFS", "4everland", "MetaMask"]
+    "AI / LLM": ["Claude (Sonnet, Fable)", "Groq (open-model inference)", "OpenAI GPT", "Whisper", "Flux", "Luma", "edge-tts", "LangChain", "LangGraph", "pgvector (RAG)", "Eval harness (1,900+ daily checks)", "LLM-as-judge", "MCP"],
+    "Database & Infra": ["Oracle Autonomous Database (mTLS)", "PostgreSQL", "SQLite", "Oracle Cloud (OCI)", "systemd", "PM2", "4everland"],
+    "Integrations": ["GitHub API", "Telegram Bot API", "WhatsApp Cloud API", "PayPal IPN", "Buffer", "Make.com", "Playwright"],
+    // 27 Dec 2026 (Elena): not running today, but real work, so it stays visible here
+    "Earlier builds": ["Eliza OS", "Docker", "X (Twitter) API", "CCXT", "Polygon", "Thirdweb SDK", "IPFS", "MetaMask"]
   };
 
   const coreStrengths: string[] = [
@@ -1033,7 +1034,8 @@ export default function BusinessCard() {
                     <p className="text-xs text-gray-300 mb-3">
                       {t('section2.vibeAdvantage.desc')}
                     </p>
-                    <div className="grid grid-cols-2 gap-4 mt-3 text-xs">
+                    {/* 27 Dec 2026 (Elena): unproven cost numbers hidden; texts kept in locales (vibeAdvantage.traditional*, vibeCost, result) */}
+                    {false && (<><div className="grid grid-cols-2 gap-4 mt-3 text-xs">
                       <div>
                         <p className="text-gray-400">{t('section2.vibeAdvantage.traditional')}</p>
                         <p className="text-white">{t('section2.vibeAdvantage.traditionalCost')}</p>
@@ -1045,7 +1047,7 @@ export default function BusinessCard() {
                     </div>
                     <p className="text-xs text-purple-300 mt-2">
                       {t('section2.vibeAdvantage.result')}
-                    </p>
+                    </p></>)}
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-6">
@@ -1130,8 +1132,8 @@ export default function BusinessCard() {
                           <span className="text-sm px-3 py-2 bg-blue-600/30 border border-blue-400/50 rounded-lg font-medium hover:bg-blue-600/40 transition-all">{t('section2.openTo.role6')}</span>
                           <span className="text-sm px-3 py-2 bg-blue-600/30 border border-blue-400/50 rounded-lg font-medium hover:bg-blue-600/40 transition-all">{t('section2.openTo.role7')}</span>
                           <span className="text-sm px-3 py-2 bg-blue-600/30 border border-blue-400/50 rounded-lg font-medium hover:bg-blue-600/40 transition-all">{t('section2.openTo.role8')}</span>
-                          <span className="text-sm px-3 py-2 bg-blue-600/30 border border-blue-400/50 rounded-lg font-medium hover:bg-blue-600/40 transition-all">{t('section2.openTo.role9')}</span>
-                          <span className="text-sm px-3 py-2 bg-blue-600/30 border border-blue-400/50 rounded-lg font-medium hover:bg-blue-600/40 transition-all">{t('section2.openTo.role10')}</span>
+                          {/* 27 Dec 2026 (Elena): role9 + role10 (engineer titles) hidden; texts kept in locales */}{false && <span className="text-sm px-3 py-2 bg-blue-600/30 border border-blue-400/50 rounded-lg font-medium hover:bg-blue-600/40 transition-all">{t('section2.openTo.role9')}</span>}
+                          {false && <span className="text-sm px-3 py-2 bg-blue-600/30 border border-blue-400/50 rounded-lg font-medium hover:bg-blue-600/40 transition-all">{t('section2.openTo.role10')}</span>}
                         </div>
                       </div>
 
@@ -1143,22 +1145,18 @@ export default function BusinessCard() {
                         <ul className="text-sm text-gray-200 space-y-3">
                           <li className="flex items-start gap-2">
                             <span className="text-green-400 text-sm leading-5">✦</span>
-                            <a
-                              href="/pitch.html"
-                              target="_blank"
-                              rel="noreferrer"
-                              onClick={(e) => e.stopPropagation()}
+                            <span
                               className="relative group/link"
                             >
                               <span className="relative">
                                 {t('section2.openTo.hybrid.item1')}
                                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-green-400 to-blue-400 group-hover/link:w-full transition-all duration-300" />
                               </span>
-                              <span className="inline-flex items-center gap-1 ml-2 px-2 py-0.5 bg-gradient-to-r from-green-600 to-blue-600 rounded text-xs font-bold text-white opacity-0 group-hover/link:opacity-100 transition-opacity">
+                              {/* 27 Dec 2026 (Elena): deck lives on the back side (vision page); this badge hidden */}{false && (<span className="inline-flex items-center gap-1 ml-2 px-2 py-0.5 bg-gradient-to-r from-green-600 to-blue-600 rounded text-xs font-bold text-white opacity-0 group-hover/link:opacity-100 transition-opacity">
                                 {t('section2.openTo.hybrid.item1Button')}{' '}
                                 <span className="group-hover/link:translate-x-0.5 transition-transform">→</span>
-                              </span>
-                            </a>
+                              </span>)}
+                            </span>
                           </li>
                           <li className="flex items-start gap-2">
                             <span className="text-green-400 text-sm leading-5">✦</span>
@@ -1473,7 +1471,8 @@ export default function BusinessCard() {
                   </div>
 
                   <div className="mb-8 flex justify-center gap-3 flex-wrap">
-                    <a
+                    {/* 27 Dec 2026 (Elena): deck moved into the vision section below; this copy hidden */}
+                    {false && (<a
                       href="/pitch.html"
                       target="_blank"
                       rel="noreferrer"
@@ -1483,7 +1482,7 @@ export default function BusinessCard() {
                       <FileText className="w-4 h-4 shrink-0" />
                       {t('section2.openTo.hybrid.item1Button')}
                       <ExternalLink className="w-4 h-4 shrink-0" />
-                    </a>
+                    </a>)}
                     <a
                       href="https://podcast.aideazz.xyz"
                       target="_blank"
@@ -1606,6 +1605,22 @@ export default function BusinessCard() {
                           {t('section3.nextSteps.step4')}
                         </li>
                       </ul>
+                    </div>
+
+                    {/* 27 Dec 2026 (Elena): her startup matters; the deck stays visible here, with a clear "not fundraising now" line */}
+                    <div className="pf-deck pt-5 mt-5 text-center">
+                      {/* 27 Dec 2026 (Elena): no sentence, button only; deckNote kept in locales */}{false && <p className="text-sm text-gray-300 mb-3 max-w-2xl mx-auto">{t('section3.deckNote')}</p>}
+                      <a
+                        href="/pitch.html"
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-sm font-semibold text-white transition-all"
+                      >
+                        <FileText className="w-4 h-4 shrink-0" />
+                        {t('section3.deckButton')}
+                        <ExternalLink className="w-4 h-4 shrink-0" />
+                      </a>
                     </div>
 
                     {/* Web3 Section: hidden 26 Dec 2026 (Elena: not promoted on the portfolio); kept, change false to true to show */}

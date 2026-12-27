@@ -620,7 +620,7 @@
       "subtitle": "Agente autónomo de redes sociales",
       "desc": "Un agente para X que gestiona por sí solo la cuenta de una marca: convierte datos en vivo en publicaciones, encuentra conversaciones relevantes en tiempo real y participa en ellas, y pasa cada publicación por un control de riesgo integrado antes de publicarla.",
       "traction": "~200 seguidores en X • Educación cripto para principiantes • Paper trading con resultados transparentes",
-      "tech": "Node.js, Eliza OS, X API v2 (filtered stream), CoinGecko API, Claude and Groq (failover), live dashboard, PM2, Oracle Cloud",
+      "tech": "Node.js, Eliza OS, X API (filtered stream), CoinGecko API, Claude and Groq (failover), live dashboard, PM2, Oracle Cloud",
       "action": "Seguir en X",
       "badge": "EN VIVO"
     },
@@ -635,15 +635,15 @@
       "text": "7 años en E-gobierno Ruso como Directora Ejecutiva en Gestión de Proyectos IT y CLO. Reubicada a Panamá en 2022 — de la gestión ejecutiva a la implementación de IA aplicada, dirigiendo agentes de código IA para construir y operar 3 productos en vivo y 8 agentes de IA en producción, que resuelven problemas reales en aprendizaje de idiomas, automatización de empleo, revisión de código y generación de contenido."
     },
     "timeline": {
-      "title": "Marzo 2025 — Junio 2026",
-      "subtitle": "15 Meses de Producción",
+      "title": "Enero 2025 — hoy",
+      "subtitle": "2 años lanzando productos",
       "keyStats": "Resultado:",
       "stat1": "15 repositorios · 3 productos en vivo · 8 agentes de IA en producción (TypeScript, Python, Node.js)",
-      "stat2": "LangGraph pipelines · pgvector RAG · LangChain · tests de evaluación propios · 9+ servicios IA/ML integrados"
+      "stat2": "LangGraph pipelines · pgvector RAG · LangChain · arnés de evaluación (más de 1.900 pruebas cada mañana) · LLM como juez · 9+ servicios IA/ML integrados"
     },
     "vibeAdvantage": {
       "title": "DESARROLLO ASISTIDO POR IA A ESCALA",
-      "desc": "3 productos en vivo y 8 agentes de IA en producción desde enero de 2025, por <$15K de costo total de infraestructura — dirigiendo Claude Code, Cursor, LangGraph y orquestación multi-modelo:",
+      "desc": "Construido y operado por una sola persona que dirige agentes de código IA: 3 productos en vivo y 8 agentes de IA, funcionando 24/7 en Oracle Cloud, con respaldo entre cinco proveedores de IA que usa primero los gratuitos.",
       "traditional": "Equipo Tradicional:",
       "traditionalCost": "$900K+/año",
       "vibeCoding": "Dirigido con IA:",
@@ -657,30 +657,30 @@
       "title": "Competencias Clave",
       "strength1": "Orquestación LLM multi-modelo — Claude, GPT, Groq con enrutamiento por costo/complejidad",
       "strength2": "Arquitectura de agentes autónomos — memoria persistente, event-driven, auto-recuperación",
-      "strength3": "Ingeniería full-stack — frontend React/TypeScript + backend Python/Node.js",
-      "strength4": "Pipelines IA multi-modal — texto, voz (TTS/Whisper), imagen (Flux 2 Pro), video multi-proveedor (Luma/Runway/Veo/Kling), ensamblaje automático de películas (ffmpeg), OCR",
-      "strength5": "Entrega cross-platform — Web, Telegram, WhatsApp, Twitter, blockchain",
+      "strength3": "Productos full-stack de principio a fin: front end React/TypeScript y back end Python/Node.js, construidos por agentes de código IA según mis especificaciones; yo los reviso, los pruebo y los opero en producción",
+      "strength4": "Pipelines IA multi-modal — texto, voz (TTS/Whisper), imagen (Flux), video multi-proveedor (Luma/Runway/Veo/Kling), ensamblaje automático de películas (ffmpeg), OCR",
+      "strength5": "Entrega cross-platform — Web, Telegram, WhatsApp; proyectos anteriores en X (Twitter) y blockchain",
       "strength6": "Infraestructura y DevOps — Oracle Cloud, systemd, PM2, mTLS, CI/CD",
       "strength7": "Ejecución 0→1 — 3 productos en vivo y 8 agentes de IA en producción",
       "strength8": "Desarrollo asistido por IA — Claude Code, Cursor, prototipado rápido a producción",
-      "strength9": "Diseño de producto bilingüe (EN/ES) — i18n, localización en 21 países"
+      "strength9": "Diseño de producto bilingüe (EN/ES) para América Latina"
     },
     "openTo": {
       "title": "Estoy abierta a:",
       "aiRoles": "Roles de IA",
       "role1": "Líder de IA Aplicada e Implementación",
-      "role2": "Ingeniera de Sistemas de Agentes",
-      "role3": "Ingeniera de Producto IA",
-      "role4": "Ingeniera de IA Agéntica",
-      "role5": "Ingeniera de Herramientas IA Internas",
+      "role2": "Líder de Automatización con IA",
+      "role3": "Líder de Habilitación y Adopción de IA",
+      "role4": "Líder de Operaciones de IA",
+      "role5": "Líder de Producto de IA",
       "role6": "Arquitecta de Soluciones IA",
-      "role7": "Ingeniera de Automatización con IA",
-      "role8": "Forward Deployed Engineer",
+      "role7": "Estratega de IA Forward Deployed",
+      "role8": "Líder de Sistemas de Agentes",
       "role9": "Ingeniera de Soluciones de IA",
       "role10": "Founding Engineer",
       "investment": {
         "title": "Lo Que Aporto a Tu Equipo",
-        "desc": "3 productos en vivo y 8 agentes de IA en producción • Orquestación LLM multi-modelo (Claude/GPT/Groq/Grok) • Full-stack: frontend React + backend Python/Node • Infraestructura Oracle Cloud 24/7 • Experiencia ejecutiva en transformación digital",
+        "desc": "3 productos en vivo y 8 agentes de IA en producción • Orquestación LLM multi-modelo (Claude/GPT/Groq/Grok) • Productos full-stack dirigidos de principio a fin (React, Python, Node.js) • Infraestructura Oracle Cloud 24/7 • Experiencia ejecutiva en transformación digital",
         "button": "Deck"
       },
       "hybrid": {
@@ -690,7 +690,7 @@
         "item2": "Disciplina de fundadora: trato cada proyecto como propio — ownership, urgencia, cero desperdicio",
         "item3": "7 años de gestión ejecutiva + dirigiendo implementación de IA desde enero de 2025 = pensamiento sistémico + velocidad de ejecución"
       },
-      "closing": "Explora mi currículum",
+      "closing": "Explora mi perfil",
       "wiki": "Explora mi WIKI"
     }
   },
@@ -706,7 +706,7 @@
     "nextSteps": {
       "title": "Hoja de Ruta:",
       "step1": "Hacer crecer EspaLuz para las familias que se establecen en América Latina, en la web, WhatsApp y Telegram.",
-      "step2": "Capa de orquestación AILA (Adaptive Intelligent Life Assistant) — bus de comunicación unificado entre agentes, memoria compartida, planificación estratégica para los 10 agentes",
+      "step2": "Capa de orquestación AILA (Adaptive Intelligent Life Assistant) — bus de comunicación unificado entre agentes, memoria compartida, planificación estratégica para los 8 agentes",
       "step3": "Explorar alianzas con EdTech y empresas AI-first en Panamá y más allá",
       "step4": "Abierta al puesto adecuado: liderar la implementación de IA con un equipo que entrega a usuarios reales.",
       "step1Pre": "Hacer crecer",
@@ -719,7 +719,9 @@
       "badge2": "Cadenas EVM",
       "badge3": "Propiedad de Agentes",
       "badge4": "En Desarrollo"
-    }
+    },
+    "deckNote": "Ahora mismo no estoy buscando inversión: mi foco es el trabajo con clientes y el rol adecuado. El deck está aquí para quien quiera ver hacia dónde va AIdeazz.",
+    "deckButton": "Deck de la visión de AIdeazz"
   },
   "otherProducts": {
     "title": "Otros Productos en Mi Portafolio",
