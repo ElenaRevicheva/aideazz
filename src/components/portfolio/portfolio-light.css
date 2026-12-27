@@ -360,3 +360,13 @@
 @media (max-width:640px){.pf-light .pf-stat-n,.pf-light .pf-stats-side .pf-stat-n{font-size:clamp(28px,9vw,44px) !important;white-space:nowrap}}
 @media (max-width:640px){.pf-light .pf-stat-n{letter-spacing:0 !important;padding:0 .08em !important}.pf-light .pf-stat-n+div{letter-spacing:.08em !important}}
 @media (max-width:640px){.pf-light .pf-stats-side .pf-stat{padding-left:2px !important;padding-right:2px !important}.pf-light .pf-stat-n,.pf-light .pf-stats-side .pf-stat-n{font-size:clamp(26px,8.2vw,40px) !important;padding:0 !important}}
+
+/* 27 Dec (Elena): back-side films as large as the front-side films.
+   Phone/tablet: the film ignores the back card's inner padding (p-5 / sm:p-8), like the front films.
+   Laptop: the film column gets the same share as on the front (about 678px of the row). */
+@media (max-width:639px){.pf-light .pf-pair .pf-pair-film{margin-left:-20px;margin-right:-20px;width:auto !important}}
+@media (min-width:640px) and (max-width:1023px){.pf-light .pf-pair .pf-pair-film{margin-left:-32px;margin-right:-32px;width:auto !important}}
+@media (min-width:1024px){
+  .pf-light .pf-pair{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+  .pf-light .pf-pair.pf-pair-rev,.pf-light .pf-pair.pf-pair-has-aside{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+}
