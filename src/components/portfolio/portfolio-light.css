@@ -377,3 +377,16 @@
 @media (max-width:700px){.pf-light .pf-stage{padding:10px 10px 24px}}
 @media (max-width:700px){.pf-light .pf-front-pad{padding-top:22px}}
 @media (min-width:701px){.pf-light .pf-front-pad{padding-top:32px}}
+
+/* 27 Dec 2026 (Elena): 'Start your project' the same size as 'Let's Build'; dark buttons in warm charcoal instead of black. Text colour unchanged. */
+.pf-light a.pf-punch-cta{padding:8px 16px !important;font-size:15px !important;border-radius:12px !important;width:auto !important;min-width:219px;line-height:1.6}
+@media (max-width:639px){.pf-light a.pf-punch-cta{font-size:14px !important;min-width:153px}}
+.pf-light .pf-tb-lang span.on,.pf-light .pf-tb-cta,.pf-tb-cta,.pf-light header button[class~="from-purple-600"],.pf-light .bg-gradient-to-r.from-purple-600.to-pink-600,.pf-light .fs-sheet .fs-btn.fs-b1{background:#3a3631 !important;background-image:none !important}
+.pf-light .pf-tb-cta:hover,.pf-light .bg-gradient-to-r.from-purple-600.to-pink-600:hover,.pf-light .fs-sheet .fs-btn.fs-b1:hover{background:#2f2c28 !important}
+
+/* 27 Dec 2026 (Elena): zig-zag on big screens - video left, then video right, alternating down the page (phones stay stacked). */
+@media (min-width:900px){
+  .pf-light .pf-zig > .fs-sheet.fs-row:nth-child(odd){grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+  .pf-light .pf-zig > .fs-sheet.fs-row:nth-child(odd) .media{order:2}
+  .pf-light .pf-zig > .fs-sheet.fs-row:nth-child(odd) .fs-body{order:1}
+}

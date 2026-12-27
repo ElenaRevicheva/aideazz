@@ -168,7 +168,7 @@ function WhatIBuildBlock({ onCta }: { onCta?: () => void }) {
         <a
           href="#portfolio-inquiry-form"
           onClick={goToForm}
-          className="mt-4 inline-flex items-center justify-center gap-2 w-full sm:w-auto mx-auto px-6 py-3 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-sm sm:text-base font-semibold text-white shadow-lg shadow-purple-500/25 transition-all"
+          className="pf-punch-cta mt-4 inline-flex items-center justify-center gap-2 w-full sm:w-auto mx-auto px-6 py-3 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-sm sm:text-base font-semibold text-white shadow-lg shadow-purple-500/25 transition-all"
         >
           {t('whatIBuild.punchCta')}
           <ArrowRight className="w-4 h-4" />
@@ -554,6 +554,12 @@ export default function BusinessCard() {
     </FilmSheet>
   );
 
+  // 27 Dec 2026 (Elena): one section 'AI systems in production', ordered by what a visitor can check fastest.
+  const PRODUCT_ORDER = ['geo', 'espaluz', 'atlas', 'cmo', 'cto'];
+  const allProducts = [...aiCoFounders, ...agents];
+  const productsInOrder = PRODUCT_ORDER.map((k) => allProducts.find((a) => a.title === t(`section1.${k}.title`))).filter(Boolean) as Agent[];
+  const restProducts = allProducts.filter((a) => !productsInOrder.includes(a));
+
   const techStackByCategory = {
     "Backend": ["Python", "Node.js", "TypeScript", "Flask", "FastAPI", "Express.js", "Gunicorn"],
     "Frontend": ["React", "Vite", "Tailwind CSS", "shadcn/ui", "Framer Motion", "i18next"],
@@ -767,11 +773,11 @@ export default function BusinessCard() {
                 >
                   <div className="flex items-center gap-3 mb-6">
                     <Cpu className="w-6 h-6 text-purple-400" />
-                    <h2 className="text-2xl font-bold">{t('section1.cofounderTitle')}</h2>
+                    <h2 className="text-2xl font-bold">{t('section1.productsTitle')}</h2>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-8">
-                    {aiCoFounders.map((agent) => renderFilmCard(agent))}
+                  <div className="pf-zig grid grid-cols-1 gap-8">
+                    {productsInOrder.map((agent) => renderFilmCard(agent))}
                   </div>
                 </motion.section>
 
@@ -887,7 +893,8 @@ export default function BusinessCard() {
                   </div>
                 </motion.div>
 
-                {/* LIVE AI PRODUCTS */}
+                {/* LIVE AI PRODUCTS: 27 Dec 2026 (Elena) all products moved into the one section above; this one shows only a product missing from PRODUCT_ORDER, so nothing can vanish. */}
+                {restProducts.length > 0 && (
                 <motion.section 
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -899,10 +906,10 @@ export default function BusinessCard() {
                     <h2 className="text-2xl font-bold">{t('section1.title')}</h2>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-8">
-                    {agents.map((agent) => renderFilmCard(agent))}
+                  <div className="pf-zig grid grid-cols-1 gap-8">
+                    {restProducts.map((agent) => renderFilmCard(agent))}
                   </div>
-                </motion.section>
+                </motion.section>)}
 
                 {/* OTHER PRODUCTS */}
                 <motion.section 
