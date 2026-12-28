@@ -1308,6 +1308,9 @@ export default function BusinessCard() {
                     </motion.a>
                   </div>
 
+                  {/* 28 Dec 2026 (Elena): lighthouse film fills the empty space beside the form */}
+                  <FilmSheet film="lighthouse" className="fs-filmonly pf-ct-film"><span /></FilmSheet>
+
                   {/* Phase 3: same inquiry + reCAPTCHA as homepage → Oracle business_leads (see CTO AIPA inquiry-proxy) */}
                   <div
                     className="pf-ct-form mb-10 max-w-xl mx-auto text-left"
@@ -1319,6 +1322,9 @@ export default function BusinessCard() {
                       className="max-w-xl mx-auto text-left relative z-20 pointer-events-auto rounded-2xl border border-purple-500/25 bg-white/[0.04] p-6 sm:p-8 scroll-mt-24"
                     />
                   </div>
+
+                  {/* 28 Dec 2026: credit for the real photo behind the lighthouse film (licence requires it) */}
+                  <p className="pf-credits pf-ct-credit text-[11px] text-gray-500 leading-relaxed" onClick={(e) => e.stopPropagation()}>Lighthouse photo by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Lighthouse_Panama_Kanal.jpg" target="_blank" rel="noreferrer">Aah-Yeah</a> (CC BY 2.0), relit to dusk and animated</p>
 
                   {/* Newsletter — double opt-in into Oracle newsletter_subscribers, separate from the lead path */}
                   <div
