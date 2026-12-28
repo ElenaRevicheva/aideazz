@@ -139,12 +139,13 @@ function WhatIBuildBlock({ onCta }: { onCta?: () => void }) {
                   <a href={s.link.href || t(s.link.hrefKey)} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}
                     className="pf-svc-link mt-1.5 inline-block text-[11px] sm:text-xs font-semibold text-purple-300 underline underline-offset-2">{t(s.link.labelKey)}</a>
                 )}
+                {/* 28 Dec 2026 (Elena): Start a project sits inside More, after the description, so the cards are not a row of identical buttons */}
+                <button type="button" onClick={goToForm}
+                  aria-label={`${t(s.titleKey)} — ${t('whatIBuild.ctaHint')}`}
+                  className="pf-svc-cta mt-auto pt-2 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-purple-300 self-start">
+                  {t('whatIBuild.ctaHint')} <ArrowRight className="w-3 h-3" />
+                </button>
               </details>
-              <button type="button" onClick={goToForm}
-                aria-label={`${t(s.titleKey)} — ${t('whatIBuild.ctaHint')}`}
-                className="pf-svc-cta mt-auto pt-2 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-purple-300 self-start">
-                {t('whatIBuild.ctaHint')} <ArrowRight className="w-3 h-3" />
-              </button>
             </div>
           </div>
           );
