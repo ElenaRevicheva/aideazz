@@ -19,7 +19,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=az1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -719,6 +719,8 @@
         .grid-bg { opacity:.35; }
         * { text-shadow:none !important; }
 important; }
+        /* 28 Dec 2026 (Elena): intro paragraphs in the portfolio's reading font */
+        .lead { font-family:'Manrope', var(--sans) !important; font-weight:400; line-height:1.62 !important; letter-spacing:0 !important; }
     </style>
 </head>
 <body>
@@ -952,7 +954,7 @@ important; }
                         <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;margin-top:10px;">The technical co-founder as software: <span class="mono" style="color:var(--cyan);">/code</span> and <span class="mono" style="color:var(--cyan);">/fix</span> open real pull requests from a phone, <strong style="color:var(--text);">a human keeps the last click</strong>, and a synthetic lead runs the whole pipeline daily at 07:45 — silent on pass, alerting on failure. Multi-model routing with explicit cost reasoning.</p>
                         <div class="flex-wrap mt-m">
                             <a href="https://t.me/aitcf_aideazz_bot" class="btn btn-primary" target="_blank">CTO AIPA Bot</a>
-                            <a href="https://webhook.aideazz.xyz/doc/nine-systems" class="btn" target="_blank" rel="noopener">Provenance dossier</a>
+                            <!-- 28 Dec 2026 (Elena): stale 24 Aug dossier hidden, kept: <a href="https://webhook.aideazz.xyz/doc/nine-systems" class="btn" target="_blank" rel="noopener">Provenance dossier</a> -->
                         </div>
                     </div>
                 </div>
@@ -1279,7 +1281,7 @@ important; }
                 </div>
             </div>
 
-            <div class="honest"><span>honest note:</span> The products were built first for my own needs; paid client work started in November 2026, and the focus now is the next client and the right role. These are the real numbers — the story is strong enough without inflation. Every figure is traceable: <a href="https://webhook.aideazz.xyz/doc/nine-systems" class="link" target="_blank" rel="noopener">nine systems and why they exist</a> — the provenance dossier, read from production.</div>
+            <div class="honest"><span>honest note:</span> The products were built first for my own needs; paid client work started in November 2026, and the focus now is the next client and the right role. These are the real numbers — the story is strong enough without inflation. Every figure is traceable: <a href="/sop-ai-ops.html" class="link" target="_blank" rel="noopener">how the fleet is operated</a> — plain status and proof from production.</div>
         </div>
     </div>
 
@@ -1445,15 +1447,17 @@ important; }
                 </div>
                 <div class="flex-wrap mt-m">
                     <a href="https://aideazz.xyz/portfolio" class="btn btn-primary" target="_blank" data-i18n="ask.btn.portfolio">Portfolio →</a>
+                    <a href="https://aideazz.xyz/Elena_Revicheva_Professional_Outlook_2026.pdf" class="btn" target="_blank" rel="noopener">Professional Outlook (PDF)</a>
+                    <a href="https://aideazz.xyz/AIdeazz_AI_Growth_Operator_2026.pdf" class="btn" target="_blank" rel="noopener">AI Growth Operator (PDF)</a>
                     <a href="https://aideazz.xyz/ai-ops-wiki.html" class="btn" target="_blank">AI Ops Wiki</a>
                     <a href="/sop-ai-ops.html" class="btn" target="_blank" style="border-color:rgba(242,192,99,0.35);color:#f2c063;">AI Operations SOP</a>
-                    <a href="https://webhook.aideazz.xyz/doc/nine-systems" class="btn" target="_blank" rel="noopener">Systems dossier</a>
+                    <!-- 28 Dec 2026 (Elena): stale 24 Aug dossier hidden, kept: <a href="https://webhook.aideazz.xyz/doc/nine-systems" class="btn" target="_blank" rel="noopener">Systems dossier</a> -->
                     <a href="https://aideazz.xyz/atlas" class="btn" target="_blank" rel="noopener">Atlas radar</a>
                     <a href="https://aideazz.xyz/api" class="btn" target="_blank">Free AI Visibility Audit</a>
                     <a href="https://aideazz.xyz/blog" class="btn" target="_blank">Blog</a>
                     <a href="https://podcast.aideazz.xyz/" class="btn" target="_blank" rel="noopener">Podcast</a>
                     <a href="https://atuona.xyz/aifilmstudio/" class="btn" target="_blank" rel="noopener">AI Film Studio</a>
-                    <a href="https://wa.me/50766623757" class="btn" target="_blank" data-i18n="ask.btn.demo">Try EspaLuz Demo</a>
+                    <a href="https://app.espaluz.lat/" class="btn" target="_blank" rel="noopener" data-i18n="ask.btn.demo">EspaLuz app</a>
                     <a href="https://github.com/ElenaRevicheva" class="btn" target="_blank">GitHub</a>
                 </div>
             </div>
@@ -1598,7 +1602,7 @@ important; }
         'ask.b.b': 'Hacer crecer EspaLuz con familias en América Latina, extender el runway de infraestructura y probar la retención con un pequeño presupuesto de marketing.',
         'hero.sub': 'Construido primero para necesidades reales, y operado en producción. <span style="color:#f2c063;">Meta principal: el rol o el cliente adecuado — liderar la implementación de IA.</span> Abierta a inversión alineada y a conversaciones con aceleradoras.',
         'ask.btn.portfolio': 'Portafolio →',
-        'ask.btn.demo': 'Probar EspaLuz Demo',
+        'ask.btn.demo': 'App de EspaLuz',
         'esp.sub': 'Español ↔ Inglés · contexto consciente de la familia · WhatsApp + Telegram + Web',
         'esp.signal': '51 personas y familias reales usaron EspaLuz hasta fines de noviembre de 2026 — un conteo de producción, sin cuentas de prueba, y con <strong style="color:var(--text);">cero gasto en marketing</strong>. Las suscripciones funcionan con PayPal; convertir la primera conversación en una suscripción es el foco actual.',
         'aug.label': 'AGOSTO 2026 · TECH QUE SE ENTREGÓ',
