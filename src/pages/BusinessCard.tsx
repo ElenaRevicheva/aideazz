@@ -1528,7 +1528,7 @@ export default function BusinessCard() {
                   </div>
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
-                  <div className="pf-pair pf-pair-rev pf-pair-has-aside">
+                  <div className="pf-pair pf-pair-rev pf-pair-has-aside pf-aside-top">
                     <FilmSheet film="flamenco" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
                     <div className="pf-pair-body">
                     {/* 27 Dec 2026 (Elena): honesty story beside the boats film */}<div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g5k')}</div><p>{t('cardBack.goals.g5')}</p></div>
@@ -1626,7 +1626,8 @@ export default function BusinessCard() {
                     </div>
 
                     {/* 27 Dec 2026 (Elena): her startup matters; the deck stays visible here, with a clear "not fundraising now" line */}
-                    <div className="pf-deck pt-5 mt-5 flex flex-wrap justify-center gap-3">
+                    {/* 28 Dec 2026 (Elena): deck button moved under "Why I built first"; this row hidden, change false to true to show */}
+                    {false && (<div className="pf-deck pt-5 mt-5 flex flex-wrap justify-center gap-3">
                       {/* 27 Dec 2026 (Elena): no sentence, button only; deckNote kept in locales */}{false && <p className="text-sm text-gray-300 mb-3 max-w-2xl mx-auto">{t('section3.deckNote')}</p>}
                       <a
                         href="/pitch.html"
@@ -1651,7 +1652,7 @@ export default function BusinessCard() {
                         {t('contact.forInvestorsLink')}
                         <ExternalLink className="w-4 h-4 shrink-0" />
                       </a>)}
-                    </div>
+                    </div>)}
 
                     {/* Web3 Section: hidden 26 Dec 2026 (Elena: not promoted on the portfolio); kept, change false to true to show */}
                     {false && (<div className="pt-5 border-t border-white/10">
@@ -1681,7 +1682,7 @@ export default function BusinessCard() {
                     </div>)}
                   </div>
                     </div>
-                    <div className="pf-pair-aside">{/* 27 Dec 2026 (Elena): g4 shown again in her own words ("Why I built first") */}<div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g4k')}</div><p>{t('cardBack.goals.g4')}</p>{/* 28 Dec 2026 (Elena): g4b merged into g4, key kept */}</div></div>
+                    <div className="pf-pair-aside">{/* 27 Dec 2026 (Elena): g4 shown again in her own words ("Why I built first") */}<div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g4k')}</div><p>{t('cardBack.goals.g4')}</p>{/* 28 Dec 2026 (Elena): g4b merged into g4, key kept */}</div>{/* 28 Dec 2026 (Elena): deck button sits under "Why I built first" */}<div className="pf-deck mt-6"><a href="/pitch.html" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-sm font-semibold text-white transition-all"><FileText className="w-4 h-4 shrink-0" />{t('section3.deckButton')}<ExternalLink className="w-4 h-4 shrink-0" /></a></div></div>
                   </div>
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}

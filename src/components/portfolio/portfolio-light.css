@@ -445,3 +445,9 @@
 .pf-light .pf-tb-links{gap:26px}
 .pf-light .pf-tb-links a{font-size:20px}
 @media (max-width:700px){.pf-light .pf-tb-name{font-size:18px}}
+
+/* 28 Dec 2026 (Elena): "Why I built first" sits right under its film, deck button under it */
+@media (min-width:900px){.pf-light .pf-pair.pf-aside-top .pf-pair-aside{align-self:start;margin-top:28px}}
+/* 28 Dec 2026 (Elena): small "Start a project" links get the same charcoal as the Podcast button */
+.pf-light .pf-svc-cta{background:#4a4540 !important;color:#fff !important;padding:6px 12px !important;border-radius:10px;margin-top:10px}
+.pf-light .pf-svc-cta:hover{background:#3d3934 !important}
