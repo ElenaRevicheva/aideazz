@@ -1667,7 +1667,7 @@ export default function BusinessCard() {
                     </div>)}
                   </div>
                     </div>
-                    <div className="pf-pair-aside">{/* 27 Dec 2026 (Elena): g4 shown again in her own words ("Why I built first") */}<div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g4k')}</div><p>{t('cardBack.goals.g4')}</p><p>{t('cardBack.goals.g4b')}</p></div></div>
+                    <div className="pf-pair-aside">{/* 27 Dec 2026 (Elena): g4 shown again in her own words ("Why I built first") */}<div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g4k')}</div><p>{t('cardBack.goals.g4')}</p>{/* 28 Dec 2026 (Elena): g4b merged into g4, key kept */}</div></div>
                   </div>
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
