@@ -414,3 +414,24 @@
 .pf-light #track .text-sm{font-size:16px !important;line-height:1.6 !important}
 /* 27 Dec 2026 (Elena): space between the WhatsApp button and "For businesses:" */
 .pf-light .pf-ct-biz{margin-top:36px !important}
+
+/* 28 Dec 2026 (Elena): back-side films melt into the page exactly like the front ones (no frame, soft oval fade),
+   and the side blocks sit right under their film instead of leaving an empty gap. */
+@media (min-width:900px){
+  .pf-light .pf-pair .fs-sheet.pf-pair-film{background:transparent !important;border:0 !important;box-shadow:none !important;overflow:visible}
+  .pf-light .pf-pair .fs-sheet.pf-pair-film .media{aspect-ratio:1/0.62 !important;background:transparent;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%);
+    mask-composite:intersect}
+  .pf-light .pf-pair .fs-sheet.pf-pair-film .plc{padding:13% 14% 44px}
+  .pf-light .pf-pair .fs-sheet.pf-pair-film .q{padding:60px 15% 17% 14%;background:linear-gradient(180deg,rgba(14,10,24,0) 0%,rgba(14,10,24,.42) 45%,rgba(14,10,24,.62) 100%)}
+  .pf-light .pf-pair{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+  .pf-light .pf-pair.pf-pair-rev{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+  .pf-light .pf-pair.pf-pair-has-aside{grid-template-rows:auto 1fr}
+  .pf-light .pf-pair.pf-pair-has-aside .pf-pair-aside{align-self:center}
+  .pf-light .pf-pair.pf-aside-left .pf-pair-aside{align-self:start}
+  .pf-light .pf-pair.pf-aside-left .pf-pair-body{grid-row:1}
+  .pf-light .pf-pair.pf-aside-left .pf-pair-aside{grid-column:1;grid-row:2;margin-top:28px}
+  .pf-light .pf-pair.pf-aside-left .pf-pair-film{grid-row:1 / span 2;align-self:start}
+}

@@ -1435,7 +1435,7 @@ export default function BusinessCard() {
 
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
-                  <div className="pf-pair pf-pair-rev pf-pair-has-aside">
+                  <div className="pf-pair pf-pair-rev pf-pair-has-aside pf-aside-left">
                     <FilmSheet film="amador" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
                     <div className="pf-pair-body">
                     {/* 26 Dec 2026 (Elena): approved goals */}
