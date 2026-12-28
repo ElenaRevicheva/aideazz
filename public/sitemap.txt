@@ -38,6 +38,8 @@ https://aideazz.xyz/geo-manifest.json
 https://aideazz.xyz/humans.txt
 https://aideazz.xyz/CITATION.cff
 https://aideazz.xyz/robots.txt
+https://aideazz.xyz/blog/why-chatgpt-recommends-some-panama-real-estate-agencies-and-ignores-others/
+https://aideazz.xyz/blog/why-chatgpt-recommends-some-panama-real-estate-agencies-and-ignores-others/es/
 https://aideazz.xyz/blog/why-managing-ai-agents-feels-like-running-a-startup/
 https://aideazz.xyz/blog/portfolio-algom-alpha-moved-from-live-products-to-other-products-after-atuona-2026-12-24/
 https://aideazz.xyz/blog/homepage-about-remaining-portfolio-sections-same-positioning-2026-12-23/
