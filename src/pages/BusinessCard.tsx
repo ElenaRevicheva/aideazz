@@ -1460,6 +1460,7 @@ export default function BusinessCard() {
                           </p>
                         </div>
                       </div>
+                      <div className="flex flex-col gap-3 shrink-0">{/* 28 Dec 2026 (Elena): Podcast sits with Read articles */}
                       <Link
                         to="/blog"
                         onClick={(e) => e.stopPropagation()}
@@ -1468,12 +1469,25 @@ export default function BusinessCard() {
                         {t("writing.cta")}
                         <ArrowRight className="w-4 h-4" />
                       </Link>
+                      <a
+                        href="https://podcast.aideazz.xyz"
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-sm font-semibold text-white whitespace-nowrap transition-all shrink-0"
+                      >
+                        <Headphones className="w-4 h-4 shrink-0" />
+                        Podcast
+                        <ExternalLink className="w-4 h-4 shrink-0" />
+                      </a>
+                      </div>
                     </div>
                   </div>
                     </div>
                   </div>
 
-                  <div className="mb-8 flex justify-center gap-3 flex-wrap">
+                  {/* 28 Dec 2026 (Elena): the lone Podcast row moved into the Articles card; this row hidden, change false to true to show */}
+                  {false && (<div className="mb-8 flex justify-center gap-3 flex-wrap">
                     {/* 27 Dec 2026 (Elena): deck moved into the vision section below; this copy hidden */}
                     {false && (<a
                       href="/pitch.html"
@@ -1497,7 +1511,7 @@ export default function BusinessCard() {
                       Podcast
                       <ExternalLink className="w-4 h-4 shrink-0" />
                     </a>
-                  </div>
+                  </div>)}
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
                   <div className="pf-pair">
@@ -1625,8 +1639,8 @@ export default function BusinessCard() {
                         {t('section3.deckButton')}
                         <ExternalLink className="w-4 h-4 shrink-0" />
                       </a>
-                      {/* 27 Dec 2026 (Elena): the AIdeazz MVP link returned, next to the deck */}
-                      <a
+                      {/* 27 Dec 2026 (Elena): the AIdeazz MVP link returned, next to the deck. 28 Dec: moved into the deck itself; this copy hidden, change false to true to show */}
+                      {false && (<a
                         href="https://aideazz.xyz/"
                         target="_blank"
                         rel="noreferrer"
@@ -1636,7 +1650,7 @@ export default function BusinessCard() {
                         <Globe className="w-4 h-4 shrink-0" />
                         {t('contact.forInvestorsLink')}
                         <ExternalLink className="w-4 h-4 shrink-0" />
-                      </a>
+                      </a>)}
                     </div>
 
                     {/* Web3 Section: hidden 26 Dec 2026 (Elena: not promoted on the portfolio); kept, change false to true to show */}
