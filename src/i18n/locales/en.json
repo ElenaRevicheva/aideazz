@@ -757,7 +757,9 @@
     "email": "Let's Connect",
     "whatsapp": "WhatsApp me",
     "quote": "\"Have any AIdeazz? Get on the ledger.\"",
-    "locationOld": "Based in 🇵🇦 Panama (LATAM timezone: UTC-5 / EST) • Bilingual EN/ES"
+    "locationOld": "Based in 🇵🇦 Panama (LATAM timezone: UTC-5 / EST) • Bilingual EN/ES",
+    "forTeamsPrice": "Contract and full-time roles: $3,000–5,000/month, depending on scope.",
+    "forBusinessesPrice": "Start with a $100 diagnostic (credited if you continue). Setups typically from $1,500."
   },
   "cardBack": {
     "name": "Elena Revicheva",

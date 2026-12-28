@@ -435,3 +435,6 @@
   .pf-light .pf-pair.pf-aside-left .pf-pair-aside{grid-column:1;grid-row:2;margin-top:28px}
   .pf-light .pf-pair.pf-aside-left .pf-pair-film{grid-row:1 / span 2;align-self:start}
 }
+
+/* 28 Dec 2026 (Elena): approved price lines, quiet but readable */
+.pf-light .pf-price{color:var(--pf-ink,#2b2620);font-weight:500}

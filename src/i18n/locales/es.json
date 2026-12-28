@@ -757,7 +757,9 @@
     "email": "Conectemos",
     "whatsapp": "WhatsApp directo",
     "quote": "\"¿Tienes algún AIdeazz? Súbelo al ledger.\"",
-    "locationOld": "Basada en 🇵🇦 Panamá (zona horaria LATAM: UTC-5 / EST) • Bilingüe EN/ES"
+    "locationOld": "Basada en 🇵🇦 Panamá (zona horaria LATAM: UTC-5 / EST) • Bilingüe EN/ES",
+    "forTeamsPrice": "Contratos y puestos a tiempo completo: $3,000–5,000/mes, según el alcance.",
+    "forBusinessesPrice": "Empiece con un diagnóstico de $100 (se abona si decide continuar). Las implementaciones suelen partir de $1,500."
   },
   "cardBack": {
     "name": "Elena Revicheva",

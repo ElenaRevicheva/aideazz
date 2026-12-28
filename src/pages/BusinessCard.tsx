@@ -1239,7 +1239,7 @@ export default function BusinessCard() {
                     {t('contact.title')}
                   </h2>
                   <p className="pf-ct-intro pf-ct-i1 text-gray-300 mb-3">
-                    <strong>{t('contact.forTeams')}</strong> {t('contact.forTeamsDesc')}
+                    <strong>{t('contact.forTeams')}</strong> {t('contact.forTeamsDesc')} {/* 28 Dec 2026 (Elena): approved price line */}<span className="pf-price">{t('contact.forTeamsPrice')}</span>
                   </p>
                   {/* 27 Dec 2026 (Elena): investors line hidden from the portfolio; texts kept in locales (contact.forInvestors*) */}
                   {false && (<p className="pf-ct-intro pf-ct-i2 text-gray-300 mb-3">
@@ -1313,7 +1313,7 @@ export default function BusinessCard() {
                     className="pf-ct-form mb-10 max-w-xl mx-auto text-left"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <p className="pf-ct-biz"><strong>{t('contact.forBusinesses')}</strong></p>
+                    <p className="pf-ct-biz"><strong>{t('contact.forBusinesses')}</strong> {/* 28 Dec 2026 (Elena): approved price line */}<span className="pf-price">{t('contact.forBusinessesPrice')}</span></p>
                     <InquiryForm
                       id={PORTFOLIO_INQUIRY_ANCHOR}
                       className="max-w-xl mx-auto text-left relative z-20 pointer-events-auto rounded-2xl border border-purple-500/25 bg-white/[0.04] p-6 sm:p-8 scroll-mt-24"
