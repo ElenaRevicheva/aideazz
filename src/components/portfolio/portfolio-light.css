@@ -563,3 +563,9 @@
   .pf-light .fs-sheet.pf-ct-film .q figcaption{white-space:nowrap}
 }
 @media (min-width:900px){.pf-light .fs-sheet.pf-ct-film .q{padding-bottom:15% !important}}
+/* 29 Dec 2026 (Elena): Barú film North Star. .fitc = centred film crop (no object-position), same zoom as the film */
+.fs-sheet .skyfit.fitc .tech{left:50%;transform:translateX(-50%)}
+.fs-sheet .tech .ln.ns{stroke:rgba(255,255,255,.7);stroke-width:1.4}
+.fs-sheet .tech .ln.nsg{stroke:rgba(255,255,255,.45);stroke-width:1.2}
+.fs-sheet .tech .nstar{fill:#fff;opacity:0;filter:drop-shadow(0 0 6px rgba(255,240,200,.9))}
+.fs-sheet.on .tech .nstar{animation:fs-fadein 1s ease .2s forwards}
