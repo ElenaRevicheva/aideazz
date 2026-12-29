@@ -546,3 +546,20 @@
 .pf-light .pf-back-card,.pf-light .pf-contact,.pf-light .pf-wib,.pf-light .pf-front-pad>header{border-color:transparent !important;box-shadow:0 0 34px 16px rgba(253,250,244,.9),0 40px 80px -50px rgba(110,80,50,.22) !important}
 .pf-light .rounded-2xl.backdrop-blur-xl.border-white\/10,.pf-light .pf-opento{border-color:transparent !important;box-shadow:0 0 34px 16px rgba(253,250,244,.9),0 40px 80px -50px rgba(110,80,50,.22) !important}
 .pf-light .pf-opento .space-y-6>*>p.text-sm:first-child,.pf-light .pf-opento .space-y-6>*>p.text-base:first-child{font-size:11px !important}
+/* 29 Dec 2026 (Elena, on her phone): film edges were still strictly framed on phones (only a 6-8% fade + card outline). Phones now get the same soft, smoky fade as laptops; the caption and quote move inward so they stay readable. Laptop rules above are unchanged. */
+@media (max-width:899px){
+  .pf-light .fs-sheet{border-color:transparent !important;box-shadow:0 0 30px 14px rgba(253,250,244,.85),0 30px 60px -40px rgba(110,80,50,.22) !important}
+  .pf-light .fs-sheet .media{background:transparent;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%),linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%),linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%);
+    mask-composite:intersect}
+  .pf-light .fs-sheet .plc{padding:10% 12% 18px !important}
+  .pf-light .fs-sheet .q{padding:30px 12% 14% 12% !important}
+}
+/* 29 Dec 2026 (Elena, phone): lighthouse quote + Claude Academy caption lower on phones too, caption on one line */
+@media (max-width:899px){
+  .pf-light .fs-sheet.pf-ct-film .q{padding:30px 12% 9% 12% !important}
+  .pf-light .fs-sheet.pf-ct-film .q figcaption{white-space:nowrap}
+}
+@media (min-width:900px){.pf-light .fs-sheet.pf-ct-film .q{padding-bottom:15% !important}}

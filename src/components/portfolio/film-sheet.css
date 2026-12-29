@@ -80,3 +80,7 @@
 /* 29 Dec 2026 (Elena): skyline outline is longer than the other lines, so it needs a longer dash to draw itself in */
 .fs-sheet .tech .ln.sky{stroke-width:1.6;stroke:rgba(255,255,255,.62);stroke-dasharray:5600;stroke-dashoffset:5600;stroke-linejoin:round}
 .fs-sheet.on .tech .ln.sky{animation:fs-draw 5s cubic-bezier(.3,.6,.2,1) .3s forwards}
+/* 29 Dec 2026 (Elena): skyline outline must sit on the towers on every screen. The film is cropped at 70% and zoomed 1.04, so the drawing gets the same crop and zoom. */
+.fs-sheet .skyfit{position:absolute;inset:0;pointer-events:none;z-index:2;transform:scale(1.04);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.fs-sheet:hover .skyfit{transform:scale(1.08)}
+.fs-sheet .skyfit .tech{inset:auto;top:0;left:70%;height:100%;width:auto;aspect-ratio:16/9;transform:translateX(-70%)}
