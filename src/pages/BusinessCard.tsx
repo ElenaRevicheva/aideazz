@@ -741,7 +741,7 @@ export default function BusinessCard() {
                     {/* 29 Dec 2026 (Elena): location + languages sit under the buttons (her pick, 29 Dec) */}
                     <div className="pf-hero-meta flex flex-col gap-1 text-sm text-gray-400">
                       <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 shrink-0" />{t('header.location')} · UTC-5</span>
-                      <span className="flex items-center gap-1.5"><Languages className="w-3.5 h-3.5 shrink-0" />{t('header.bilingualShort29')}</span>
+                      <span className="flex items-center gap-1.5"><Languages className="w-3.5 h-3.5 shrink-0 self-start mt-1" /><span className="min-w-0 flex flex-wrap gap-x-1">{String(t('header.bilingualShort29')).split(' · ').map((x, i, arr) => (<span key={i} className="pf-nw">{x}{i < arr.length - 1 ? ' · ' : ''} </span>))}</span></span>
                     </div>
                     </div>
                   </div>

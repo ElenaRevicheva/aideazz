@@ -473,4 +473,4 @@
 @media (min-width:1024px){.pf-light .pf-hero-right{align-self:flex-start;margin-top:63px}}
 
 /* 29 Dec 2026: keep the language line on one line on laptops (13px, no wrap) */
-@media (min-width:1200px){.pf-light .pf-hero-meta{font-size:13px}.pf-light .pf-hero-meta span{white-space:nowrap}}
+.pf-light .pf-hero-meta .pf-nw{white-space:nowrap}
