@@ -468,3 +468,6 @@
 .pf-light .pf-ct-biz,.pf-light .pf-ct-form p,.pf-light .pf-ct-form label,.pf-light .pf-ct-form input,.pf-light .pf-ct-form textarea,.pf-light .pf-ct-form button,.pf-light .pf-ct-form a{font-size:16px !important}
 /* 28 Dec 2026 (Elena): Start a project on its own line inside More */
 .pf-light .pf-svc-more .pf-svc-cta{display:flex;width:max-content;margin-top:12px}
+
+/* 29 Dec 2026 (Elena): hero buttons lowered so their top lines up with the purple title line */
+@media (min-width:1024px){.pf-light .pf-hero-right{align-self:flex-start;margin-top:63px}}

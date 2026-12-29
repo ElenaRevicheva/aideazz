@@ -673,7 +673,8 @@ export default function BusinessCard() {
                           className="w-full h-full object-cover"
                         />
                       </motion.div>
-                      <div className="pf-front-meta flex flex-col items-center sm:items-start gap-1.5 mt-4 text-sm sm:text-base text-gray-400">
+                      {/* 29 Dec 2026 (Elena): Panama + languages moved above the buttons (right column); kept here, hidden */}
+                      {false && (<div className="pf-front-meta flex flex-col items-center sm:items-start gap-1.5 mt-4 text-sm sm:text-base text-gray-400">
                           <span className="flex items-center gap-1">
                             <MapPin className="w-3 h-3 text-purple-400" /> 
                             {t('header.location')}
@@ -683,7 +684,7 @@ export default function BusinessCard() {
                             {t('header.bilingual')}
                           </span>
                           {/* 27 Dec 2026 (Elena): 'Builder & Founder' chip removed from the front; text kept in locales */}
-                        </div>
+                        </div>)}
                       </div>
                       <div>
                         <h1 className="pf-name text-3xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">
@@ -702,7 +703,8 @@ export default function BusinessCard() {
                     {/* 2x2: the header column is ~390px, so four buttons in one flex row wrapped
                         'Coffee chat' onto a line of its own. Utility links on top, the two CTAs
                         paired beneath — equal cells, no orphan. */}
-                    <div className="grid grid-cols-2 gap-2.5 w-full max-w-md">
+                    <div className="pf-hero-right flex flex-col gap-3 w-full max-w-md">
+                    <div className="grid grid-cols-2 gap-2.5 w-full">
                       {/* LinkedIn sits here rather than an aideazz.xyz link: this page IS aideazz.xyz,
                           so that button spent prime space sending people where they already are.
                           Recruiters and clients look for LinkedIn first — AIdeazz moved to the back. */}
@@ -735,6 +737,12 @@ export default function BusinessCard() {
                         className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 hover:border-white/40 transition-all text-sm font-semibold text-center leading-tight">
                         <Coffee className="w-4 h-4 shrink-0"/> {t('header.coffeeChatButton')}
                       </a>
+                    </div>
+                    {/* 29 Dec 2026 (Elena): location + languages sit under the buttons (her pick, 29 Dec) */}
+                    <div className="pf-hero-meta flex flex-col gap-1 text-sm text-gray-400">
+                      <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 shrink-0" />{t('header.location')} · UTC-5</span>
+                      <span className="flex items-center gap-1.5"><Languages className="w-3.5 h-3.5 shrink-0" />{t('header.bilingualShort29')}</span>
+                    </div>
                     </div>
                   </div>
                 </motion.header>
