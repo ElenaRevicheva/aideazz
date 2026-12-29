@@ -77,3 +77,6 @@
 .fs-sheet .q figcaption{margin-top:7px;font-size:8px;letter-spacing:.12em}
 }
 @media (max-width:380px){.fs-sheet .q blockquote{font-size:12.5px}}
+/* 29 Dec 2026 (Elena): skyline outline is longer than the other lines, so it needs a longer dash to draw itself in */
+.fs-sheet .tech .ln.sky{stroke-width:1.6;stroke:rgba(255,255,255,.62);stroke-dasharray:5600;stroke-dashoffset:5600;stroke-linejoin:round}
+.fs-sheet.on .tech .ln.sky{animation:fs-draw 5s cubic-bezier(.3,.6,.2,1) .3s forwards}

@@ -474,3 +474,75 @@
 
 /* 29 Dec 2026: keep the language line on one line on laptops (13px, no wrap) */
 .pf-light .pf-hero-meta .pf-nw{white-space:nowrap}
+
+/* 29 Dec 2026 (Elena): "What I build" texts larger on laptops; same fonts, only bigger */
+@media (min-width:1024px){
+.pf-light .pf-wib .text-center.mb-6 > p:nth-of-type(1){font-size:20px!important}
+.pf-light .pf-wib .text-center.mb-6 > p:nth-of-type(2){font-size:15px!important}
+.pf-light .pf-wib .pf-svc p.font-bold{font-size:17px!important}
+.pf-light .pf-wib .pf-svc-more summary{font-size:12px!important}
+.pf-light .pf-wib .pf-svc-more p,.pf-light .pf-wib .pf-svc-link{font-size:14px!important}
+.pf-light .pf-wib .mt-6 > p.uppercase{font-size:13px!important}
+.pf-light .pf-wib .mt-6 span.rounded-full{font-size:12.5px!important}
+.pf-light .pf-wib .mt-6 > p.font-bold{font-size:18px!important}
+}
+
+/* 29 Dec 2026 (Elena): contact section without gaps. Left column stacks tightly: title, hiring line, location, buttons,
+   newsletter card (moved left), lighthouse film; the form keeps the right column; a last 1fr row takes the slack. */
+@media (min-width:1100px){
+  .pf-light .pf-contact{grid-template-rows:auto auto auto auto auto auto 1fr !important}
+  .pf-light .pf-contact>h2{grid-row:1 !important}
+  .pf-light .pf-contact>.pf-ct-i1{grid-row:2 !important;margin-bottom:10px !important}
+  .pf-light .pf-contact>.pf-ct-i3{grid-row:3 !important;margin-bottom:0 !important}
+  .pf-light .pf-contact>.pf-ct-social{grid-row:4 !important;margin-top:18px !important;align-self:start}
+  .pf-light .pf-contact>.pf-ct-news{grid-column:1 !important;grid-row:5 !important;align-self:start !important;justify-self:stretch;margin:24px 0 0 !important;max-width:none !important}
+  .pf-light .pf-contact>.pf-ct-film{grid-column:1 !important;grid-row:6 !important;align-self:start;margin-top:18px !important}
+  .pf-light .pf-contact>.pf-ct-form{grid-row:1/8 !important}
+  .pf-light .pf-contact>.pf-ct-credit{grid-row:8 !important}
+}
+/* lighthouse film: quote and caption sit higher, clear of the soft white edge */
+.pf-light .fs-sheet.pf-ct-film .q{padding-bottom:21% !important}
+
+/* 29 Dec 2026 (Elena): back side. Heading lines up with the bridge film; Amador film a little lower; four buttons under the coffee film. */
+@media (min-width:1024px){
+  .pf-light .pf-ship-h{margin-top:-26px}
+  .pf-light .pf-film-amador{margin-top:56px !important}
+  .pf-light .pf-pair.pf-pair-btns{align-items:start}
+  .pf-light .pf-pair.pf-pair-btns .pf-pair-film{grid-column:1;grid-row:1;position:static}
+  .pf-light .pf-pair.pf-pair-btns .pf-pair-body{grid-column:2;grid-row:1 / span 2}
+  .pf-light .pf-pair.pf-pair-btns .pf-coffee-btns{grid-column:1;grid-row:2;margin-top:0}
+}
+.pf-light .pf-coffee-btns{margin-top:1.25rem}
+
+/* 29 Dec 2026 (Elena): Background line in the Engineering Track at the size of the core-competency items */
+.pf-light .pf-bgline p{font-size:16px !important;line-height:1.6}
+.pf-light .pf-bgline p:first-child{font-size:17px !important}
+
+/* 29 Dec 2026 (Elena): "I'm actively open to" card redesigned: compact, soft, two columns on laptops, small buttons. Same words and links. */
+.pf-light .pf-opento{background:rgba(255,253,248,.78) !important;border:1px solid rgba(120,95,60,.12) !important;box-shadow:0 24px 60px -34px rgba(90,65,35,.28) !important;padding:28px 32px !important;border-radius:22px !important}
+.pf-light .pf-opento>.text-center{text-align:left;margin-bottom:18px !important}
+.pf-light .pf-opento>.text-center>p{justify-content:flex-start !important;font-size:22px !important;font-weight:700 !important;margin:0 !important}
+.pf-light .pf-opento>.text-center>p span{background:none !important;-webkit-text-fill-color:var(--pf-ink,#2b2724) !important;color:var(--pf-ink,#2b2724) !important}
+.pf-light .pf-opento .space-y-6>*{background:transparent !important;border:0 !important;padding:0 !important;box-shadow:none !important;backdrop-filter:none !important}
+.pf-light .pf-opento .space-y-6>*>p:first-child{font:600 11px/1 'FS Plex Mono',ui-monospace,monospace !important;letter-spacing:.16em;text-transform:uppercase;color:var(--pf-ink3,#7a7068) !important;margin-bottom:12px !important}
+.pf-light .pf-opento .space-y-6>*>p:first-child svg{display:none}
+.pf-light .pf-opento .flex-wrap>span{font-size:13.5px !important;padding:6px 12px !important;border-radius:999px !important;background:#f4eee4 !important;border:1px solid rgba(120,95,60,.14) !important;color:var(--pf-ink2,#4a4540) !important;font-weight:500 !important}
+.pf-light .pf-opento ul{font-size:15px !important}
+.pf-light .pf-opento ul li>span:first-child{color:#8a6cc4 !important}
+.pf-light .pf-opento>.mt-8{margin-top:22px !important;justify-content:flex-start !important;gap:10px !important}
+.pf-light .pf-opento>.mt-8>a{padding:9px 16px !important;font-size:14px !important;border-radius:10px !important;font-weight:600 !important;background:#4a4540 !important;color:#fff !important;border:0 !important;box-shadow:none !important}
+.pf-light .pf-opento>.mt-8>a+a{background:rgba(255,253,248,.72) !important;color:var(--pf-ink,#2b2724) !important;border:1px solid rgba(120,95,60,.18) !important}
+.pf-light .pf-opento>.mt-8>a svg{width:16px !important;height:16px !important}
+@media (min-width:1024px){
+  .pf-light .pf-opento .space-y-6{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px}
+  .pf-light .pf-opento .space-y-6>*+*{margin-top:0 !important}
+}
+
+/* 29 Dec 2026 (Elena): footer like the SOP page */
+.pf-light .pf-foot-lab{font-family:'FS Newsreader',Georgia,serif;font-size:26px;color:var(--pf-ink,#2b2724);line-height:1.1}
+.pf-light .pf-foot-rights{margin-top:8px;font:600 11px/1 'FS Plex Mono',ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--pf-ink3,#7a7068)}
+
+/* 29 Dec 2026 (Elena): big page cards get soft, feathered edges instead of a hard outline */
+.pf-light .pf-back-card,.pf-light .pf-contact,.pf-light .pf-wib,.pf-light .pf-front-pad>header{border-color:transparent !important;box-shadow:0 0 34px 16px rgba(253,250,244,.9),0 40px 80px -50px rgba(110,80,50,.22) !important}
+.pf-light .rounded-2xl.backdrop-blur-xl.border-white\/10,.pf-light .pf-opento{border-color:transparent !important;box-shadow:0 0 34px 16px rgba(253,250,244,.9),0 40px 80px -50px rgba(110,80,50,.22) !important}
+.pf-light .pf-opento .space-y-6>*>p.text-sm:first-child,.pf-light .pf-opento .space-y-6>*>p.text-base:first-child{font-size:11px !important}

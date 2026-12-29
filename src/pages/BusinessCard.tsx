@@ -101,7 +101,7 @@ function WhatIBuildBlock({ onCta }: { onCta?: () => void }) {
     // 30 Nov 2026 (Elena): "Companion-grade personal AI" merged into the WhatsApp & Telegram card - one card, both senses.
   ];
   return (
-    <div className="backdrop-blur-xl bg-white/[0.02] rounded-2xl p-6 sm:p-8 border border-white/10">
+    <div className="pf-wib backdrop-blur-xl bg-white/[0.02] rounded-2xl p-6 sm:p-8 border border-white/10">
       <div className="text-center mb-6">
         {/* Arbitrary sizes on purpose: the laptop type-bump in index.css sets .text-base/.text-lg
             with !important, which would beat a lg:text-2xl on this same element and pin it at 19px.
@@ -899,6 +899,18 @@ export default function BusinessCard() {
                         Podcast
                         <ExternalLink className="w-4 h-4 shrink-0" />
                       </a>
+                      {/* 29 Dec 2026 (Elena): AI Ops Wiki next to Podcast */}
+                      <a
+                        href="/ai-ops-wiki.html"
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-purple-500/30 hover:border-purple-400/50 text-xs sm:text-sm font-semibold text-purple-200 transition-all"
+                      >
+                        <BookOpen className="w-4 h-4 shrink-0" />
+                        AI Ops Wiki
+                        <ExternalLink className="w-4 h-4 shrink-0" />
+                      </a>
                     </div>
                   </div>
                 </motion.div>
@@ -1011,7 +1023,7 @@ export default function BusinessCard() {
                     <Zap className="w-6 h-6 text-blue-400" />
                     <h2 className="text-2xl font-bold">{t('section2.title')}</h2>
                   </div>
-                  <div className="mb-6 backdrop-blur-xl bg-blue-600/10 rounded-xl p-4 border border-blue-500/20">
+                  <div className="pf-bgline mb-6 backdrop-blur-xl bg-blue-600/10 rounded-xl p-4 border border-blue-500/20">
                     <p className="text-sm text-blue-200 mb-2 flex items-center gap-2">
                       <Briefcase className="w-4 h-4 text-blue-300" />
                       <strong>{t('section2.background.title')}</strong>
@@ -1121,7 +1133,7 @@ export default function BusinessCard() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.8 }}
-                    className="mt-6 backdrop-blur-xl bg-gradient-to-br from-green-600/30 via-emerald-600/20 to-teal-600/30 rounded-2xl p-8 border-2 border-green-400/60 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_4px_16px_rgba(34,197,94,0.15)]"
+                    className="pf-opento mt-6 backdrop-blur-xl bg-gradient-to-br from-green-600/30 via-emerald-600/20 to-teal-600/30 rounded-2xl p-8 border-2 border-green-400/60 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_4px_16px_rgba(34,197,94,0.15)]"
                   >
                     <div className="text-center mb-6">
                       <p className="text-2xl font-black mb-1 flex items-center justify-center gap-2">
@@ -1354,8 +1366,10 @@ export default function BusinessCard() {
                   </p>
                 </motion.section>
 
-                <footer className="mt-12 text-center text-sm text-gray-500">
-                  {t('footer.copyright')}
+                <footer className="pf-foot mt-12 text-center text-sm text-gray-500">
+                  {/* 29 Dec 2026 (Elena): same footer as the SOP page; old text kept in footer.copyright */}
+                  <div className="pf-foot-lab">{t('footer.lab29')}</div>
+                  <div className="pf-foot-rights">{t('footer.rights29')}</div>
                 </footer>
 
                 <div className="mt-6 text-center">
@@ -1451,7 +1465,7 @@ export default function BusinessCard() {
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
                   <div className="pf-pair pf-pair-rev pf-pair-has-aside pf-aside-left">
-                    <FilmSheet film="amador" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
+                    <FilmSheet film="amador" className="fs-filmonly pf-pair-film pf-film-amador"><span /></FilmSheet>
                     <div className="pf-pair-body">
                     {/* 26 Dec 2026 (Elena): approved goals */}
                     <div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g6k')}</div><p>{t('cardBack.goals.g6')}</p></div>
@@ -1532,7 +1546,7 @@ export default function BusinessCard() {
                   <div className="pf-pair">
                     <FilmSheet film="bridge" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
                     <div className="pf-pair-body">
-                  <div className="mb-8 text-center">
+                  <div className="mb-8 text-center pf-ship-h">
                     <p className="text-gray-300 leading-relaxed max-w-2xl mx-auto">
                       {t('cardBack.desc')}
                     </p>
@@ -1701,12 +1715,15 @@ export default function BusinessCard() {
                   </div>
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
-                  <div className="pf-pair">
+                  <div className="pf-pair pf-pair-btns">
                     <FilmSheet film="coffee" className="fs-filmonly pf-pair-film"><span /></FilmSheet>
                     <div className="pf-pair-body">
                     {/* 26 Dec 2026 (Elena): approved goals */}
                     <div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g2k')}</div><p>{t('cardBack.goals.g2')}</p></div><div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g7k')}</div><p>{t('cardBack.goals.g7')}</p></div>
-                  <div className="flex flex-wrap justify-center gap-3">
+                    </div>
+                    {/* 29 Dec 2026 (Elena): the four buttons moved under the coffee film */}
+                    <div className="pf-pair-aside pf-coffee-btns">
+                  <div className="flex flex-wrap justify-center gap-3 pf-coffee-row">
                     <a
                       href="https://t.me/elenarevicheva"
                       target="_blank"
