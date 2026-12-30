@@ -203,7 +203,10 @@
     "founderStat3": "5",
     "founderStat3Label": "AI providers · automatic failover",
     "founderStat4": "13 months",
-    "founderStat4Label": "designed & directed · <$15K total"
+    "founderStat4Label": "designed & directed · <$15K total",
+    "ownedAiTitle": "Personal AI that belongs to the person",
+    "ownedAiText": "Some AI assistants hold a family's memory, health details or private decisions. I believe that kind of assistant should belong to the person, not the platform: its memory encrypted, its key held by the owner, and able to move with them if a service shuts down. Early open standards already describe this, such as Ethereum's ERC-7857 for AI agents with private, encrypted memory. I follow and build toward them. Not for trading, but for privacy, ownership and continuity.",
+    "ownedAiLink": "Read the ERC-7857 proposal →"
   },
   "investor": {
     "badge": "Investment Opportunity",
@@ -220,12 +223,12 @@
     "vision3Description": "These aren't just tools — they're digital companions that grow with you, understand your journey, and help you navigate life's biggest challenges.",
     "vision4": "We're building the infrastructure for AI that doesn't just compute — it",
     "vision4Emphasis": "connects",
-    "metric1Value": "$37B+",
-    "metric1Description": "Total Addressable Market (AI $25B + EdTech $12B)",
-    "metric2Value": "280M+",
-    "metric2Description": "Expats Worldwide Needing Language & Cultural Support",
-    "metric3Value": "19",
-    "metric3Description": "Spanish-Speaking Countries (Dual-Sided Market = 2x Revenue)",
+    "metric1Value": "304M",
+    "metric1Description": "People living outside their country of birth, 3.7% of the world (UN World Migration Report 2026)",
+    "metric2Value": "6.1M",
+    "metric2Description": "New permanent immigrants to OECD countries in 2025, 12.5% above 2019 (OECD Migration Outlook 2026)",
+    "metric3Value": "635M",
+    "metric3Description": "People who can speak Spanish, 2025 (Instituto Cervantes)",
     "whyNowTitle": "Why Now?",
     "technical": "Technical Convergence",
     "technicalPoint1": "• Model Context Protocol (Claude/OpenAI) enables persistent AI memories",
@@ -246,7 +249,14 @@
     "ctaTitle": "Join the Emotional AI Revolution",
     "ctaDescription": "We're seeking visionary investors and partners who believe AI's future lies in understanding human emotions, not just processing data.",
     "investButton": "Invest in AIdeazz",
-    "pitchDeckButton": "Pitch Deck"
+    "pitchDeckButton": "Pitch Deck",
+    "metric1ValueOld30Dec": "$37B+",
+    "metric1DescriptionOld30Dec": "Total Addressable Market (AI $25B + EdTech $12B)",
+    "metric2ValueOld30Dec": "280M+",
+    "metric2DescriptionOld30Dec": "Expats Worldwide Needing Language & Cultural Support",
+    "metric3ValueOld30Dec": "19",
+    "metric3DescriptionOld30Dec": "Spanish-Speaking Countries (Dual-Sided Market = 2x Revenue)",
+    "marketTitle": "The market behind EspaLuz"
   },
   "platform": {
     "badge": "Platform Overview",
@@ -363,7 +373,7 @@
     "footerTitle": "Built for Humans. By Agents with Agents.",
     "footerDescription": "AIdeazz is a grassroots platform led by its founder with a vision:",
     "footerHighlight": "AI that doesn't just compute, but connects, understands, and helps us all thrive through life's transformations.",
-    "footerTagline": "AIdeazz.xyz • Emotional AI • Web3 Native • Human-Centered",
+    "footerTagline": "AIdeazz.xyz • Emotional AI • Human-Centered",
     "inquiryTitle": "Applied AI, agents & automation",
     "inquirySubtitle": "Use this form for applied AI, custom AI agents, automation, and wiring data, workflows, and systems together. Share your context, and I'll reply personally. (Campaign tags from your link are saved automatically.)",
     "inquirySubtitleOld28": "Use this form for applied AI, custom AI agents, automation, and wiring data, workflows, and systems together. Tell us your context — we respond personally. (Campaign tags from your link are saved automatically.)",
@@ -385,7 +395,8 @@
     "inquiryConsultLink": "Get your AI Growth Operator diagnostic",
     "inquiryAuditNote": "Ready to move forward? Order a web visibility & GEO / AEO / Tech SEO audit — domain, hosting, forms, integrations, and how you show up in search and AI answers. Secure payment via PagueloFacil (Panama cards).",
     "inquiryAuditLink": "Order web visibility & GEO / AEO / Tech SEO audit",
-    "inquirySuccessAudit": "Inquiry received. If you’d like to go further now, start with the diagnostic or order the audit below."
+    "inquirySuccessAudit": "Inquiry received. If you’d like to go further now, start with the diagnostic or order the audit below.",
+    "footerTaglineOld30Dec": "AIdeazz.xyz • Emotional AI • Web3 Native • Human-Centered"
   },
   "servicePay": {
     "title": "Technical web analysis",

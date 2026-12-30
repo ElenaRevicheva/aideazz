@@ -19,6 +19,8 @@ const InvestorPitchSection = () => {
   return (
     <section id="invest" className="py-24 relative">
       <div className="container mx-auto px-6">
+        {/* Old investor header (Web3): 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+        {false && (<>
         {/* Section Header */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -41,6 +43,10 @@ const InvestorPitchSection = () => {
           </p>
         </motion.div>
 
+        </>)}
+
+        {/* Main pitch (Web3): 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+        {false && (<>
         {/* Main Pitch */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
@@ -68,6 +74,13 @@ const InvestorPitchSection = () => {
           </div>
         </motion.div>
 
+        </>)}
+
+        {/* 30 Dec 2026 (Elena): verified market numbers, each with its source */}
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold font-poppins text-white mb-3">{t("investor.marketTitle")}</h2>
+        </div>
+
         {/* Opportunity Metrics */}
         <motion.div 
           className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12"
@@ -75,16 +88,16 @@ const InvestorPitchSection = () => {
           viewport={{ once: true, margin: "-100px" }}
         >
           <MetricCard
-            icon={Target}
-            value="$37B+"
+            icon={Users}
+            value={t("investor.metric1Value")}
             description={t("investor.metric1Description")}
             delay={0}
             startCount={startCount}
             iconColor="text-green-400"
           />
           <MetricCard
-            icon={Users}
-            value="280M+"
+            icon={Target}
+            value={t("investor.metric2Value")}
             description={t("investor.metric2Description")}
             delay={0.1}
             startCount={startCount}
@@ -92,7 +105,7 @@ const InvestorPitchSection = () => {
           />
           <MetricCard
             icon={Globe}
-            value="19"
+            value={t("investor.metric3Value")}
             description={t("investor.metric3Description")}
             delay={0.2}
             startCount={startCount}
@@ -100,6 +113,8 @@ const InvestorPitchSection = () => {
           />
         </motion.div>
 
+        {/* Why now, identity, token MVP: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+        {false && (<>
         {/* Why Now */}
         <div className="glass-card p-8 mb-12">
           <h3 className="text-2xl font-bold text-white mb-6 font-poppins flex items-center gap-3">
@@ -180,16 +195,23 @@ const InvestorPitchSection = () => {
           </div>
         </div>
 
+        </>)}
+
         {/* CTA */}
         <div className="text-center">
           <div className="glass-card inline-block p-8 max-w-2xl">
+            {/* CTA title + text: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+            {false && (<>
             <h3 className="text-2xl font-semibold text-white mb-4 font-poppins">
               {t("investor.ctaTitle")}
             </h3>
             <p className="text-gray-300 mb-6">
               {t("investor.ctaDescription")}
             </p>
+            </>)}
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              {/* Invest button: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+              {false && (
               <Button 
                 className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-8 py-3 rounded-full font-semibold shadow-2xl hover:shadow-green-500/25 transition-all duration-300 transform hover:scale-105 cursor-pointer relative z-40"
                 onClick={() => window.open("https://t.me/ElenaRevicheva", '_blank')}
@@ -198,6 +220,7 @@ const InvestorPitchSection = () => {
                 <DollarSign className="mr-2 w-5 h-5" />
                 {t("investor.investButton")}
               </Button>
+              )}
               <Button 
                 variant="outline" 
                 className="border-purple-500/50 hover:border-purple-400 text-purple-300 hover:text-purple-200 px-8 py-3 rounded-full font-semibold backdrop-blur-sm hover:bg-purple-500/10 transition-all duration-300"
@@ -242,8 +265,10 @@ const MetricCard = ({
   iconColor: string;
 }) => {
   // Extract number from value string
-  const numericValue = parseInt(value.replace(/[^0-9]/g, ''));
-  const suffix = value.replace(/[0-9]/g, '');
+  const numMatch = value.match(/^(\D*)(\d+)(.*)$/);
+  const prefix = numMatch ? numMatch[1] : '';
+  const numericValue = numMatch ? parseInt(numMatch[2]) : 0;
+  const suffix = numMatch ? numMatch[3] : value;
   const count = useCountUp(numericValue, 2000, startCount);
 
   return (
@@ -263,7 +288,7 @@ const MetricCard = ({
         <Icon className={`w-12 h-12 ${iconColor} mx-auto mb-4`} />
       </motion.div>
       <h4 className="text-2xl font-bold text-white mb-2">
-        {count}{suffix}
+        {prefix}{count}{suffix}
       </h4>
       <p className="text-gray-300">{description}</p>
     </motion.div>

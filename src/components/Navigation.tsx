@@ -21,7 +21,7 @@ const Navigation = () => {
     { name: t("nav.vision"), href: "#vision" },
     { name: t("nav.team"), href: "#team" },
     { name: t("nav.vibeCoding"), href: "#vibe-coding" },
-    { name: t("nav.invest"), href: "#invest" },
+    // { name: t("nav.invest"), href: "#invest" }, // 30 Dec 2026 (Elena): hidden, not deleted — set true to show
   ];
 
   return (

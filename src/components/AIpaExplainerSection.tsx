@@ -118,6 +118,8 @@ const AIpaExplainerSection = () => {
                     </p>
                   </div>
                 </div>
+                {/* Web3 Native feature: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+                {false && (
                 <div className="flex items-start gap-4">
                   <div className="p-2 bg-green-500/20 rounded-lg">
                     <Shield className="w-6 h-6 text-green-400" />
@@ -129,6 +131,7 @@ const AIpaExplainerSection = () => {
                     </p>
                   </div>
                 </div>
+                )}
               </div>
             </motion.div>
           </motion.div>
@@ -141,6 +144,8 @@ const AIpaExplainerSection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="space-y-8"
           >
+            {/* NFT & bonding block: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+            {false && (
             <motion.div 
               whileHover={{ scale: 1.02, rotateY: -3 }}
               style={{ transformStyle: 'preserve-3d' }}
@@ -173,6 +178,7 @@ const AIpaExplainerSection = () => {
                 </div>
               </div>
             </motion.div>
+            )}
 
             <motion.div 
               whileHover={{ scale: 1.02, rotateY: -3 }}
@@ -330,6 +336,8 @@ const AIpaExplainerSection = () => {
           </div>
         </motion.div>
 
+        {/* Marketplace preview: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+        {false && (<>
         {/* Marketplace Preview */}
         <div className="glass-card p-12 mb-12">
           <div className="text-center mb-8">
@@ -364,6 +372,8 @@ const AIpaExplainerSection = () => {
             </div>
           </div>
         </div>
+
+        </>)}
 
         {/* CTA */}
         <div className="text-center">

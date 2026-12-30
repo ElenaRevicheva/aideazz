@@ -35,7 +35,7 @@ const CallToActionSection = () => {
         </motion.div>
 
         {/* Action Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {/* Try EspaLuz */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -63,6 +63,8 @@ const CallToActionSection = () => {
             </div>
           </motion.div>
 
+          {/* Invest card: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+          {false && (<>
           {/* Invest */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -89,6 +91,8 @@ const CallToActionSection = () => {
               </Button>
             </div>
           </motion.div>
+
+          </>)}
 
           {/* Community */}
           <motion.div 

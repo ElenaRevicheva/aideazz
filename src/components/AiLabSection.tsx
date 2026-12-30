@@ -6,6 +6,8 @@ import {
   ShieldCheck,
   Gem,
   FlaskConical,
+  BookOpen,
+  TrendingUp,
   ArrowRight,
   ArrowUpRight,
 } from "lucide-react";
@@ -30,6 +32,7 @@ const SERVICES = [
     cardBg: "bg-blue-600/10 border-blue-500/25",
   },
   {
+    link: { href: "https://aideazz.xyz/api", labelKey: "whatIBuild.auditLink" },
     icon: Search,
     titleKey: "whatIBuild.item3Title",
     descKey: "whatIBuild.item3Desc",
@@ -45,7 +48,18 @@ const SERVICES = [
     iconBg: "bg-purple-500/15 border-purple-500/30",
     cardBg: "bg-purple-600/10 border-purple-500/25",
   },
+  // 30 Dec 2026 (Elena): same list as the portfolio — AI Research & Due Diligence card added.
   {
+    icon: BookOpen,
+    titleKey: "whatIBuild.researchTitle",
+    descKey: "whatIBuild.researchDesc",
+    iconColor: "text-sky-300",
+    iconBg: "bg-sky-500/15 border-sky-500/30",
+    cardBg: "bg-sky-600/10 border-sky-500/25",
+  },
+  // 30 Dec 2026 (Elena): video ads hidden here as on the portfolio (27 Dec); kept, set hidden false to show.
+  {
+    hidden: true,
     icon: Film,
     titleKey: "whatIBuild.item4Title",
     descKey: "whatIBuild.item4Desc",
@@ -60,6 +74,16 @@ const SERVICES = [
     iconColor: "text-amber-300",
     iconBg: "bg-amber-500/15 border-amber-500/30",
     cardBg: "bg-amber-600/10 border-amber-500/25",
+  },
+  // 30 Dec 2026 (Elena): AI Growth Operator card, as on the portfolio.
+  {
+    link: { hrefKey: "whatIBuild.growthHref", labelKey: "whatIBuild.growthLink" },
+    icon: TrendingUp,
+    titleKey: "whatIBuild.growthTitle",
+    descKey: "whatIBuild.growthDesc",
+    iconColor: "text-violet-300",
+    iconBg: "bg-violet-500/15 border-violet-500/30",
+    cardBg: "bg-violet-600/10 border-violet-500/25",
   },
 ] as const;
 
@@ -112,7 +136,7 @@ const AiLabSection = () => {
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-5xl mx-auto mb-10">
-          {SERVICES.map((s, i) => (
+          {SERVICES.filter((s) => !("hidden" in s && s.hidden)).map((s, i) => (
             <motion.div
               key={s.titleKey}
               initial={{ opacity: 0, y: 16 }}
@@ -131,6 +155,16 @@ const AiLabSection = () => {
                   {t(s.titleKey)}
                 </h3>
                 <p className="text-sm text-gray-400 leading-relaxed mb-3">{t(s.descKey)}</p>
+                {"link" in s && s.link && (
+                  <a
+                    href={"href" in s.link ? s.link.href : t(s.link.hrefKey)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block mb-2 text-sm font-semibold text-purple-300 underline underline-offset-2 hover:text-purple-200"
+                  >
+                    {t(s.link.labelKey)}
+                  </a>
+                )}
                 <Link
                   to={PROJECT_HREF}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-purple-300 hover:text-purple-200 transition-colors"

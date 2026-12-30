@@ -203,7 +203,10 @@
     "founderStat3": "5",
     "founderStat3Label": "proveedores de IA · failover automático",
     "founderStat4": "13 meses",
-    "founderStat4Label": "diseñado y dirigido · <$15K total"
+    "founderStat4Label": "diseñado y dirigido · <$15K total",
+    "ownedAiTitle": "IA personal que pertenece a la persona",
+    "ownedAiText": "Algunos asistentes de IA guardan la memoria de una familia, datos de salud o decisiones privadas. Creo que ese tipo de asistente debe pertenecer a la persona, no a la plataforma: su memoria cifrada, su llave en manos de su dueño y capaz de acompañarle si un servicio cierra. Ya existen estándares abiertos tempranos que lo describen, como ERC-7857 de Ethereum para agentes de IA con memoria privada y cifrada. Los sigo y construyo hacia ellos. No para comerciar, sino para la privacidad, la propiedad y la continuidad.",
+    "ownedAiLink": "Leer la propuesta ERC-7857 →"
   },
   "investor": {
     "badge": "Oportunidad de Inversión",
@@ -220,12 +223,12 @@
     "vision3Description": "Estas no son solo herramientas — son compañeros digitales que crecen contigo, entienden tu viaje y te ayudan a navegar los mayores desafíos de la vida.",
     "vision4": "Estamos construyendo la infraestructura para IA que no solo computa — sino que",
     "vision4Emphasis": "conecta",
-    "metric1Value": "$37B+",
-    "metric1Description": "Mercado Total Direccionable (IA $25B + EdTech $12B)",
-    "metric2Value": "280M+",
-    "metric2Description": "Expatriados en Todo el Mundo Necesitando Apoyo Lingüístico y Cultural",
-    "metric3Value": "19",
-    "metric3Description": "Países Hispanohablantes (Mercado de Doble Lado = 2x Ingresos)",
+    "metric1Value": "304M",
+    "metric1Description": "Personas que viven fuera de su país de nacimiento, el 3,7% del mundo (Informe sobre las Migraciones en el Mundo 2026, ONU)",
+    "metric2Value": "6.1M",
+    "metric2Description": "Nuevos inmigrantes permanentes en países de la OCDE en 2025, 12,5% más que en 2019 (Perspectivas de la Migración 2026, OCDE)",
+    "metric3Value": "635M",
+    "metric3Description": "Personas que pueden hablar español, 2025 (Instituto Cervantes)",
     "whyNowTitle": "¿Por Qué Ahora?",
     "technical": "Convergencia Técnica",
     "technicalPoint1": "• El Protocolo de Contexto de Modelo (Claude/OpenAI) permite memorias persistentes de IA",
@@ -246,7 +249,14 @@
     "ctaTitle": "Únete a la Revolución de IA Emocional",
     "ctaDescription": "Buscamos inversores visionarios y socios que creen que el futuro de la IA está en comprender las emociones humanas, no solo en procesar datos.",
     "investButton": "Invertir en AIdeazz",
-    "pitchDeckButton": "Presentación"
+    "pitchDeckButton": "Presentación",
+    "metric1ValueOld30Dec": "$37B+",
+    "metric1DescriptionOld30Dec": "Mercado Total Direccionable (IA $25B + EdTech $12B)",
+    "metric2ValueOld30Dec": "280M+",
+    "metric2DescriptionOld30Dec": "Expatriados en Todo el Mundo Necesitando Apoyo Lingüístico y Cultural",
+    "metric3ValueOld30Dec": "19",
+    "metric3DescriptionOld30Dec": "Países Hispanohablantes (Mercado de Doble Lado = 2x Ingresos)",
+    "marketTitle": "El mercado detrás de EspaLuz"
   },
   "platform": {
     "badge": "Visión General de la Plataforma",
@@ -363,7 +373,7 @@
     "footerTitle": "Construido para Humanos. Por Agentes con Agentes.",
     "footerDescription": "AIdeazz es una plataforma de base liderada por su fundadora con una visión:",
     "footerHighlight": "IA que no solo computa, sino que conecta, entiende y ayuda a todos a prosperar a través de las transformaciones de la vida.",
-    "footerTagline": "AIdeazz.xyz • IA Emocional • Nativo Web3 • Centrado en el Humano",
+    "footerTagline": "AIdeazz.xyz • IA Emocional • Centrado en el Humano",
     "inquiryTitle": "IA aplicada, agentes y automatización",
     "inquirySubtitle": "Usa este formulario para IA aplicada, creación de agentes de IA, automatización y conectar datos, flujos de trabajo y sistemas. Cuéntame tu contexto y te responderé personalmente. (Las etiquetas de campaña de tu enlace se guardan automáticamente.)",
     "inquirySubtitleOld28": "Usa este formulario para IA aplicada, creación de agentes de IA, automatización y conectar datos, flujos de trabajo y sistemas. Cuéntanos tu contexto — respondemos en persona. (Las etiquetas de campaña de tu enlace se guardan automáticamente.)",
@@ -385,7 +395,8 @@
     "inquiryConsultLink": "Solicitar diagnóstico AI Growth Operator",
     "inquiryAuditNote": "¿Listo para avanzar? Encargue una auditoría de visibilidad web y GEO / AEO / Tech SEO — dominio, hosting, formularios, integraciones y cómo aparece en buscadores y respuestas de IA. Pago seguro con PagueloFacil (tarjetas Panamá).",
     "inquiryAuditLink": "Encargar auditoría de visibilidad web y GEO / AEO / Tech SEO",
-    "inquirySuccessAudit": "Consulta recibida. Si desea avanzar ahora, empiece con el diagnóstico o encargue la auditoría abajo."
+    "inquirySuccessAudit": "Consulta recibida. Si desea avanzar ahora, empiece con el diagnóstico o encargue la auditoría abajo.",
+    "footerTaglineOld30Dec": "AIdeazz.xyz • IA Emocional • Nativo Web3 • Centrado en el Humano"
   },
   "servicePay": {
     "title": "Análisis técnico web",

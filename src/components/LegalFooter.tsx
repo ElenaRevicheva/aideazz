@@ -76,9 +76,12 @@ const LegalFooter = () => {
             <div className="text-gray-400 text-sm">
               {t("footer.copyright")}
             </div>
+            {/* "AIPA Era minted… Get on the ledger": 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+            {false && (
             <div className="rounded-full bg-white/5 px-6 py-3 text-sm font-semibold text-amber-300 shadow-lg border border-white/10 flex items-center gap-2 backdrop-blur-md">
               <span>{t("footer.aipaEra")} {t("footer.ledgerPrompt")}</span>
             </div>
+            )}
           </div>
         </div>
       </div>

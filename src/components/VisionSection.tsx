@@ -100,6 +100,22 @@ const VisionSection = () => {
           </div>
         </div>
 
+        {/* 30 Dec 2026 (Elena approved): personal AI that belongs to the person (replaces the hidden NFT/marketplace wording) */}
+        <div className="text-center mt-10">
+          <div className="glass-card inline-block p-8 max-w-3xl text-left">
+            <h3 className="text-2xl font-semibold text-white mb-4 font-poppins text-center">
+              {t("vision.ownedAiTitle")}
+            </h3>
+            <p className="text-gray-300 text-lg leading-relaxed">{t("vision.ownedAiText")}</p>
+            <p className="mt-4 text-center">
+              <a href="https://eips.ethereum.org/EIPS/eip-7857" target="_blank" rel="noopener noreferrer"
+                className="text-sm font-semibold text-purple-300 underline underline-offset-2 hover:text-purple-200">
+                {t("vision.ownedAiLink")}
+              </a>
+            </p>
+          </div>
+        </div>
+
         {/* Founder Section - Enhanced with Visual Timeline */}
         <motion.div
           id="team"

@@ -61,6 +61,8 @@ const AIdeazzPlatformSection = () => {
 
         {/* Key Features */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          {/* marketplace card: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+          {false && (
           <div className="glass-card p-8 hover:bg-white/10 transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center gap-4 mb-6">
               <div className="p-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full">
@@ -72,7 +74,10 @@ const AIdeazzPlatformSection = () => {
               {t("platform.marketplaceDescription")}
             </p>
           </div>
+          )}
 
+          {/* socialFi card: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+          {false && (
           <div className="glass-card p-8 hover:bg-white/10 transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center gap-4 mb-6">
               <div className="p-3 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full">
@@ -84,6 +89,7 @@ const AIdeazzPlatformSection = () => {
               {t("platform.socialFiDescription")}
             </p>
           </div>
+          )}
 
           <div className="glass-card p-8 hover:bg-white/10 transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center gap-4 mb-6">
@@ -97,6 +103,8 @@ const AIdeazzPlatformSection = () => {
             </p>
           </div>
 
+          {/* web3 card: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+          {false && (
           <div className="glass-card p-8 hover:bg-white/10 transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center gap-4 mb-6">
               <div className="p-3 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full">
@@ -108,6 +116,7 @@ const AIdeazzPlatformSection = () => {
               {t("platform.web3Description")}
             </p>
           </div>
+          )}
 
           <div className="glass-card p-8 hover:bg-white/10 transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center gap-4 mb-6">
@@ -181,9 +190,12 @@ const AIdeazzPlatformSection = () => {
                 {t("platform.bottomParagraph6")}
               </p>
               
+              {/* Web3 iNFT promise: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+              {false && (
               <p className="text-gray-300 animate-fade-in bg-gradient-to-r from-blue-500/10 to-cyan-500/10 p-4 rounded-xl border border-blue-500/20" style={{animationDelay: '1.2s'}}>
                 {t("platform.bottomParagraph7")}
               </p>
+              )}
             </div>
             
             {/* Final taglines with special styling */}
