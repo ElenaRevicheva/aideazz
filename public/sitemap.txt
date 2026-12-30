@@ -38,6 +38,8 @@ https://aideazz.xyz/geo-manifest.json
 https://aideazz.xyz/humans.txt
 https://aideazz.xyz/CITATION.cff
 https://aideazz.xyz/robots.txt
+https://aideazz.xyz/blog/how-an-accounting-firm-in-panama-becomes-visible-to-expat-business-owners-in-chatgpt-answers/
+https://aideazz.xyz/blog/how-an-accounting-firm-in-panama-becomes-visible-to-expat-business-owners-in-chatgpt-answers/es/
 https://aideazz.xyz/blog/why-ai-assistants-recommend-some-corporate-law-firms-in-panama/
 https://aideazz.xyz/blog/why-ai-assistants-recommend-some-corporate-law-firms-in-panama/es/
 https://aideazz.xyz/blog/why-chatgpt-recommends-some-panama-real-estate-agencies-and-ignores-others/
