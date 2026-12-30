@@ -802,7 +802,7 @@ export default function BusinessCard() {
                     {/* 26 Dec 2026: how the lab really runs (Elena approved the words). Two shared memories, no message bus:
                         agents coordinate through a shared board (blackboard pattern). Every line is true in production. */}
                     <div className="pf-dg">
-                      <div className="pf-dg-title"><Workflow className="w-5 h-5 text-purple-400" aria-hidden="true" /><h3>{isSpanish ? 'Cómo funciona mi laboratorio de IA' : 'How my AI lab runs'}</h3></div>
+                      <div className="pf-dg-title"><Workflow className="w-5 h-5 text-purple-400" aria-hidden="true" /><h3>{isSpanish ? 'Cómo funciona AIdeazz AI Lab' : 'How AIdeazz AI Lab runs'}</h3></div>
                       <div className="pf-dg-live"><LabFlow isSpanish={isSpanish} /></div>
                       <div className="pf-dg-cols">
                         <div className="pf-dg-col">
@@ -810,7 +810,7 @@ export default function BusinessCard() {
                           <div className="pf-dg-chips">
                             <span><b>VibeJobHunter</b>{isSpanish ? 'encuentra empleos' : 'finds jobs'}</span>
                             <span><b>CTO AIPA</b>{isSpanish ? 'leads y consultas del sitio' : 'leads and site inquiries'}</span>
-                            <span><b>Atlas</b>{isSpanish ? 'lee el mercado de anuncios y encuentra leads' : 'reads the ad market, finds leads'}</span>
+                            <span><b>Atlas</b>{isSpanish ? 'lee el mercado de anuncios y entrega 8 leads de clientes cada lunes' : 'reads the ad market, delivers 8 client leads every Monday'}</span>
                             <span><b>EspaLuz</b>{isSpanish ? 'atiende a familias' : 'serves families'}</span>
                           </div>
                           <div className="pf-dg-arrow" aria-hidden="true">↓</div>
@@ -821,7 +821,7 @@ export default function BusinessCard() {
                           </div>
                           <div className="pf-dg-arrow" aria-hidden="true">↓</div>
                           <div className="pf-dg-flow">
-                            <span>{isSpanish ? 'Kit de postulación o borrador de contacto' : 'Application kit or outreach draft'}</span>
+                            <span>{isSpanish ? 'Kit listo para enviar: para un empleo (CV + carta) o para un cliente (correo + videos + PDF)' : 'Ready-to-send kit: for a job (CV + letter) or for a client (email + videos + PDF)'}</span>
                             <i>↓</i>
                             <span>{isSpanish ? 'Mi aprobación con un toque' : 'My one-tap approval'}</span>
                             <i>↓</i>
@@ -1624,45 +1624,7 @@ export default function BusinessCard() {
                       </p>
                     </div>
 
-                    <div className="mb-5">
-                      <p className="text-xs text-pink-300 mb-2 flex items-center gap-1.5"><Compass className="w-3.5 h-3.5" /> {t('section3.nextSteps.title')}</p>
-                      <ul className="space-y-2 text-xs text-gray-300">
-                        {/* 30 Dec 2026 (Elena approved): AI Growth Operator first */}
-                        <li className="flex items-start gap-2">
-                          <span className="text-pink-400">•</span>
-                          <span>{(() => { const v = t('section3.nextSteps.step0'); const i = v.indexOf(':'); return i > 0 ? <><b className="font-semibold">{v.slice(0, i)}</b>{v.slice(i)}</> : v; })()}</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-pink-400">•</span>
-                          <span>
-                            {/* 26 Dec 2026 (Elena approved): ALGOM dropped, EspaLuz link kept */}
-                            {t('section3.nextSteps.step1Pre')}{' '}
-                            <a 
-                              href="https://wa.me/50766623757" 
-                              target="_blank" 
-                              rel="noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="text-purple-300 hover:text-purple-200 underline underline-offset-2 transition-colors"
-                            >
-                              <b className="font-semibold">EspaLuz</b>
-                            </a>
-                            {t('section3.nextSteps.step1Post')}
-                          </span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-pink-400">•</span>
-                          <span>{(() => { const v = t('section3.nextSteps.step2'); const i = v.indexOf(':'); return i > 0 ? <><b className="font-semibold">{v.slice(0, i)}</b>{v.slice(i)}</> : v; })()}</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-pink-400">•</span>
-                          <span>{(() => { const v = t('section3.nextSteps.step3'); const i = v.indexOf(':'); return i > 0 ? <><b className="font-semibold">{v.slice(0, i)}</b>{v.slice(i)}</> : v; })()}</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-pink-400">•</span>
-                          <span>{(() => { const v = t('section3.nextSteps.step4'); const i = v.indexOf(':'); return i > 0 ? <><b className="font-semibold">{v.slice(0, i)}</b>{v.slice(i)}</> : v; })()}</span>
-                        </li>
-                      </ul>
-                    </div>
+                    {/* 30 Dec 2026 (Elena): Roadmap moved to the right column, under the deck button */}
 
                     {/* 27 Dec 2026 (Elena): her startup matters; the deck stays visible here, with a clear "not fundraising now" line */}
                     {/* 28 Dec 2026 (Elena): deck button moved under "Why I built first"; this row hidden, change false to true to show */}
@@ -1721,7 +1683,48 @@ export default function BusinessCard() {
                     </div>)}
                   </div>
                     </div>
-                    <div className="pf-pair-aside">{/* 27 Dec 2026 (Elena): g4 shown again in her own words ("Why I built first") */}<div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g4k')}</div><p>{t('cardBack.goals.g4')}</p>{/* 28 Dec 2026 (Elena): g4b merged into g4, key kept */}</div>{/* 28 Dec 2026 (Elena): deck button sits under "Why I built first" */}<div className="pf-deck mt-6"><a href="/pitch.html" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-sm font-semibold text-white transition-all"><FileText className="w-4 h-4 shrink-0" />{t('section3.deckButton')}<ExternalLink className="w-4 h-4 shrink-0" /></a></div></div>
+                    <div className="pf-pair-aside">{/* 27 Dec 2026 (Elena): g4 shown again in her own words ("Why I built first") */}<div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g4k')}</div><p>{t('cardBack.goals.g4')}</p>{/* 28 Dec 2026 (Elena): g4b merged into g4, key kept */}</div>{/* 28 Dec 2026 (Elena): deck button sits under "Why I built first" */}<div className="pf-deck mt-6"><a href="/pitch.html" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-sm font-semibold text-white transition-all"><FileText className="w-4 h-4 shrink-0" />{t('section3.deckButton')}<ExternalLink className="w-4 h-4 shrink-0" /></a></div>
+<div className="pf-road">
+                    <div>
+                      <p className="text-xs text-pink-300 mb-2 flex items-center gap-1.5"><Compass className="w-3.5 h-3.5" /> {t('section3.nextSteps.title')}</p>
+                      <ul className="space-y-2 text-xs text-gray-300">
+                        {/* 30 Dec 2026 (Elena approved): AI Growth Operator first */}
+                        <li className="flex items-start gap-2">
+                          <span className="text-pink-400">•</span>
+                          <span>{(() => { const v = t('section3.nextSteps.step0'); const i = v.indexOf(':'); return i > 0 ? <><b className="font-semibold">{v.slice(0, i)}</b>{v.slice(i)}</> : v; })()}</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-pink-400">•</span>
+                          <span>
+                            {/* 26 Dec 2026 (Elena approved): ALGOM dropped, EspaLuz link kept */}
+                            {t('section3.nextSteps.step1Pre')}{' '}
+                            <a 
+                              href="https://wa.me/50766623757" 
+                              target="_blank" 
+                              rel="noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="text-purple-300 hover:text-purple-200 underline underline-offset-2 transition-colors"
+                            >
+                              <b className="font-semibold">EspaLuz</b>
+                            </a>
+                            {t('section3.nextSteps.step1Post')}
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-pink-400">•</span>
+                          <span>{(() => { const v = t('section3.nextSteps.step2'); const i = v.indexOf(':'); return i > 0 ? <><b className="font-semibold">{v.slice(0, i)}</b>{v.slice(i)}</> : v; })()}</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-pink-400">•</span>
+                          <span>{(() => { const v = t('section3.nextSteps.step3'); const i = v.indexOf(':'); return i > 0 ? <><b className="font-semibold">{v.slice(0, i)}</b>{v.slice(i)}</> : v; })()}</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-pink-400">•</span>
+                          <span>{(() => { const v = t('section3.nextSteps.step4'); const i = v.indexOf(':'); return i > 0 ? <><b className="font-semibold">{v.slice(0, i)}</b>{v.slice(i)}</> : v; })()}</span>
+                        </li>
+                      </ul>
+                    </div>
+</div></div>
                   </div>
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}

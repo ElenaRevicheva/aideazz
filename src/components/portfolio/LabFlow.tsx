@@ -42,7 +42,7 @@ export default function LabFlow({ isSpanish: es }: Props) {
   const agents = [
     { t: "VibeJobHunter", s: es ? "encuentra empleos" : "finds jobs" },
     { t: "CTO AIPA", s: es ? "leads y consultas del sitio" : "leads and site inquiries" },
-    { t: "Atlas", s: es ? "lee el mercado de anuncios" : "reads the ad market, finds leads" },
+    { t: "Atlas", s: es ? "8 leads de clientes cada lunes" : "8 client leads every Monday" },
     { t: "EspaLuz", s: es ? "atiende a familias" : "serves families" },
   ];
   const ay = [52, 132, 212, 292];
@@ -73,7 +73,7 @@ export default function LabFlow({ isSpanish: es }: Props) {
       <text x={hub.x + 16} y={341} className="lf-t">{es ? "Mi propio CRM · etapa temprana" : "My own CRM · early stage"}</text>
       <text x={hub.x + 16} y={362} className="lf-s">{es ? "copia de HubSpot cada hora" : "copied from HubSpot every hour"}</text>
 
-      <Box x={848} y={52} w={252} h={64} title={es ? "Kit de postulación" : "Application kit"} sub={es ? "o borrador de contacto" : "or outreach draft"} />
+      <Box x={848} y={52} w={252} h={64} title={es ? "Kit de empleo o de cliente" : "Job or client kit"} sub={es ? "CV + carta · correo + video + PDF" : "CV + letter · email + video + PDF"} />
       <Box x={848} y={188} w={252} h={64} accent title={es ? "Mi aprobación" : "My one-tap approval"} sub={es ? "nada se envía sin mi sí" : "nothing goes out without my yes"} />
       <Box x={848} y={324} w={252} h={64} title="OpenClaw" sub={es ? "me entrena para la entrevista" : "coaches me for the interview"} />
 
