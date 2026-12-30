@@ -578,3 +578,10 @@
 .fs-sheet .skyfit.fitc .tech .dot{transform-box:fill-box;transform-origin:center;transform:scale(.6)}
 .fs-sheet.on .skyfit.fitc .tech .dot{animation:fs-fadein-faint .6s ease 1.8s forwards}
 .fs-sheet .skyfit.fitc .tech .ring{stroke:rgba(255,255,255,.25);stroke-width:1}
+/* 30 Dec 2026 (Elena): the three section headings (AI systems in production / Other Products / Engineering Track Record) larger, as a matching set */
+.pf-light h2.pf-sec-h{font-size:26px;line-height:1.2}
+@media (min-width:1024px){.pf-light h2.pf-sec-h{font-size:30px}}
+/* 30 Dec 2026 (Elena): "How my AI lab runs" is a real heading now, same style as the section headings but a step smaller; same place and spacing as the old label. Old label style .pf-dg-kicker kept above. */
+.pf-light .pf-dg-title{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 20px}
+.pf-light .pf-dg-title h3{font-size:20px;font-weight:700;line-height:1.2;color:rgb(29,27,24);margin:0}
+@media (min-width:1024px){.pf-light .pf-dg-title h3{font-size:23px}}

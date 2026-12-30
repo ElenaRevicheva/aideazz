@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import InquiryForm from "@/components/InquiryForm";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
-import { Globe, Twitter, Linkedin, Mail, ExternalLink, Languages, Github, Cpu, TrendingUp, MessageCircle, Activity, LucideIcon, Zap, Briefcase, Rocket, Gem, Flame, Lightbulb, MessageSquare, MapPin, FileText, Compass, ArrowRight, Search, Headphones, Film, ShieldCheck, Coffee, BookOpen, ChevronDown } from "lucide-react";
+import { Globe, Twitter, Linkedin, Mail, ExternalLink, Languages, Github, Cpu, TrendingUp, MessageCircle, Activity, LucideIcon, Zap, Briefcase, Rocket, Gem, Flame, Lightbulb, MessageSquare, MapPin, FileText, Compass, ArrowRight, Search, Headphones, Film, ShieldCheck, Coffee, BookOpen, ChevronDown, Workflow } from "lucide-react";
 import { useTranslation, Trans } from "react-i18next";
 import { applyPageSeo, SITE_ORIGIN } from "@/lib/seo";
 import { PORTFOLIO_INQUIRY_ANCHOR, PORTFOLIO_NEWSLETTER_ANCHOR } from "@/config/marketing";
@@ -783,7 +783,7 @@ export default function BusinessCard() {
                 >
                   <div className="flex items-center gap-3 mb-6">
                     <Cpu className="w-6 h-6 text-purple-400" />
-                    <h2 className="text-2xl font-bold">{t('section1.productsTitle')}</h2>
+                    <h2 className="text-2xl font-bold pf-sec-h">{t('section1.productsTitle')}</h2>
                   </div>
 
                   <div className="pf-zig grid grid-cols-1 gap-8">
@@ -802,7 +802,7 @@ export default function BusinessCard() {
                     {/* 26 Dec 2026: how the lab really runs (Elena approved the words). Two shared memories, no message bus:
                         agents coordinate through a shared board (blackboard pattern). Every line is true in production. */}
                     <div className="pf-dg">
-                      <p className="pf-dg-kicker">{isSpanish ? 'Cómo funciona mi laboratorio de IA' : 'How my AI lab runs'}</p>
+                      <div className="pf-dg-title"><Workflow className="w-5 h-5 text-purple-400" aria-hidden="true" /><h3>{isSpanish ? 'Cómo funciona mi laboratorio de IA' : 'How my AI lab runs'}</h3></div>
                       <div className="pf-dg-live"><LabFlow isSpanish={isSpanish} /></div>
                       <div className="pf-dg-cols">
                         <div className="pf-dg-col">
@@ -948,7 +948,7 @@ export default function BusinessCard() {
                     className="flex items-center gap-3 mb-6 text-left group cursor-pointer"
                   >
                     <Briefcase className="w-6 h-6 text-purple-400" />
-                    <h2 className="text-2xl font-bold group-hover:text-purple-200 transition-colors">{t('otherProducts.title')}</h2>
+                    <h2 className="text-2xl font-bold pf-sec-h group-hover:text-purple-200 transition-colors">{t('otherProducts.title')}</h2>
                     <ChevronDown className={`w-6 h-6 text-purple-400 transition-transform duration-300 ${showOtherProducts ? 'rotate-180' : ''}`} />
                   </button>
 
@@ -1021,7 +1021,7 @@ export default function BusinessCard() {
                   {/* 27 Dec 2026 (Elena): employers see the Background line first; the full record stays behind Read more */}
                   <div className="flex items-center gap-3 mb-4">
                     <Zap className="w-6 h-6 text-blue-400" />
-                    <h2 className="text-2xl font-bold">{t('section2.title')}</h2>
+                    <h2 className="text-2xl font-bold pf-sec-h">{t('section2.title')}</h2>
                   </div>
                   <div className="pf-bgline mb-6 backdrop-blur-xl bg-blue-600/10 rounded-xl p-4 border border-blue-500/20">
                     <p className="text-sm text-blue-200 mb-2 flex items-center gap-2">
