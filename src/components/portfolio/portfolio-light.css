@@ -585,3 +585,16 @@
 .pf-light .pf-dg-title{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 20px}
 .pf-light .pf-dg-title h3{font-size:20px;font-weight:700;line-height:1.2;color:rgb(29,27,24);margin:0}
 @media (min-width:1024px){.pf-light .pf-dg-title h3{font-size:23px}}
+
+/* 30 Dec: her own CRM (early stage) under HubSpot in the AI-lab diagram */
+.pf-light .lf-own{fill:rgba(253,250,244,.9);stroke:rgba(90,58,168,.45);stroke-width:1.2;stroke-dasharray:5 5}
+.pf-light .pf-dg-own{display:block;margin-top:8px;padding:6px 10px;border:1px dashed rgba(90,58,168,.45);border-radius:10px;font-style:normal;font-size:13px;color:#5c5850}
+/* 30 Dec (Elena): back-side story labels read as real headings, not tiny tags */
+.pf-light .pf-goal-k{font-family:inherit;font-size:20px;font-weight:650;letter-spacing:-.01em;text-transform:none;color:#2a2622;margin-bottom:.6rem;display:flex;align-items:center;gap:10px}
+.pf-light .pf-goal-k::before{content:"";width:18px;height:2px;border-radius:2px;background:linear-gradient(90deg,#6a4cc0,#e0a526);flex:none}
+@media (min-width:1024px){.pf-light .pf-goal-k{font-size:23px}}
+/* 30 Dec (Elena): front hero a little lower, off the top menu */
+.pf-light .pf-front-pad{padding-top:56px!important}
+@media (max-width:700px){.pf-light .pf-front-pad{padding-top:38px!important}}
+/* 30 Dec (Elena): back-side "Where I'm heading" text in the same font as the front subtitle */
+.pf-light .pf-goal-hero p{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;line-height:1.6!important;color:#3d3a35!important}

@@ -707,19 +707,20 @@
     "title": "AIdeazz Ecosystem — The Vision",
     "visionBadge": "The long game",
     "mainTitle": "AIdeazz",
-    "todayNote": "The vision I'm building toward — not what I'm selling today. Right now I ship production AI systems for clients and teams, and I'm open to the right role. The ecosystem compounds in the background.",
-    "missionLead": "<aideazz>AIdeazz</aideazz> is an ecosystem of emotionally intelligent agents — born in Panama. Our mission is to build conscious AI companions that amplify human potential through education, coaching, and trusted digital assistance.",
+    "todayNote": "Where my work is heading. Today I build and run production AI systems for businesses and teams, including AI Growth Operator, and I'm open to the right role. The wider ecosystem grows alongside that work.",
+    "missionLead": "<aideazz>AIdeazz</aideazz> is a personal AI ecosystem for life and work, built in Panama. It develops context-aware AI agents that help people and businesses handle the complex parts of everyday life: learning and career growth, family support, business operations, customer relationships, money and paperwork, migration and relocation, accessibility and digital safety.",
     "desc1": "AIdeazz is a production ecosystem of context-aware AI agents — built in Panama. The platform combines persistent memory architectures, multi-model LLM routing, and emotional intelligence to deliver AI assistants that operate across education, automation, and personal productivity.",
-    "desc2": "Designed not to replace human judgment but to augment it — helping users acquire new skills, make better decisions, and operate faster through personalized AI that retains context over time.",
-    "vision": "The thesis: every person — professional or not — will eventually need a personal AI agent. Not a generic chatbot, but a persistent, evolving system that understands their context, remembers their history, adapts to real-life challenges, and compounds value over time.",
+    "desc2": "Two applications already run in production. AI Growth Operator connects AI search visibility, prospect research, customer conversations, lead qualification and follow-up into one growth system. EspaLuz brings personalized, multilingual AI to learning, relocation and everyday life in Latin America.",
+    "vision": "The thesis: AI is moving past one-off chatbot answers. People and businesses need persistent assistants that know their context, keep continuity across tasks and tools, and turn requests into reliable action. That is the AI I'm building, for life and for work.",
     "nextSteps": {
       "title": "Roadmap:",
       "step1": "Growing EspaLuz for families settling in Latin America, on the web, WhatsApp and Telegram.",
-      "step2": "AILA (Adaptive Intelligent Life Assistant) orchestration layer — unified agent communication bus, shared memory, strategic planning across all 8 agents",
-      "step3": "Exploring partnerships with EdTech and AI-first companies in Panama and beyond",
-      "step4": "Open to the right role: leading AI implementation with a team that ships to real users.",
-      "step1Pre": "Growing",
-      "step1Post": " for families settling in Latin America, on the web, WhatsApp and Telegram."
+      "step2": "AILA (Adaptive Intelligent Life Assistant): the orchestration layer for shared memory, agent communication and coordinated planning across every agent.",
+      "step3": "New applications: lifelong learning, career transitions, family support, and personal and business administration.",
+      "step4": "Partnerships: EdTech and AI-first companies in Panama and beyond.",
+      "step1Pre": "",
+      "step1Post": ": a multilingual AI companion for families, newcomers and professionals in Latin America, on the web, WhatsApp and Telegram.",
+      "step0": "AI Growth Operator: the business application for AI search visibility, customer acquisition, lead management and follow-up."
     },
     "web3": {
       "title": "In Development: Web3 AI Agent Layer",
@@ -730,7 +731,8 @@
       "badge4": "In Development"
     },
     "deckNote": "I'm not fundraising right now: my focus is client work and the right role. The deck is here for anyone curious about where AIdeazz is going.",
-    "deckButton": "AIdeazz vision deck"
+    "deckButton": "AIdeazz vision deck",
+    "desc3": "Underneath: persistent memory, multi-model LLM routing and coordinated agent workflows. Agents keep the context that matters, adapt as needs change and carry out real tasks, with human approval over every consequential action."
   },
   "otherProducts": {
     "title": "Other Products in My Portfolio",

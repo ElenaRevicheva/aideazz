@@ -63,10 +63,15 @@ export default function LabFlow({ isSpanish: es }: Props) {
       <Flow id="lf-o" dur={2.4} delay={2} n={1} d="M 985 252 L 985 322" />
 
       {agents.map((a, i) => <Box key={a.t} x={20} y={ay[i]} w={240} h={60} title={a.t} sub={a.s} />)}
-      <Box x={hub.x} y={hub.y} w={hub.w} h={hub.h} hub top title={es ? "Un CRM compartido" : "One shared CRM"} />
-      <text x={hub.x + 16} y={hub.y + 56} className="lf-s">{es ? "No se envían mensajes entre sí:" : "They don't message each other:"}</text>
-      <text x={hub.x + 16} y={hub.y + 78} className="lf-s">{es ? "todos escriben en el mismo tablero" : "they all write to one board, and each"}</text>
-      <text x={hub.x + 16} y={hub.y + 98} className="lf-s">{es ? "y cada uno retoma desde ahí." : "picks up the others' work from there."}</text>
+      <Box x={hub.x} y={hub.y} w={hub.w} h={hub.h} hub top title={es ? "HubSpot CRM, hoy" : "HubSpot CRM, today"} />
+      <text x={hub.x + 16} y={hub.y + 56} className="lf-s">{es ? "Cada agente escribe sus deals aquí" : "Every agent writes its deals here"}</text>
+      <text x={hub.x + 16} y={hub.y + 78} className="lf-s">{es ? "por API, y cada uno retoma desde" : "through the API, and each picks up"}</text>
+      <text x={hub.x + 16} y={hub.y + 98} className="lf-s">{es ? "ahí el trabajo de los demás." : "the others' work from there."}</text>
+
+      <Flow id="lf-c" dur={2.4} delay={0.8} n={1} d={`M ${hub.x + hub.w / 2} ${hub.y + hub.h + 4} L ${hub.x + hub.w / 2} 314`} />
+      <rect x={hub.x} y={316} width={hub.w} height={60} rx={12} className="lf-own" />
+      <text x={hub.x + 16} y={341} className="lf-t">{es ? "Mi propio CRM · etapa temprana" : "My own CRM · early stage"}</text>
+      <text x={hub.x + 16} y={362} className="lf-s">{es ? "copia de HubSpot cada hora" : "copied from HubSpot every hour"}</text>
 
       <Box x={848} y={52} w={252} h={64} title={es ? "Kit de postulación" : "Application kit"} sub={es ? "o borrador de contacto" : "or outreach draft"} />
       <Box x={848} y={188} w={252} h={64} accent title={es ? "Mi aprobación" : "My one-tap approval"} sub={es ? "nada se envía sin mi sí" : "nothing goes out without my yes"} />

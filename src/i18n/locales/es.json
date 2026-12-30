@@ -707,19 +707,20 @@
     "title": "Ecosistema AIdeazz — La Visión",
     "visionBadge": "El horizonte",
     "mainTitle": "AIdeazz",
-    "todayNote": "La visión hacia la que construyo — no lo que vendo hoy. Ahora mismo entrego sistemas de IA en producción para clientes y equipos, y estoy abierta al puesto adecuado. El ecosistema sigue creciendo en segundo plano.",
-    "missionLead": "<aideazz>AIdeazz</aideazz> es un ecosistema de agentes con inteligencia emocional, nacido en Panamá. Nuestra misión es construir compañeros de IA conscientes que amplifiquen el potencial humano mediante educación, coaching y asistencia digital confiable.",
+    "todayNote": "Hacia dónde va mi trabajo. Hoy construyo y opero sistemas de IA en producción para empresas y equipos, incluido AI Growth Operator, y estoy abierta al puesto adecuado. El ecosistema más amplio crece junto a ese trabajo.",
+    "missionLead": "<aideazz>AIdeazz</aideazz> es un ecosistema de IA personal para la vida y el trabajo, construido en Panamá. Desarrolla agentes de IA que entienden el contexto y ayudan a personas y empresas con las partes complejas de la vida diaria: aprendizaje y crecimiento profesional, apoyo familiar, operaciones de negocio, relación con clientes, dinero y trámites, migración y reubicación, accesibilidad y seguridad digital.",
     "desc1": "AIdeazz es un ecosistema en producción de agentes IA con contexto persistente — construido en Panamá. La plataforma combina arquitecturas de memoria persistente, enrutamiento LLM multi-modelo e inteligencia emocional para entregar asistentes IA que operan en educación, automatización y productividad personal.",
-    "desc2": "Diseñado no para reemplazar el juicio humano sino para potenciarlo — ayudando a los usuarios a adquirir nuevas habilidades, tomar mejores decisiones y operar más rápido a través de IA personalizada que retiene contexto a lo largo del tiempo.",
-    "vision": "La tesis: toda persona — profesional o no — eventualmente necesitará un agente IA personal. No un chatbot genérico, sino un sistema persistente y evolutivo que entienda su contexto, recuerde su historial, se adapte a los desafíos de la vida real y acumule valor con el tiempo.",
+    "desc2": "Dos aplicaciones ya funcionan en producción. AI Growth Operator conecta la visibilidad en buscadores de IA, la investigación de prospectos, las conversaciones con clientes, la calificación de leads y el seguimiento en un solo sistema de crecimiento. EspaLuz lleva una IA personalizada y multilingüe al aprendizaje, la reubicación y la vida diaria en América Latina.",
+    "vision": "La tesis: la IA va más allá de las respuestas sueltas de un chatbot. Personas y empresas necesitan asistentes persistentes que conozcan su contexto, mantengan la continuidad entre tareas y herramientas, y conviertan cada pedido en una acción confiable. Esa es la IA que construyo, para la vida y para el trabajo.",
     "nextSteps": {
-      "title": "Hoja de Ruta:",
+      "title": "Hoja de ruta:",
       "step1": "Hacer crecer EspaLuz para las familias que se establecen en América Latina, en la web, WhatsApp y Telegram.",
-      "step2": "Capa de orquestación AILA (Adaptive Intelligent Life Assistant) — bus de comunicación unificado entre agentes, memoria compartida, planificación estratégica para los 8 agentes",
-      "step3": "Explorar alianzas con EdTech y empresas AI-first en Panamá y más allá",
-      "step4": "Abierta al puesto adecuado: liderar la implementación de IA con un equipo que entrega a usuarios reales.",
-      "step1Pre": "Hacer crecer",
-      "step1Post": " para las familias que se establecen en América Latina, en la web, WhatsApp y Telegram."
+      "step2": "AILA (Adaptive Intelligent Life Assistant): la capa de orquestación para la memoria compartida, la comunicación entre agentes y la planificación coordinada de todos los agentes.",
+      "step3": "Nuevas aplicaciones: aprendizaje continuo, cambios de carrera, apoyo familiar y administración personal y de negocios.",
+      "step4": "Alianzas: EdTech y empresas AI-first en Panamá y más allá.",
+      "step1Pre": "",
+      "step1Post": ": una compañera de IA multilingüe para familias, recién llegados y profesionales en América Latina, en la web, WhatsApp y Telegram.",
+      "step0": "AI Growth Operator: la aplicación para empresas de visibilidad en buscadores de IA, captación de clientes, gestión de leads y seguimiento."
     },
     "web3": {
       "title": "En Desarrollo: Capa Web3 de Agentes IA",
@@ -730,7 +731,8 @@
       "badge4": "En Desarrollo"
     },
     "deckNote": "Ahora mismo no estoy buscando inversión: mi foco es el trabajo con clientes y el rol adecuado. El deck está aquí para quien quiera ver hacia dónde va AIdeazz.",
-    "deckButton": "Deck de la visión de AIdeazz"
+    "deckButton": "Deck de la visión de AIdeazz",
+    "desc3": "Por debajo: memoria persistente, enrutamiento entre varios modelos de LLM y flujos de agentes coordinados. Los agentes conservan el contexto que importa, se adaptan cuando cambian las necesidades y realizan tareas reales, con aprobación humana en cada acción importante."
   },
   "otherProducts": {
     "title": "Otros Productos en Mi Portafolio",

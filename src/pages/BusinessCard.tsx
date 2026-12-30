@@ -815,8 +815,9 @@ export default function BusinessCard() {
                           </div>
                           <div className="pf-dg-arrow" aria-hidden="true">↓</div>
                           <div className="pf-dg-hub">
-                            <b>{isSpanish ? 'Un CRM compartido' : 'One shared CRM'}</b>
-                            <span>{isSpanish ? 'No se envían mensajes entre sí: todos escriben en el mismo tablero y cada uno retoma desde ahí el trabajo de los demás.' : "They don't message each other: they all write to one board, and each picks up the others' work from there."}</span>
+                            <b>{isSpanish ? 'HubSpot CRM, hoy' : 'HubSpot CRM, today'}</b>
+                            <span>{isSpanish ? 'No se envían mensajes entre sí: cada agente escribe sus deals en HubSpot por API y retoma desde ahí el trabajo de los demás.' : "They don't message each other: every agent writes its deals into HubSpot through the API and picks up the others' work from there."}</span>
+                            <em className="pf-dg-own">{isSpanish ? 'Mi propio CRM, en etapa temprana: copia de HubSpot cada hora.' : 'My own CRM, early stage: copied from HubSpot every hour.'}</em>
                           </div>
                           <div className="pf-dg-arrow" aria-hidden="true">↓</div>
                           <div className="pf-dg-flow">
@@ -1611,6 +1612,10 @@ export default function BusinessCard() {
                       <p className="text-gray-300 text-sm leading-relaxed">
                         {t('section3.desc2')}
                       </p>
+                      {/* 30 Dec 2026 (Elena approved): "Underneath" paragraph */}
+                      <p className="text-gray-300 text-sm leading-relaxed mt-2">
+                        {t('section3.desc3')}
+                      </p>
                     </div>
 
                     <div className="mb-5">
@@ -1622,6 +1627,11 @@ export default function BusinessCard() {
                     <div className="mb-5">
                       <p className="text-xs text-pink-300 mb-2 flex items-center gap-1.5"><Compass className="w-3.5 h-3.5" /> {t('section3.nextSteps.title')}</p>
                       <ul className="space-y-2 text-xs text-gray-300">
+                        {/* 30 Dec 2026 (Elena approved): AI Growth Operator first */}
+                        <li className="flex items-start gap-2">
+                          <span className="text-pink-400">•</span>
+                          <span>{(() => { const v = t('section3.nextSteps.step0'); const i = v.indexOf(':'); return i > 0 ? <><b className="font-semibold">{v.slice(0, i)}</b>{v.slice(i)}</> : v; })()}</span>
+                        </li>
                         <li className="flex items-start gap-2">
                           <span className="text-pink-400">•</span>
                           <span>
@@ -1634,22 +1644,22 @@ export default function BusinessCard() {
                               onClick={(e) => e.stopPropagation()}
                               className="text-purple-300 hover:text-purple-200 underline underline-offset-2 transition-colors"
                             >
-                              EspaLuz
+                              <b className="font-semibold">EspaLuz</b>
                             </a>
                             {t('section3.nextSteps.step1Post')}
                           </span>
                         </li>
                         <li className="flex items-start gap-2">
                           <span className="text-pink-400">•</span>
-                          {t('section3.nextSteps.step2')}
+                          <span>{(() => { const v = t('section3.nextSteps.step2'); const i = v.indexOf(':'); return i > 0 ? <><b className="font-semibold">{v.slice(0, i)}</b>{v.slice(i)}</> : v; })()}</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <span className="text-pink-400">•</span>
-                          {t('section3.nextSteps.step3')}
+                          <span>{(() => { const v = t('section3.nextSteps.step3'); const i = v.indexOf(':'); return i > 0 ? <><b className="font-semibold">{v.slice(0, i)}</b>{v.slice(i)}</> : v; })()}</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <span className="text-pink-400">•</span>
-                          {t('section3.nextSteps.step4')}
+                          <span>{(() => { const v = t('section3.nextSteps.step4'); const i = v.indexOf(':'); return i > 0 ? <><b className="font-semibold">{v.slice(0, i)}</b>{v.slice(i)}</> : v; })()}</span>
                         </li>
                       </ul>
                     </div>
