@@ -151,7 +151,7 @@ const VisionSection = () => {
                       <h4 className="font-semibold text-white">IT Executive & CLO</h4>
                     </div>
                     <p className="text-gray-300 text-sm">
-                      🇷🇺 {t("vision.founderBio1")}
+                      {t("vision.founderBio1")}
                     </p>
                   </div>
                 </motion.div>
