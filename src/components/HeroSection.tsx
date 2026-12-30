@@ -61,12 +61,12 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-5xl md:text-7xl font-bold font-poppins mb-8 leading-tight"
+            className="text-4xl md:text-7xl font-bold font-poppins mb-8 leading-tight"
           >
             {t("hero.title")}
             <br />
-            <span className="gradient-text">{t("hero.titleHighlight")}</span>
-            <br />
+            {/* 30 Dec 2026 (Elena): "From Struggle to Success" hidden, not deleted — set true to show */}
+            {false && <span className="gradient-text">{t("hero.titleHighlight")}</span>}
             <span className="text-white/95 text-3xl md:text-5xl">
               {renderSublineWithGradientZ(t("hero.titleSubHighlight"))}
             </span>

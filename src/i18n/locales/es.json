@@ -82,7 +82,8 @@
     "agents": "Agentes",
     "invest": "Inversión",
     "team": "Equipo",
-    "cta": "Únete a la AI-evolución"
+    "cta": "Tu AI-evolución empieza aquí",
+    "ctaOld30Dec": "Únete a la AI-evolución"
   },
   "aiLab": {
     "title": "AIdeazz AI Lab",
@@ -91,13 +92,17 @@
   },
   "hero": {
     "badge": "IA Emocionalmente Inteligente",
-    "title": "Tu Compañero de IA Que Recuerda Tu Viaje",
+    "title": "Un asistente de IA que conserva tu contexto y lleva las cosas a cabo",
     "titleHighlight": "De la Lucha al Éxito",
-    "titleSubHighlight": "De la \"A\" a la \"Z\" de tu Espacio Privado de IA",
-    "description": "AIdeazz AI Lab instala AI Growth Operators para negocios de servicios: logramos que ChatGPT y Perplexity te recomienden, y convertimos esa atención en clientes agendados a través de WhatsApp y tu CRM — funcionando 24/7. Conoce a EspaLuz, la que corremos en casa: una tutora familiar bilingüe en vivo que ayuda a familias expatriadas a establecerse en LATAM hispanohablante, nacida de la llegada de la propia familia de nuestra fundadora a Panamá. Es la primera en nuestro ecosistema de compañeros de IA emocionalmente inteligentes.",
+    "titleSubHighlight": "De la \"A\" a la \"Z\" de tu IA privada",
+    "description": "AIdeazz AI Lab instala AI Growth Operators para negocios de servicios: logramos que ChatGPT y Perplexity te recomienden, y convertimos esa atención en clientes agendados a través de WhatsApp y tu CRM — funcionando 24/7. Conoce a EspaLuz, la que corremos en casa: una tutora familiar bilingüe en vivo que ayuda a familias expatriadas a establecerse en LATAM hispanohablante, nacida de la llegada de la propia familia de nuestra fundadora a Panamá. Es la primera de los asistentes personales de IA que construimos.",
     "tryEspaLuz": "Prueba EspaLuz Ahora",
     "learnMore": "Saber Más",
-    "inquiryCta": "Conectar IA, agentes y datos →"
+    "inquiryCta": "Conectar IA, agentes y datos →",
+    "titleOld30Dec": "Tu Compañero de IA Que Recuerda Tu Viaje",
+    "titleSubHighlightOld30Dec": "De la \"A\" a la \"Z\" de tu Espacio Privado de IA",
+    "titleHighlightOld30Dec": "De la Lucha al Éxito",
+    "descriptionOld30Dec": "AIdeazz AI Lab instala AI Growth Operators para negocios de servicios: logramos que ChatGPT y Perplexity te recomienden, y convertimos esa atención en clientes agendados a través de WhatsApp y tu CRM — funcionando 24/7. Conoce a EspaLuz, la que corremos en casa: una tutora familiar bilingüe en vivo que ayuda a familias expatriadas a establecerse en LATAM hispanohablante, nacida de la llegada de la propia familia de nuestra fundadora a Panamá. Es la primera en nuestro ecosistema de compañeros de IA emocionalmente inteligentes."
   },
   "espaluz": {
     "badge": "Prueba de Concepto en Vivo",

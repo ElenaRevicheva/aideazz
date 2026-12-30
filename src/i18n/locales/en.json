@@ -82,7 +82,8 @@
     "agents": "Agents",
     "invest": "Invest",
     "team": "Team",
-    "cta": "Join the AI-evolution"
+    "cta": "Your AI-evolution starts here",
+    "ctaOld30Dec": "Join the AI-evolution"
   },
   "aiLab": {
     "title": "AIdeazz AI Lab",
@@ -91,13 +92,17 @@
   },
   "hero": {
     "badge": "Emotionally Intelligent AI",
-    "title": "Your AI Companion Who Remembers Your Journey",
+    "title": "An AI Assistant That Keeps Your Context and Gets Things Done",
     "titleHighlight": "From Struggle to Success",
-    "titleSubHighlight": "From \"A\" to \"Z\" of Your Private AI Space",
-    "description": "AIdeazz AI Lab installs AI Growth Operators for service businesses: we get you recommended by ChatGPT and Perplexity, then turn that attention into booked customers through WhatsApp and your CRM — running 24/7. Meet EspaLuz, the one we run on ourselves: a live bilingual family tutor helping expat families settle into Spanish-speaking LATAM, born from our founder's own family arriving in Panama. It's the first in our ecosystem of emotionally intelligent AI companions.",
+    "titleSubHighlight": "From \"A\" to \"Z\" of Your Private AI",
+    "description": "AIdeazz AI Lab installs AI Growth Operators for service businesses: we get you recommended by ChatGPT and Perplexity, then turn that attention into booked customers through WhatsApp and your CRM — running 24/7. Meet EspaLuz, the one we run on ourselves: a live bilingual family tutor helping expat families settle into Spanish-speaking LATAM, born from our founder's own family arriving in Panama. It's the first of the personal AI assistants we build.",
     "tryEspaLuz": "Try EspaLuz Now",
     "learnMore": "Learn More",
-    "inquiryCta": "Wire AI, agents & data →"
+    "inquiryCta": "Wire AI, agents & data →",
+    "titleOld30Dec": "Your AI Companion Who Remembers Your Journey",
+    "titleSubHighlightOld30Dec": "From \"A\" to \"Z\" of Your Private AI Space",
+    "titleHighlightOld30Dec": "From Struggle to Success",
+    "descriptionOld30Dec": "AIdeazz AI Lab installs AI Growth Operators for service businesses: we get you recommended by ChatGPT and Perplexity, then turn that attention into booked customers through WhatsApp and your CRM — running 24/7. Meet EspaLuz, the one we run on ourselves: a live bilingual family tutor helping expat families settle into Spanish-speaking LATAM, born from our founder's own family arriving in Panama. It's the first in our ecosystem of emotionally intelligent AI companions."
   },
   "espaluz": {
     "badge": "Living Proof of Concept",
