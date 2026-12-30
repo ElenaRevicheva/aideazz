@@ -569,3 +569,12 @@
 .fs-sheet .tech .ln.nsg{stroke:rgba(255,255,255,.45);stroke-width:1.2}
 .fs-sheet .tech .nstar{fill:#fff;opacity:0;filter:drop-shadow(0 0 6px rgba(255,240,200,.9))}
 .fs-sheet.on .tech .nstar{animation:fs-fadein 1s ease .2s forwards}
+/* 30 Dec 2026 (Elena): Barú North Star figure thinner and barely visible ("not a flag"). Positions unchanged. */
+.fs-sheet .skyfit.fitc .tech .ln.ns{stroke:rgba(255,255,255,.32);stroke-width:.8}
+.fs-sheet .skyfit.fitc .tech .ln.nsg{stroke:rgba(255,255,255,.22);stroke-width:.7}
+.fs-sheet .skyfit.fitc .tech .nstar{transform-box:view-box;transform-origin:1125px 110px;transform:scale(.55);filter:drop-shadow(0 0 3px rgba(255,240,200,.45))}
+.fs-sheet.on .skyfit.fitc .tech .nstar{animation:fs-fadein-faint 1s ease .2s forwards}
+@keyframes fs-fadein-faint{to{opacity:.6}}
+.fs-sheet .skyfit.fitc .tech .dot{transform-box:fill-box;transform-origin:center;transform:scale(.6)}
+.fs-sheet.on .skyfit.fitc .tech .dot{animation:fs-fadein-faint .6s ease 1.8s forwards}
+.fs-sheet .skyfit.fitc .tech .ring{stroke:rgba(255,255,255,.25);stroke-width:1}
