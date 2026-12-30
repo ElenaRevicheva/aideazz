@@ -788,7 +788,7 @@
     "flipText": "Clic para ver portafolio completo",
     "goals": {
       "g1k": "Hacia dónde voy",
-      "g1": "Dirijo agentes de IA para construir y operar productos reales, con criterio ejecutivo sobre qué se construye y por qué. En producción desde enero de 2025. Siguiente paso: un rol remunerado o trabajo con clientes donde sea responsable de sistemas de IA de principio a fin, medida por resultados.",
+      "g1": "Trabajo hacia algo más duradero que un título: un lugar seguro y propio en un mundo impredecible, construido con buen criterio, disciplina y trabajo que se sostiene en producción — y la independencia material y emocional para mantenerlo.",
       "g2k": "Cómo me reconstruí",
       "g2": "En 2022 me mudé con mi familia a Panamá y perdí mi profesión de un día para otro: un extranjero no puede ejercer el derecho aquí. Me reconstruí con agentes de IA y Kanban: limitar el trabajo en curso, terminar una tarea antes de empezar la siguiente, mantener el flujo visible. Mis agentes trabajan con la misma disciplina: toman una tarea, la terminan, la demuestran y la entregan. Yo también.",
       "g3k": "Una pregunta distinta",
@@ -810,7 +810,8 @@
       "g4old28": "Desde enero de 2025, construí productos antes de asegurar clientes que pagaran. Primero los construí para cubrir mis propias necesidades: un país nuevo, sin español, sin profesión, empezando de cero en un lugar donde nadie me conocía. Necesitaba una forma de aprender el idioma con mi familia y una forma de volver a hacer visible mi presencia profesional, así que también construí mis propias capacidades de marketing. Los productos funcionaban y la gente los usaba, pero los ingresos no llegaron.",
       "g5old28": "La honestidad por encima de causar buena impresión. El CEO de una empresa de yates me preguntó si sustituir su agencia por mí aumentaría sus ganancias. Le dije que no hago milagros, replanteé el problema real (sus clientes le preguntan a ChatGPT) y le propuse medir primero, y parar si ya obtenía una buena puntuación.",
       "g6old28": "Delego la programación, las pruebas y el despliegue en tres agentes de programación con IA y en agentes que diseñé, y los lidero como lideré a personas: reglas escritas, una definición clara de terminado, traspasos por escrito y pruebas tomadas de los registros de producción. Me reservo la aprobación de todo lo que toca dinero o clientes. Cuando un proveedor retiró sus modelos, migré todos mis productos en vivo a un respaldo de cinco proveedores en una semana. Una memoria compartida entre agentes los devolvió al trabajo ya existente 17 veces en 41 comprobaciones, en lugar de reconstruirlo. Antes de la IA: siete años como Subdirectora General de Gobierno Corporativo y Directora Jurídica de un operador público de gobierno electrónico, convirtiendo las decisiones del consejo en implementación y manteniendo dentro de la ley cada servicio público en línea.",
-      "g4bold28": "En julio de 2026, fijé una regla para mí y para cada agente que dirijo: cada tarea debe acercar ingresos, ya sea de un cliente, un empleador o un comprador. Si no lo hace, mis agentes de IA y yo no la asumimos."
+      "g4bold28": "En julio de 2026, fijé una regla para mí y para cada agente que dirijo: cada tarea debe acercar ingresos, ya sea de un cliente, un empleador o un comprador. Si no lo hace, mis agentes de IA y yo no la asumimos.",
+      "g1Previous": "Dirijo agentes de IA para construir y operar productos reales, con criterio ejecutivo sobre qué se construye y por qué. En producción desde enero de 2025. Siguiente paso: un rol remunerado o trabajo con clientes donde sea responsable de sistemas de IA de principio a fin, medida por resultados."
     }
   },
   "journey": {

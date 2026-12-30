@@ -788,7 +788,7 @@
     "flipText": "Click to see full portfolio",
     "goals": {
       "g1k": "Where I'm heading",
-      "g1": "I direct AI agents to build and run real products, with an executive's judgment on what gets built and why. In production since January 2025. Next: a paid role or client work where I own AI systems end to end, measured by outcomes.",
+      "g1": "I'm working toward something more lasting than a title: a secure place of my own in an unpredictable world, built on sound judgment, discipline and work that stands up in production — and the material and emotional independence to sustain it.",
       "g2k": "How I rebuilt",
       "g2": "In 2022 I moved my family to Panama and lost my profession overnight: a foreigner cannot practise law here. I rebuilt with AI agents and Kanban: limit work in progress, finish one task before starting the next, keep the flow visible. My agents work with the same discipline: claim a task, finish it, prove it, hand it over. So do I.",
       "g3k": "A different question",
@@ -810,7 +810,8 @@
       "g4old28": "From January 2025, I built products before securing paying customers. I built them first to meet my own needs: a new country, no Spanish, no profession, starting from scratch in a place where nobody knew me. I needed a way to learn the language with my family and a way to make my professional presence visible again, so I built my own marketing capabilities too. The products worked and people used them, but revenue did not follow.",
       "g5old28": "Honesty over a good impression. A yacht-company CEO asked whether replacing his agency with me would raise his profits. I told him I don't create miracles, reframed the real problem (his clients ask ChatGPT), and proposed to measure first, and to stop if he already scored well.",
       "g6old28": "I delegate coding, testing and deployment to three AI coding agents and to agents I designed, and I lead them as I led people: written rules, a clear definition of done, written handovers and proof from production logs. I keep approval over anything that touches money or customers. When a provider retired its models, I moved all my live products to a five-provider fallback within a week. A shared agent memory sent my agents back to existing work 17 times in 41 checks instead of rebuilding it. Before AI: seven years as Deputy CEO for Corporate Governance and Chief Legal Officer of a public e-government operator, turning board decisions into implementation and keeping every online public service lawful.",
-      "g4bold28": "In July 2026, I set one rule for myself and every agent I run: every task must bring income closer — whether from a client, an employer or a customer. If it doesn't, my AI agents and I don't take it on."
+      "g4bold28": "In July 2026, I set one rule for myself and every agent I run: every task must bring income closer — whether from a client, an employer or a customer. If it doesn't, my AI agents and I don't take it on.",
+      "g1Previous": "I direct AI agents to build and run real products, with an executive's judgment on what gets built and why. In production since January 2025. Next: a paid role or client work where I own AI systems end to end, measured by outcomes."
     }
   },
   "journey": {

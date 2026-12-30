@@ -1684,7 +1684,7 @@ export default function BusinessCard() {
                   </div>
                     </div>
                     <div className="pf-pair-aside">{/* 27 Dec 2026 (Elena): g4 shown again in her own words ("Why I built first") */}<div className="pf-goal"><div className="pf-goal-k">{t('cardBack.goals.g4k')}</div><p>{t('cardBack.goals.g4')}</p>{/* 28 Dec 2026 (Elena): g4b merged into g4, key kept */}</div>{/* 28 Dec 2026 (Elena): deck button sits under "Why I built first" */}<div className="pf-deck mt-6"><a href="/pitch.html" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-sm font-semibold text-white transition-all"><FileText className="w-4 h-4 shrink-0" />{t('section3.deckButton')}<ExternalLink className="w-4 h-4 shrink-0" /></a></div>
-<div className="pf-road">
+{/* 30 Dec 2026 (Elena): Roadmap hidden, not deleted; change false to true to show */}{false && (<div className="pf-road">
                     <div>
                       <p className="text-xs text-pink-300 mb-2 flex items-center gap-1.5"><Compass className="w-3.5 h-3.5" /> {t('section3.nextSteps.title')}</p>
                       <ul className="space-y-2 text-xs text-gray-300">
@@ -1724,7 +1724,7 @@ export default function BusinessCard() {
                         </li>
                       </ul>
                     </div>
-</div></div>
+</div>)}</div>
                   </div>
 
                   {/* 26 Dec 2026 (Elena): film paired with this block, same film card as the front. */}
