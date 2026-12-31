@@ -228,7 +228,9 @@
     "founderStat2Old30Dec": "$0/mes",
     "founderStat2LabelOld30Dec": "infra Oracle Cloud",
     "founderStat4Old30Dec": "13 meses",
-    "founderStat4LabelOld30Dec": "diseñado y dirigido · <$15K total"
+    "founderStat4LabelOld30Dec": "diseñado y dirigido · <$15K total",
+    "communitiesTitle": "Conocimiento y comunidades conectados",
+    "communitiesText": "Una capa futura de AIdeazz. Cuando la IA sola no basta, tu AIPA te ayudará a encontrar a la persona adecuada: un profesional de confianza, un mentor o una comunidad construida en torno a una necesidad compartida. Una familia que se muda a Panamá, por ejemplo, podría hacer una pregunta práctica; el AIPA responde lo que sabe, identifica cuándo hace falta un especialista y le ayuda a encontrar al experto adecuado. La confianza y la calidad van primero: el objetivo es experiencia verificada y comunidades construidas en torno a necesidades reales compartidas."
   },
   "investor": {
     "badge": "Oportunidad de Inversión",

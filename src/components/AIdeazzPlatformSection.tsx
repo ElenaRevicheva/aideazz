@@ -34,9 +34,12 @@ const AIdeazzPlatformSection = () => {
             <p>
               <strong className="text-purple-300">{t("platform.description2")}</strong> {t("platform.description2Detail")}
             </p>
+            {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+            {false && (
             <p>
               <strong className="text-pink-300">{t("platform.description3")}</strong> {t("platform.description3Detail")}
             </p>
+            )}
             <p>
               <strong className="text-blue-300">{t("platform.description4")}</strong> {t("platform.description4Detail")}
             </p>
@@ -60,7 +63,7 @@ const AIdeazzPlatformSection = () => {
         </div>
 
         {/* Key Features */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-5xl mx-auto">
           {/* marketplace card: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
           {false && (
           <div className="glass-card p-8 hover:bg-white/10 transition-all duration-300 transform hover:scale-105">
@@ -130,6 +133,8 @@ const AIdeazzPlatformSection = () => {
             </p>
           </div>
 
+          {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+          {false && (
           <div className="glass-card p-8 hover:bg-white/10 transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center gap-4 mb-6">
               <div className="p-3 bg-gradient-to-r from-pink-500 to-red-500 rounded-full">
@@ -141,6 +146,7 @@ const AIdeazzPlatformSection = () => {
               {t("platform.communityDescription")}
             </p>
           </div>
+          )}
         </div>
 
         {/* Bottom Statement - Beautiful Story Section */}

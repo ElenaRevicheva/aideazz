@@ -116,6 +116,15 @@ const VisionSection = () => {
           </div>
         </div>
 
+        {/* 31 Dec 2026 (Elena approved): future direction, not a live feature */}
+        <div className="text-center mt-10">
+          <div className="glass-card inline-block p-8 max-w-3xl text-left">
+            <h3 className="text-2xl font-semibold text-white mb-4 font-poppins text-center">
+              {t("vision.communitiesTitle")}
+            </h3>
+            <p className="text-gray-300 text-lg leading-relaxed">{t("vision.communitiesText")}</p>
+          </div>
+        </div>
         {/* Founder Section - Enhanced with Visual Timeline */}
         <motion.div
           id="team"
