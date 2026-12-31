@@ -188,9 +188,12 @@ const AIdeazzPlatformSection = () => {
                 {t("platform.bottomParagraph4")}
               </p>
               
+              {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+              {false && (
               <p className="text-gray-200 font-medium animate-fade-in" style={{animationDelay: '0.8s'}}>
                 {t("platform.bottomParagraph5")}
               </p>
+              )}
               
               <p className="text-purple-300 italic font-semibold animate-fade-in text-center" style={{animationDelay: '1s'}}>
                 {t("platform.bottomParagraph6")}
@@ -205,6 +208,8 @@ const AIdeazzPlatformSection = () => {
             </div>
             
             {/* Final taglines with special styling */}
+            {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+            {false && (
             <div className="mt-10 text-center space-y-3">
               <p className="text-2xl font-bold bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 bg-clip-text text-transparent animate-pulse">
                 {t("platform.bottomHighlight1")}
@@ -213,6 +218,7 @@ const AIdeazzPlatformSection = () => {
                 {t("platform.bottomHighlight2")}
               </p>
             </div>
+            )}
           </div>
         </motion.div>
       </div>
