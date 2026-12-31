@@ -9,18 +9,8 @@ const HeroSection = () => {
   const { t } = useTranslation();
 
   const renderSublineWithGradientZ = (text: string) => {
-    const zIndex = text.indexOf("Z");
-    if (zIndex === -1) {
-      return text;
-    }
-
-    return (
-      <>
-        {text.slice(0, zIndex)}
-        <span className="gradient-text">Z</span>
-        {text.slice(zIndex + 1)}
-      </>
-    );
+    // 31 Dec 2026 (Elena, design step 1: Granola-style first screen, navy + cream): plain cream line, the gradient Z is switched off
+    return text;
   };
   
   const scrollToEspaLuz = () => {
@@ -41,33 +31,36 @@ const HeroSection = () => {
     scrollToInquiryForm();
   };
 
+  // 31 Dec 2026 (Elena, design step 1: Granola-style first screen, navy + cream): arrow is drawn at the right of each row, so a trailing arrow in the label is not repeated
+  const noArrow = (s: string) => s.replace(/\s*→\s*$/, "");
+
   return (
-    <section id="home" className="pt-32 pb-20 relative overflow-hidden">
-      {/* Gradient Mesh Background */}
-      <GradientMesh />
-      <div className="container mx-auto px-6 text-center relative z-10">
+    <section id="home" className="pt-32 pb-20 relative overflow-hidden bg-[linear-gradient(to_bottom,#0d1526_88%,transparent)]">
+      {/* 31 Dec 2026 (Elena, design step 1: Granola-style first screen, navy + cream): purple/rose mesh switched off, not deleted — set true to show */}
+      {false && <GradientMesh />}
+      <div className="container mx-auto px-6 text-left relative z-10">
         <div className="max-w-4xl mx-auto">
-          <motion.div 
+          {/* 31 Dec 2026 (Elena): badge hidden, not deleted — the headline already says it */}
+          {false && <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8"
+            className="inline-flex items-center mb-4"
           >
-            <Sparkles className="w-4 h-4 text-purple-400" />
-            <span className="text-sm font-medium text-purple-300">{t("hero.badge")}</span>
-          </motion.div>
+            <span className="text-sm font-medium text-[#bfb8a5]">{t("hero.badge")}</span>
+          </motion.div>}
           
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-7xl font-bold font-poppins mb-8 leading-tight"
+            className="text-[42px] md:text-7xl font-normal font-['Newsreader',Georgia,serif] mb-6 leading-[1.02] tracking-[-0.02em] text-[#f6efdc]"
           >
             {t("hero.title")}
             <br />
             {/* 30 Dec 2026 (Elena): "From Struggle to Success" hidden, not deleted — set true to show */}
             {false && <span className="gradient-text">{t("hero.titleHighlight")}</span>}
-            <span className="text-white/95 text-3xl md:text-5xl">
+            <span className="block mt-4 text-[21px] md:text-4xl leading-tight tracking-normal text-[#e9d9a6]">
               {renderSublineWithGradientZ(t("hero.titleSubHighlight"))}
             </span>
           </motion.h1>
@@ -76,7 +69,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl md:text-2xl text-gray-300 mb-12 leading-relaxed max-w-3xl mx-auto"
+            className="text-xl md:text-2xl text-gray-300 mb-10 leading-relaxed max-w-3xl"
           >
             {t("hero.description")}
           </motion.p>
@@ -85,8 +78,22 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center"
+            className="flex flex-col max-w-xl border-b border-[#f3ead3]/15"
           >
+            {/* 31 Dec 2026 (Elena, design step 1: Granola-style first screen, navy + cream): the three buttons became link rows; same actions, same labels. Old buttons kept below, switched off */}
+            <button type="button" onClick={scrollToEspaLuz} className="group w-full flex items-center justify-between gap-4 border-t border-[#f3ead3]/15 py-4 text-left transition-colors hover:bg-white/[0.03]">
+              <span className="font-['Newsreader',Georgia,serif] text-[21px] md:text-2xl text-[#e9d9a6]">{t("hero.tryEspaLuz")}</span>
+              <ArrowRight className="w-6 h-6 text-[#e9d9a6] transition-transform group-hover:translate-x-1" strokeWidth={1.25} aria-hidden />
+            </button>
+            <button type="button" onClick={scrollToPlatform} className="group w-full flex items-center justify-between gap-4 border-t border-[#f3ead3]/15 py-4 text-left transition-colors hover:bg-white/[0.03]">
+              <span className="text-[15px] md:text-base text-[#f3ead3]">{t("hero.learnMore")}</span>
+              <ArrowRight className="w-4 h-4 text-[#f3ead3] transition-transform group-hover:translate-x-1" strokeWidth={1.5} aria-hidden />
+            </button>
+            <button type="button" onClick={scrollToContact} className="group w-full flex items-center justify-between gap-4 border-t border-[#f3ead3]/15 py-4 text-left transition-colors hover:bg-white/[0.03]">
+              <span className="text-[15px] md:text-base text-[#f3ead3]">{noArrow(t("hero.inquiryCta"))}</span>
+              <ArrowRight className="w-4 h-4 text-[#f3ead3] transition-transform group-hover:translate-x-1" strokeWidth={1.5} aria-hidden />
+            </button>
+            {false && (<>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button 
                 onClick={scrollToEspaLuz}
@@ -122,6 +129,7 @@ const HeroSection = () => {
                 {t("hero.inquiryCta")}
               </Button>
             </motion.div>
+            </>)}
           </motion.div>
         </div>
       </div>

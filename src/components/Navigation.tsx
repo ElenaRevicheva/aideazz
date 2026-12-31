@@ -27,23 +27,22 @@ const Navigation = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-[100] py-4 pointer-events-none">
       <div className="container mx-auto px-6">
-        <div className="glass-card px-6 py-4 pointer-events-auto">
+        <div className="rounded-xl border border-white/[0.06] bg-[#0d1526]/90 backdrop-blur-md px-5 py-3 pointer-events-auto">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <motion.div 
-              className="flex items-center gap-2"
-              whileHover={{ scale: 1.05 }}
+              className="flex items-center gap-2.5"
               transition={{ duration: 0.2 }}
             >
-              <motion.div 
+              {/* 31 Dec 2026 (Elena, design step 1: Granola-style first screen, navy + cream): the AZ mark (very soft cream to lavender) replaces the brain block; brain kept below, switched off */}
+              <img src="/media/az-mark-soft.png" alt="" aria-hidden className="h-10 w-auto" />
+              {false && <motion.div 
                 className="p-2 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg animate-breathe"
-                whileHover={{ rotate: [0, -10, 10, -10, 0] }}
-                transition={{ duration: 0.5 }}
               >
                 <Brain className="w-6 h-6 text-white" />
-              </motion.div>
-              <span className="text-xl font-bold font-poppins text-white">
-                AI<span className="text-purple-400">deazz</span><span className="text-pink-400">.xyz</span>
+              </motion.div>}
+              <span className="text-[26px] font-medium font-['Newsreader',Georgia,serif] tracking-[-0.01em] text-[#f6efdc]">
+                AIdeazz{/* 31 Dec 2026 (Elena): .xyz hidden, not deleted */}{false && <span className="text-[#e9d9a6]">.xyz</span>}
               </span>
             </motion.div>
 
@@ -53,7 +52,7 @@ const Navigation = () => {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-gray-300 hover:text-white transition-colors duration-200 font-medium cursor-pointer relative z-[110]"
+                  className="text-[#c9c2ad] hover:text-[#f6efdc] transition-colors duration-200 font-medium cursor-pointer relative z-[110]"
                   style={{ pointerEvents: 'auto' }}
                 >
                   {item.name}
@@ -66,17 +65,16 @@ const Navigation = () => {
               <LanguageSwitcher />
               <Button
                 type="button"
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-2 rounded-full font-semibold shadow-lg hover:shadow-purple-500/25 transition-all duration-300"
+                className="text-[#e9d9a6] hover:text-[#f6efdc] bg-transparent hover:bg-transparent border-0 shadow-none px-0 py-2 rounded-none font-medium"
                 onClick={() => scrollToInquiryForm()}
               >
-                <Sparkles className="w-4 h-4 mr-2" />
-                {t("nav.cta")}
+                {t("nav.cta")} →
               </Button>
             </div>
 
             {/* Mobile menu button */}
             <button
-              className="md:hidden p-3 text-white hover:text-purple-400 transition-colors relative z-[120] pointer-events-auto cursor-pointer bg-purple-600/20 rounded-lg"
+              className="md:hidden p-2 text-[#f3ead3] hover:text-[#e9d9a6] transition-colors relative z-[120] pointer-events-auto cursor-pointer bg-transparent rounded-lg"
               onClick={() => setIsOpen(!isOpen)}
               style={{ pointerEvents: 'auto' }}
               aria-label="Toggle menu"
@@ -105,7 +103,7 @@ const Navigation = () => {
                 </div>
                 <Button
                   type="button"
-                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-2 rounded-full font-semibold shadow-lg hover:shadow-purple-500/25 transition-all duration-300 mt-4"
+                  className="text-[#e9d9a6] hover:text-[#f6efdc] bg-transparent hover:bg-transparent border-0 shadow-none px-0 py-2 rounded-none font-medium mt-4"
                   onClick={() => {
                     setIsOpen(false);
                     scrollToInquiryForm();
