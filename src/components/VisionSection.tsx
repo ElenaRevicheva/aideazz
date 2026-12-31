@@ -88,6 +88,8 @@ const VisionSection = () => {
         </div>
 
         {/* Transformation Statement */}
+        {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+        {false && (
         <div className="text-center">
           <div className="glass-card inline-block p-8 max-w-3xl">
             <h3 className="text-2xl font-semibold text-white mb-4 font-poppins">
@@ -99,6 +101,7 @@ const VisionSection = () => {
             </p>
           </div>
         </div>
+        )}
 
         {/* 30 Dec 2026 (Elena approved): personal AI that belongs to the person (replaces the hidden NFT/marketplace wording) */}
         <div className="text-center mt-10">

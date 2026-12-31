@@ -56,7 +56,7 @@ const AIdeazzPlatformSection = () => {
           >
             <FileText className="w-4 h-4 text-purple-300 flex-shrink-0" />
             <span className="text-sm font-semibold text-gray-200 group-hover:text-white transition-colors">
-              AI Operations SOP — how all 8 agents run in production
+              AI Operations SOP — how the agents run in production
             </span>
             <ArrowUpRight className="w-4 h-4 text-purple-400 group-hover:text-purple-200 transition-colors flex-shrink-0" />
           </a>

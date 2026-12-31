@@ -182,7 +182,8 @@ const AiLabSection = () => {
             {t("whatIBuild.diffLabel")}
           </p>
           <div className="flex flex-wrap justify-center gap-2 mb-4">
-            {(["whatIBuild.diff1", "whatIBuild.diff2", "whatIBuild.diff3"] as const).map((k) => (
+            {/* 31 Dec 2026 (Elena): diff1 (repos/products/agents) hidden here, not deleted; the numbers live in the founder block */}
+            {(["whatIBuild.diff2", "whatIBuild.diff3"] as const).map((k) => (
               <span
                 key={k}
                 className="text-[10px] sm:text-xs px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-200/90"

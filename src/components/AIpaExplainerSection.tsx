@@ -396,7 +396,8 @@ const AIpaExplainerSection = () => {
         </>)}
 
         {/* CTA */}
-        <div className="text-center">
+        {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+        {false && (<div className="text-center">
           <Button
             asChild
             className="bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 hover:from-pink-700 hover:via-purple-700 hover:to-blue-700 text-white px-10 py-6 rounded-full font-bold text-xl shadow-2xl hover:shadow-pink-500/50 transition-all duration-300 transform hover:scale-105"
@@ -413,7 +414,7 @@ const AIpaExplainerSection = () => {
             </a>
           </Button>
           <p className="text-base text-gray-300 mt-4 font-medium">{t("aipa.businessPortfolioDescription")}</p>
-        </div>
+        </div>)}
       </div>
     </section>
   );

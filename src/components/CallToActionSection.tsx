@@ -183,7 +183,7 @@ const CallToActionSection = () => {
             </h3>
             <p className="text-gray-300 leading-relaxed">
               {t("cta.footerDescription")}
-              <span className="text-purple-300 font-semibold"> {t("cta.footerHighlight")}</span>
+              {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}{false && <span className="text-purple-300 font-semibold"> {t("cta.footerHighlight")}</span>}
             </p>
             <div className="mt-6 text-sm text-gray-400">
               <p>{t("cta.footerTagline")}</p>

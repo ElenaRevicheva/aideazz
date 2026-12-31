@@ -15,7 +15,8 @@ const LegalFooter = () => {
             <div className="text-gray-300 text-sm space-y-2">
               <p>{t("footer.companyInfo1")}</p>
               <p>{t("footer.companyInfo2")}</p>
-              <p>{t("footer.companyInfo3")}</p>
+              {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+              {false && <p>{t("footer.companyInfo3")}</p>}
             </div>
           </div>
 

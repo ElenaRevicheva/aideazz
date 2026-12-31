@@ -128,7 +128,8 @@ const VibeCodingSection = () => {
             <p className="text-lg text-gray-300 leading-relaxed mb-6 text-center">
               {t("vibeCoding.sectionSubtitle")}
             </p>
-            <p className="text-center text-gray-300 mb-8">{t("vibeCoding.sectionDescription")}</p>
+            {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+            {false && <p className="text-center text-gray-300 mb-8">{t("vibeCoding.sectionDescription")}</p>}
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="glass-card p-6">
@@ -142,11 +143,13 @@ const VibeCodingSection = () => {
                   <li>{t("vibeCoding.card1Point2")}</li>
                   <li>{t("vibeCoding.card1Point3")}</li>
                 </ul>
-                <p className="text-sm text-gray-300 mt-4">
+                {false && <p className="text-sm text-gray-300 mt-4">
                   {t("vibeCoding.card1Conclusion")}
-                </p>
+                </p>}
               </div>
 
+              {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+              {false && (<>
               <div className="glass-card p-6">
                 <div className="flex items-center gap-2 mb-4">
                   <MessageCircle className="w-6 h-6 text-green-400" />
@@ -172,6 +175,7 @@ const VibeCodingSection = () => {
                   {t("vibeCoding.card3Description")}
                 </p>
               </div>
+              </>)}
             </div>
           </div>
         </div>
