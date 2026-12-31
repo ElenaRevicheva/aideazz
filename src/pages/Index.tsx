@@ -56,7 +56,7 @@ const Index = () => {
         <EspaLuzSection />
         <AIdeazzPlatformSection />
         <AIpaExplainerSection />
-        <UserJourneyTimeline />
+        {/* 31 Dec 2026 (Elena): "Every AIPA Journey" hidden, not deleted — set true to show */}{false && <UserJourneyTimeline />}
         <VisionSection />
         <VibeCodingSection />
         <InvestorPitchSection />

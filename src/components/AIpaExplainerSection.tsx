@@ -204,6 +204,10 @@ const AIpaExplainerSection = () => {
                 <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-2.5 md:p-3 text-center">
                   <span className="text-green-300 font-semibold text-xs md:text-sm break-words">{t("aipa.contextCommunication")}</span>
                 </div>
+                {/* 31 Dec 2026 (Elena approved): bridge to the business application, not an AIPA */}
+                <a href="#ai-lab" className="col-span-2 bg-amber-500/10 border border-amber-500/20 rounded-lg p-2.5 md:p-3 text-center hover:bg-amber-500/20 transition-colors">
+                  <span className="text-amber-300 font-semibold text-xs md:text-sm break-words">{t("aipa.contextBusiness")}</span>
+                </a>
               </div>
             </motion.div>
           </motion.div>
@@ -323,16 +327,32 @@ const AIpaExplainerSection = () => {
                     <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
                     <p className="text-white text-sm font-medium">{t("aipa.aipaAdaptation")}</p>
                   </div>
+                  {/* 31 Dec 2026 (Elena approved): three more EspaLuz points */}
+                  <div className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                    <p className="text-white text-sm font-medium">{t("aipa.aipaPoint5")}</p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                    <p className="text-white text-sm font-medium">{t("aipa.aipaPoint6")}</p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                    <p className="text-white text-sm font-medium">{t("aipa.aipaPoint7")}</p>
+                  </div>
                 </div>
               </motion.div>
             </div>
 
             {/* Bottom Tagline */}
+            {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}
+            {false && (
             <div className="text-center mt-8">
               <p className="text-xl md:text-2xl font-bold gradient-text">
                 {t("aipa.comparisonTagline")}
               </p>
             </div>
+            )}
           </div>
         </motion.div>
 
