@@ -82,7 +82,7 @@ const EspaLuzSection = () => {
               <motion.img 
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 transition={{ duration: 0.3 }}
-                src="/lovable-uploads/a9ca2d17-65b0-43f6-8da1-665c7f725d79.png"
+                src="/espaluz-avatar-2026.jpg" /* 31 Dec 2026 (Elena): current EspaLuz; old image kept at /lovable-uploads/a9ca2d17-65b0-43f6-8da1-665c7f725d79.png */
                 alt={t("espaluz.altText")}
                 className="w-32 h-32 rounded-full object-cover shadow-2xl border-4 border-purple-400/30 animate-heartbeat"
               />
