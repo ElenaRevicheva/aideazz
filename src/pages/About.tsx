@@ -6,15 +6,15 @@ export default function About() {
     applyPageSeo({
       title: "Elena Revicheva — Executive-Turned-AI-Builder | AIdeazz",
       description:
-        "Elena Revicheva: 7 years as Deputy CEO in digital infrastructure, now Applied AI & Implementation Lead: 7 live products and 7 AI agents in production on Oracle Cloud at $0/month.",
+        "Elena Revicheva: 7 years as Deputy CEO in digital infrastructure, now Applied AI & Implementation Lead: 3 live products and 8 AI agents in production since January 2025.",
       canonicalUrl: `${SITE_ORIGIN}/about`,
       ogType: "profile",
       ogTitle: "Elena Revicheva — Executive-Turned-AI-Builder | AIdeazz",
       ogDescription:
-        "7 years board-level executive. 7 live products, 7 AI agents in production. LangGraph + pgvector RAG live. $0/month on Oracle Cloud.",
+        "7 years board-level executive. 3 live products, 8 AI agents in production. LangGraph + pgvector RAG live. 5-provider LLM failover.",
       twitterTitle: "Elena Revicheva — Executive-Turned-AI-Builder",
       twitterDescription:
-        "7 years Deputy CEO. 7 live products, 7 AI agents in production. LangGraph stateful pipelines. pgvector RAG. $0/month infra.",
+        "7 years Deputy CEO. 3 live products, 8 AI agents in production. LangGraph stateful pipelines. pgvector RAG. 5-provider LLM failover.",
     });
 
     // JSON-LD Person schema for GEO
@@ -31,7 +31,7 @@ export default function About() {
       image: "https://aideazz.xyz/elena-og.jpg",
       jobTitle: "AI Systems Builder & Former Deputy CEO",
       description:
-        "Applied AI & Implementation Lead, former Deputy CEO & Chief Legal Officer (7 years, digital infrastructure). Designs, directs and operates production AI systems: 15 repositories, 7 live products and 7 AI agents in production; AI coding agents (Claude Code, Cursor) generate and run the code under her direction. $0/month on Oracle Cloud.",
+        "Applied AI & Implementation Lead, former Deputy CEO & Chief Legal Officer (7 years, digital infrastructure). Designs, directs and operates production AI systems: 15 repositories, 3 live products and 8 AI agents in production; AI coding agents (Claude Code, Cursor) generate and run the code under her direction.",
       knowsAbout: [
         "AI Agents", "Multi-model LLM Routing", "LangGraph", "pgvector RAG",
         "Claude API", "GPT API", "Voice Pipelines", "Oracle Cloud",
@@ -74,7 +74,7 @@ export default function About() {
               </div>
             </div>
             <p className="text-gray-300 text-lg leading-relaxed">
-              I spent seven years as a Deputy CEO running digital infrastructure programs at the board level. In 2025, I started building AI systems by directing AI coding agents. I now run <strong className="text-white">7 live products and 7 AI agents in production</strong> on a single Oracle Cloud server at <strong className="text-white">$0/month</strong> infrastructure cost.
+              I spent seven years as a Deputy CEO running digital infrastructure programs at the board level. In 2025, I started building AI systems by directing AI coding agents. I now run <strong className="text-white">3 live products and 8 AI agents in production</strong> on a single Oracle Cloud server.
             </p>
           </header>
 
@@ -111,8 +111,8 @@ export default function About() {
             <h3 className="text-xl font-semibold mb-4 text-white">The Numbers</h3>
             <div className="grid grid-cols-2 gap-4 mb-6">
               {[
-                ["7 live", "products · 7 AI agents in production 24/7"],
-                ["$0/month", "Oracle Cloud Always Free"],
+                ["3 live", "products · 8 AI agents in production 24/7"],
+                ["Since Jan 2025", "15 repositories on GitHub"],
                 ["5 providers", "automatic LLM failover"],
                 ["Own tests", "evaluation framework · LangGraph pipeline live"],
               ].map(([stat, label]) => (

@@ -53,8 +53,7 @@
     "inDesign": [
       "AILA — Adaptive Intelligent Life Assistant (orchestration layer)"
     ],
-    "infraMonthlyUsd": 0,
-    "cloudPrimary": "Oracle Cloud Always Free + Oracle Autonomous Database 26ai (mTLS)",
+        "cloudPrimary": "Oracle Cloud + Oracle Autonomous Database 26ai (mTLS)",
     "llmProviderChain": "5-provider fallback chain — Claude, OpenAI, Gemini, xAI Grok, Groq (running openai/gpt-oss-120b); order set per task type (quality-first vs. cost/speed-first)",
     "soloBuildMonthsApprox": 13,
     "langGraphStatefulLive": true,
@@ -110,7 +109,7 @@
       "role": "Orchestration layer / unified agent bus (roadmap)"
     }
   ],
-  "ecosystemNote": "Public narrative counts a 10-agent ecosystem (nine production + AILA in design). Named cards on aideazz.xyz/portfolio map to these products; overlapping subprocesses (cron, syndication hooks, multi-repo glue) roll into the rows above — see /portfolio and /pitch.html for the investor-grade breakdown.",
+  "ecosystemNote": "Public count: 3 live products and 8 AI agents in production (AILA is a future layer, in design). Named cards on aideazz.xyz/portfolio map to these products; overlapping subprocesses (cron, syndication hooks, multi-repo glue) roll into the rows above — see /portfolio and /pitch.html for the investor-grade breakdown.",
   "geoLayersDeployed": [
     "Schema.org JSON-LD — Organization, WebSite, Person, FAQPage, ItemList (agent inventory), WebPage (homepage anchor)",
     "HTML link alternates — llms.txt, geo-manifest.json, CITATION.cff; author → humans.txt",
