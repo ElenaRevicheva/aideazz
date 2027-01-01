@@ -1,0 +1,30 @@
+// 1 Jan 2027 (Elena): Spanish wording for the film captions and Claude Academy quotes (filmMedia.ts stays the English original).
+// Swapped in by FilmSheet only when the page is in Spanish. Quotes are marked as translations.
+export const FILM_TEXT_ES: [string, string][] = [
+  ["Panama Canal · Mules guide ships", "Canal de Panamá · Las mulas guían a los barcos"],
+  ["List every recurring job and give each job one owner.”", "Enumere cada tarea recurrente y asigne a cada una un único responsable.”"],
+  ["Panama City skyline · Bay of Panama", "Skyline de Ciudad de Panamá · Bahía de Panamá"],
+  ["When agents and humans work together in a shared space, agents are able to be more proactive and personalized.”", "Cuando agentes y humanos trabajan juntos en un espacio compartido, los agentes pueden ser más proactivos y personalizados.”"],
+  ["Leafcutter ants · Parque Natural Metropolitano", "Hormigas cortadoras de hojas · Parque Natural Metropolitano"],
+  ["Every human and agent gets a defined role with the right tools for the job.”", "Cada humano y cada agente recibe un rol definido, con las herramientas adecuadas para el trabajo.”"],
+  ["Palm frond · Panama", "Hoja de palma · Panamá"],
+  ["Multiplayer AI ensures that humans and agents work side by side with shared context.”", "La IA multijugador hace que humanos y agentes trabajen lado a lado, con contexto compartido.”"],
+  ["Miraflores Locks · Panama Canal · Since 1914", "Esclusas de Miraflores · Canal de Panamá · Desde 1914"],
+  ["For every task you ask an agent to do, give it a rubric for what “passing” looks like.”", "Para cada tarea que le pida a un agente, dele una rúbrica de lo que significa “aprobar”.”"],
+  ["Lock gates · Panama Canal", "Compuertas de las esclusas · Canal de Panamá"],
+  ["After the agent has handled one kind of task well several times in a row, widen what it may do on that task.”", "Cuando el agente haya resuelto bien un tipo de tarea varias veces seguidas, amplíe lo que puede hacer en esa tarea.”"],
+  ["Volcán Barú · Chiriquí · 3,474 m", "Volcán Barú · Chiriquí · 3.474 m"],
+  ["A north star is an ambitious goal that’s measurable.”", "Una estrella polar es una meta ambiciosa y medible.”"],
+  ["Amador Causeway · Naos, Perico, Flamenco · Canal entrance", "Calzada de Amador · Naos, Perico, Flamenco · Entrada del Canal"],
+  ["Because the rate of task completion on human-agent teams tends to be higher, the cost of misalignment and error is also higher.”", "Como los equipos humano-agente suelen completar más tareas, el costo de la desalineación y del error también es mayor.”"],
+  ["Flamenco Marina · Fuerte Amador · Panama City", "Marina Flamenco · Fuerte Amador · Ciudad de Panamá"],
+  ["Clear owners, agents included.”", "Responsables claros, agentes incluidos.”"],
+  ["Bridge of the Americas · Panama Canal · Since 1962", "Puente de las Américas · Canal de Panamá · Desde 1962"],
+  ["These capabilities allow humans and agents to work together on a shared goal.”", "Estas capacidades permiten que humanos y agentes trabajen juntos hacia un objetivo compartido.”"],
+  ["Coffee harvest · Boquete · Chiriquí · Picked by hand", "Cosecha de café · Boquete · Chiriquí · Recogido a mano"],
+  ["One roster, one set of artifacts, and one working space, with human judgment on the most important decisions.”", "Un solo equipo, un solo conjunto de artefactos y un solo espacio de trabajo, con el criterio humano en las decisiones más importantes.”"],
+  ["Panama Canal · Lighthouse · Rainforest bank", "Canal de Panamá · Faro · Orilla de selva"],
+  ["Start soon, but start small.”", "Empiece pronto, pero empiece en pequeño.”"],
+  ["Claude Academy · Human-agent teams", "Claude Academy · Equipos humano-agente (traducción)"],
+];
+export const toSpanishFilm = (html: string) => FILM_TEXT_ES.reduce((h, [en, es]) => h.split(en).join(es), html);

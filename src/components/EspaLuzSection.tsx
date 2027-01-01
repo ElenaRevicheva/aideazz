@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import RunningNumber from "@/components/RunningNumber";
 
 // 1 Jan 2027 (Elena): running numbers now come from the shared RunningNumber component
-const FactNumber = ({ value }: { value: string }) => <RunningNumber value={value} className="text-[26px] md:text-[34px] leading-none text-[#e9d9a6]" style={{ fontFamily: "Newsreader, Georgia, serif" }} />;
+const FactNumber = ({ value }: { value: string }) => <RunningNumber value={value} className="stat-juicy text-[48px] md:text-[64px] leading-none" style={{ fontFamily: "Newsreader, Georgia, serif" }} />;
 
 const EspaLuzSection = () => {
   const { t } = useTranslation();

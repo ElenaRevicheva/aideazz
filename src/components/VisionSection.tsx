@@ -306,7 +306,7 @@ const VisionSection = () => {
                 [t("vision.founderStat4"), t("vision.founderStat4Label")],
               ].map(([stat, label]) => (
                 <div key={stat} className="px-3 text-center md:border-l md:first:border-l-0 border-[#f3ead3]/10">
-                  <RunningNumber value={stat} className="text-[30px] leading-none font-normal text-[#f6efdc] mb-2" style={{ fontFamily: "Newsreader, Georgia, serif" }} />
+                  <RunningNumber value={stat} className="stat-juicy text-[42px] md:text-[54px] leading-none font-normal mb-3" style={{ fontFamily: "Newsreader, Georgia, serif" }} />
                   <div className="text-[13px] text-[#d3ccb8]/70 leading-snug">{label}</div>
                 </div>
               ))}

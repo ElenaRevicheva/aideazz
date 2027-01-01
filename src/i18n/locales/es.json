@@ -730,7 +730,7 @@
     "diff1": "15 repositorios · 3 productos en vivo · 8 agentes de IA en producción",
     "diff2": "Cinco proveedores de IA en una sola cadena de respaldo: primero los gratuitos, los de pago cuando se añade crédito",
     "diff3": "300+ oportunidades al mes registradas en CRM",
-    "punch": "Del problema de negocio a un sistema de IA que funciona — una sola persona responsable, sin capas de agencia.",
+    "punch": "Del problema de negocio a un sistema de IA que funciona — un único responsable, sin capas de agencia.",
     "punchOld28": "Entrega en días lo que las agencias cotizan en meses.",
     "punchCta": "Empieza tu proyecto",
     "ctaHint": "Empezar un proyecto",
@@ -746,7 +746,8 @@
       "item5Desc": "¿Ya tienes IA que da respuestas incorrectas, se rompe cuando un proveedor retira un modelo o cuesta demasiado mantener? Se prueba con tus casos reales y se configura un enrutamiento por tarea entre Claude, OpenAI, Gemini, Perplexity, Grok y Groq. Las tareas rutinarias corren en una cascada ordenada por costo y calidad, que cambia de proveedor automáticamente cuando uno falla. La investigación profunda usa varios modelos en paralelo y compara sus respuestas antes de que las veas. Cuando un proveedor retira un modelo, un solo cambio de configuración sustituye una reescritura. Te quedas con las pruebas, así las caídas de calidad se detectan antes de que lo noten tus clientes.",
       "growthDesc": "Un ciclo operativo de IA que te hace visible, responde cada consulta y da seguimiento a tus prospectos. Tu próximo cliente puede encontrarte a través de ChatGPT, Google o un competidor. Todo el recorrido se conecta en un solo ciclo operativo, construido sobre las herramientas que tu negocio ya usa: mejor visibilidad en los asistentes de IA, investigación de los prospectos adecuados, respuestas a las consultas de WhatsApp y del sitio web en inglés o español, seguimiento a tiempo y un CRM al día. Tú mantienes el control: cada mensaje importante sale con tu aprobación. El operador de IA se encarga del trabajo diario. Todo empieza con un diagnóstico breve para identificar dónde la automatización puede tener el mayor impacto comercial."
     },
-    "growthLinkOld1Jan": "Cómo funciona (PDF) →"
+    "growthLinkOld1Jan": "Cómo funciona (PDF) →",
+    "punchOld1Jan": "Del problema de negocio a un sistema de IA que funciona — una sola persona responsable, sin capas de agencia."
   },
   "section1": {
     "title": "Productos IA en Vivo — Listos para Monetización",
@@ -830,12 +831,13 @@
     },
     "vibeAdvantage": {
       "title": "DESARROLLO ASISTIDO POR IA A ESCALA",
-      "desc": "Construido y operado por una sola persona que dirige agentes de código IA: 3 productos en vivo y 8 agentes de IA, funcionando 24/7 en Oracle Cloud, con respaldo entre cinco proveedores de IA que usa primero los gratuitos.",
+      "desc": "Construido y operado mediante colaboración con IA dirigida por humanos: 3 productos en vivo y 8 agentes de IA, funcionando 24/7 en Oracle Cloud, con respaldo entre cinco proveedores de IA que usa primero los gratuitos.",
       "traditional": "Equipo Tradicional:",
       "traditionalCost": "$900K+/año",
       "vibeCoding": "Dirigido con IA:",
       "vibeCost": "<$15K total",
-      "result": "Resultado: 98% reducción de costos • 10x más rápida iteración • Todos los agentes 24/7 en Oracle Cloud"
+      "result": "Resultado: 98% reducción de costos • 10x más rápida iteración • Todos los agentes 24/7 en Oracle Cloud",
+      "descOld1Jan": "Construido y operado por una sola persona que dirige agentes de código IA: 3 productos en vivo y 8 agentes de IA, funcionando 24/7 en Oracle Cloud, con respaldo entre cinco proveedores de IA que usa primero los gratuitos."
     },
     "techStack": {
       "title": "Stack Tecnológico"
@@ -952,7 +954,7 @@
     "founder": "Líder de IA Aplicada e Implementación | Fundadora @ AIdeazz",
     "subtitle": "Construyendo sistemas LLM en producción y agentes autónomos",
     "location": "Panamá",
-    "languages": "EN 🇬🇧 + ES 🇪🇸",
+    "languages": "Inglés · Español (conversacional) · Ruso (nativo)",
     "stat1": "Agentes IA en Vivo",
     "stat2": "Construyendo desde",
     "stat3": "Nube (24/7)",
@@ -990,7 +992,8 @@
       "g6old28": "Delego la programación, las pruebas y el despliegue en tres agentes de programación con IA y en agentes que diseñé, y los lidero como lideré a personas: reglas escritas, una definición clara de terminado, traspasos por escrito y pruebas tomadas de los registros de producción. Me reservo la aprobación de todo lo que toca dinero o clientes. Cuando un proveedor retiró sus modelos, migré todos mis productos en vivo a un respaldo de cinco proveedores en una semana. Una memoria compartida entre agentes los devolvió al trabajo ya existente 17 veces en 41 comprobaciones, en lugar de reconstruirlo. Antes de la IA: siete años como Subdirectora General de Gobierno Corporativo y Directora Jurídica de un operador público de gobierno electrónico, convirtiendo las decisiones del consejo en implementación y manteniendo dentro de la ley cada servicio público en línea.",
       "g4bold28": "En julio de 2026, fijé una regla para mí y para cada agente que dirijo: cada tarea debe acercar ingresos, ya sea de un cliente, un empleador o un comprador. Si no lo hace, mis agentes de IA y yo no la asumimos.",
       "g1Previous": "Dirijo agentes de IA para construir y operar productos reales, con criterio ejecutivo sobre qué se construye y por qué. En producción desde enero de 2025. Siguiente paso: un rol remunerado o trabajo con clientes donde sea responsable de sistemas de IA de principio a fin, medida por resultados."
-    }
+    },
+    "languagesOld1Jan": "EN 🇬🇧 + ES 🇪🇸"
   },
   "journey": {
     "step1Title": "Lucha y Necesidad",

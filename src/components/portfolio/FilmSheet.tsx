@@ -1,5 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { FILM_MEDIA } from "./filmMedia";
+import { toSpanishFilm } from "./filmTextEs";
+import { useTranslation } from "react-i18next";
 import "./film-sheet.css";
 
 /**
@@ -9,6 +11,9 @@ import "./film-sheet.css";
  */
 export function FilmSheet({ film, tall, children, className = "", id }: { film: keyof typeof FILM_MEDIA | string; tall?: boolean; children: ReactNode; className?: string; id?: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const { i18n } = useTranslation();
+  const lang = i18n.language?.startsWith("es") ? "es" : "en";
+  const html = lang === "es" ? toSpanishFilm(FILM_MEDIA[film] || "") : (FILM_MEDIA[film] || "");
 
   useEffect(() => {
     const el = ref.current;
@@ -74,11 +79,11 @@ export function FilmSheet({ film, tall, children, className = "", id }: { film: 
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-pf-flipped"] });
     io.observe(el);
     return () => { io.disconnect(); mo.disconnect(); window.clearTimeout(wait); };
-  }, [film]);
+  }, [film, lang]);
 
   return (
     <div ref={ref} id={id} className={`fs-sheet${tall ? " fs-tall" : ""} ${className}`}>
-      <div className="media" dangerouslySetInnerHTML={{ __html: FILM_MEDIA[film] || "" }} />
+      <div className="media" dangerouslySetInnerHTML={{ __html: html }} />
       <div className="fs-body">{children}</div>
     </div>
   );

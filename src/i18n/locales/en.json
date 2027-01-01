@@ -830,12 +830,13 @@
     },
     "vibeAdvantage": {
       "title": "AI-ASSISTED DEVELOPMENT AT SCALE",
-      "desc": "Built and run by one person directing AI coding agents: 3 live products and 8 AI agents, running 24/7 on Oracle Cloud, with a five-provider AI failover that uses free providers first.",
+      "desc": "Built and run through human-directed AI collaboration: 3 live products and 8 AI agents, running 24/7 on Oracle Cloud, with a five-provider AI failover that uses free providers first.",
       "traditional": "Traditional Team:",
       "traditionalCost": "$900K+/year",
       "vibeCoding": "AI-directed:",
       "vibeCost": "<$15K total",
-      "result": "Result: 98% cost reduction • 10x faster iteration • All agents live 24/7 on Oracle Cloud"
+      "result": "Result: 98% cost reduction • 10x faster iteration • All agents live 24/7 on Oracle Cloud",
+      "descOld1Jan": "Built and run by one person directing AI coding agents: 3 live products and 8 AI agents, running 24/7 on Oracle Cloud, with a five-provider AI failover that uses free providers first."
     },
     "techStack": {
       "title": "Tech Stack"
@@ -952,7 +953,7 @@
     "founder": "Applied AI & Implementation Lead | Founder @ AIdeazz",
     "subtitle": "Building production LLM systems & autonomous agents",
     "location": "Panama",
-    "languages": "EN 🇬🇧 + ES 🇪🇸",
+    "languages": "English · Spanish (conversational) · Russian (native)",
     "stat1": "AI Agents Live",
     "stat2": "Building since",
     "stat3": "Cloud (24/7)",
@@ -990,7 +991,8 @@
       "g6old28": "I delegate coding, testing and deployment to three AI coding agents and to agents I designed, and I lead them as I led people: written rules, a clear definition of done, written handovers and proof from production logs. I keep approval over anything that touches money or customers. When a provider retired its models, I moved all my live products to a five-provider fallback within a week. A shared agent memory sent my agents back to existing work 17 times in 41 checks instead of rebuilding it. Before AI: seven years as Deputy CEO for Corporate Governance and Chief Legal Officer of a public e-government operator, turning board decisions into implementation and keeping every online public service lawful.",
       "g4bold28": "In July 2026, I set one rule for myself and every agent I run: every task must bring income closer — whether from a client, an employer or a customer. If it doesn't, my AI agents and I don't take it on.",
       "g1Previous": "I direct AI agents to build and run real products, with an executive's judgment on what gets built and why. In production since January 2025. Next: a paid role or client work where I own AI systems end to end, measured by outcomes."
-    }
+    },
+    "languagesOld1Jan": "EN 🇬🇧 + ES 🇪🇸"
   },
   "journey": {
     "step1Title": "Struggle & Need",
