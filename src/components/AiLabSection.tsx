@@ -121,6 +121,8 @@ const AiLabSection = () => {
           <p className="text-sm md:text-[15px] text-[#c9c2ad] tracking-wide mb-7">
             {t("whatIBuild.lanes")}
           </p>
+          {/* 1 Jan 2027 (Elena): Open portfolio + Free AI Visibility Audit hidden here, not deleted — duplicates of the card links; set true to show */}
+          {false && (
           <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-2">
             <Link
               to="/portfolio"
@@ -139,6 +141,7 @@ const AiLabSection = () => {
               <ArrowUpRight className="w-4 h-4 text-[#e9d9a6]" strokeWidth={1.5} />
             </a>
           </div>
+          )}
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-3 sm:gap-4 max-w-6xl mx-auto mb-14">
