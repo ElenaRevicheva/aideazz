@@ -212,7 +212,7 @@ const InquiryForm = ({ id = "inquiry-form", className }: InquiryFormProps) => {
         <Button
           type="submit"
           disabled={sending}
-          className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+          className="w-full bg-[#e9d9a6] text-[#0d1526] hover:bg-[#f0e3b8] font-medium"
         >
           {sending ? (
             <>

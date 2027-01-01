@@ -26,8 +26,8 @@ const AIdeazzPlatformSection = () => {
         </div>
 
         {/* Platform Description */}
-        <div className="glass-card p-12 mb-12 max-w-5xl mx-auto">
-          <div className="text-lg text-gray-300 leading-relaxed space-y-6">
+        <div className="glass-card p-6 md:p-12 mb-12 max-w-5xl mx-auto">
+          <div className="text-lg text-gray-300 leading-relaxed space-y-6 text-justify hyphens-auto">
             <p>
               <strong className="text-white">{t("platform.description1")}</strong> {t("platform.description1Detail")}
             </p>
@@ -166,7 +166,7 @@ const AIdeazzPlatformSection = () => {
             </div>
             
             {/* Title with animated gradient */}
-            <h3 className="text-3xl md:text-4xl font-bold mb-8 text-center font-poppins bg-[#a8d5b9]/15 bg-clip-text text-transparent animate-gradient">
+            <h3 className="text-3xl md:text-4xl font-bold mb-8 text-center font-poppins text-[#f6efdc]">
               {t("platform.bottomTitle")}
             </h3>
             
@@ -211,10 +211,10 @@ const AIdeazzPlatformSection = () => {
             {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}
             {false && (
             <div className="mt-10 text-center space-y-3">
-              <p className="text-2xl font-bold bg-[#cbbede]/15 bg-clip-text text-transparent animate-pulse">
+              <p className="text-2xl font-bold text-[#e9d9a6] animate-pulse">
                 {t("platform.bottomHighlight1")}
               </p>
-              <p className="text-2xl font-bold bg-[#a8d5b9]/15 bg-clip-text text-transparent animate-pulse" style={{animationDelay: '0.5s'}}>
+              <p className="text-2xl font-bold text-[#e9d9a6] animate-pulse" style={{animationDelay: '0.5s'}}>
                 {t("platform.bottomHighlight2")}
               </p>
             </div>

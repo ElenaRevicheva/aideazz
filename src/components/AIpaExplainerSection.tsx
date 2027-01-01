@@ -1,4 +1,4 @@
-import { Brain, Shield, Zap, Heart, Sparkles, ExternalLink, Rocket, X, Check, HelpCircle, MessageSquare } from "lucide-react";
+import { Brain, Shield, Zap, Heart, Sparkles, ExternalLink, Rocket, X, Check, HelpCircle, MessageSquare, Fingerprint, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
@@ -7,7 +7,7 @@ const AIpaExplainerSection = () => {
   const { t } = useTranslation();
   
   return (
-    <section id="agents" className="py-24 relative">
+    <section id="agents" className="pt-24 pb-8 relative">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <motion.div 
@@ -96,7 +96,7 @@ const AIpaExplainerSection = () => {
               className="glass-card p-8"
             >
               <h3 className="text-2xl font-semibold text-white mb-6 font-poppins flex items-center gap-3">
-                <Sparkles className="w-8 h-8 text-[#cbbede]" />
+                <Fingerprint className="w-8 h-8 text-[#e9d9a6]" strokeWidth={1.25} />
                 {t("aipa.coreFeaturesTitle")}
               </h3>
               <div className="space-y-6">
@@ -382,7 +382,7 @@ const AIpaExplainerSection = () => {
             </div>
             <div className="bg-gradient-to-r from-[#cbbede]/[0.06] to-[#f3ead3]/[0.02] border border-[#f3ead3]/15 rounded-lg p-6 text-center">
               <div className="w-16 h-16 bg-[#cbbede]/15 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Sparkles className="w-8 h-8 text-white" />
+                <Eye className="w-8 h-8 text-[#f6efdc]" strokeWidth={1.25} />
               </div>
               <h4 className="text-lg font-semibold text-white mb-2">{t("aipa.previewTitle")}</h4>
               <p className="text-gray-300 text-sm">{t("aipa.previewDescription")}</p>

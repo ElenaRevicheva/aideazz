@@ -1,4 +1,4 @@
-import { Eye, Sparkles, Users, Zap, MapPin, Briefcase, Video, Award, Code } from "lucide-react";
+import { Eye, Sparkles, Users, Zap, MapPin, Briefcase, Video, Award, Code, Compass, BadgeCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 
@@ -6,7 +6,7 @@ const VisionSection = () => {
   const { t } = useTranslation();
   
   return (
-    <section id="vision" className="py-24 relative">
+    <section id="vision" className="pt-8 pb-24 relative">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-16">
@@ -28,7 +28,7 @@ const VisionSection = () => {
           <div className="glass-card p-8 hover:bg-white/10 transition-all duration-300">
             <div className="flex items-center gap-4 mb-6">
               <div className="p-3 bg-[#cbbede]/15 rounded-full">
-                <Sparkles className="w-8 h-8 text-white" />
+                <Compass className="w-8 h-8 text-[#f6efdc]" strokeWidth={1.25} />
               </div>
               <h3 className="text-2xl font-semibold text-white font-poppins">{t("vision.missionTitle")}</h3>
             </div>
@@ -41,7 +41,7 @@ const VisionSection = () => {
           <div className="glass-card p-8 hover:bg-white/10 transition-all duration-300">
             <div className="flex items-center gap-4 mb-6">
               <div className="p-3 bg-[#e9d9a6]/15 rounded-full">
-                <Users className="w-8 h-8 text-white" />
+                <Users className="w-8 h-8 text-[#f6efdc]" strokeWidth={1.25} />
               </div>
               <h3 className="text-2xl font-semibold text-white font-poppins">{t("vision.impactTitle")}</h3>
             </div>
@@ -59,7 +59,7 @@ const VisionSection = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="w-16 h-16 bg-[#cbbede]/15 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Sparkles className="w-8 h-8 text-white" />
+                <BadgeCheck className="w-8 h-8 text-[#f6efdc]" strokeWidth={1.25} />
               </div>
               <h4 className="text-xl font-semibold text-white mb-3 font-poppins">{t("vision.principle1Title")}</h4>
               <p className="text-gray-300">
@@ -68,7 +68,7 @@ const VisionSection = () => {
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-[#e9d9a6]/15 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="w-8 h-8 text-white" />
+                <Users className="w-8 h-8 text-[#f6efdc]" strokeWidth={1.25} />
               </div>
               <h4 className="text-xl font-semibold text-white mb-3 font-poppins">{t("vision.principle2Title")}</h4>
               <p className="text-gray-300">
@@ -77,7 +77,7 @@ const VisionSection = () => {
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-[#a8d5b9]/15 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Zap className="w-8 h-8 text-white" />
+                <Zap className="w-8 h-8 text-[#f6efdc]" strokeWidth={1.25} />
               </div>
               <h4 className="text-xl font-semibold text-white mb-3 font-poppins">{t("vision.principle3Title")}</h4>
               <p className="text-gray-300">
@@ -143,6 +143,27 @@ const VisionSection = () => {
               {t("vision.founderTitle")}
             </h3>
             
+            {/* 1 Jan 2027 (Elena): compact flow replaces the long timeline + phase cards (both hidden below, kept in code) */}
+            <div className="relative mb-10">
+              <div aria-hidden className="hidden md:block absolute top-[5px] left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-[#e9d9a6]/60 via-[#cbbede]/40 to-[#e9d9a6]/60" />
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-7 md:gap-5">
+                {[1, 2, 3, 4].map((n, idx) => (
+                  <motion.div key={n} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: idx * 0.15 }}
+                    className="relative pl-7 md:pl-0 md:pt-8 md:text-center border-l border-[#e9d9a6]/25 md:border-0">
+                    <span className="absolute -left-[6px] md:left-1/2 md:-translate-x-1/2 top-1 md:top-0 w-[11px] h-[11px] rounded-full border border-[#e9d9a6] bg-[#0d1526]"><span className="absolute inset-0 rounded-full bg-[#e9d9a6]/40 animate-ping [animation-duration:3s]" /></span>
+                    <div className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#e9d9a6]/80 mb-1.5">{t(`vision.flow${n}Year`)}</div>
+                    <div className="text-[17px] text-[#f6efdc] mb-1.5" style={{ fontFamily: "Newsreader, Georgia, serif" }}>{t(`vision.flow${n}Title`)}</div>
+                    {n < 4 ? (
+                      <p className="text-[14px] text-[#d3ccb8]/80 leading-relaxed">{t(`vision.flow${n}Text`)}</p>
+                    ) : (
+                      <a href="https://www.capcut.com/s/CU4u6UjQIC9QydoB/" target="_blank" rel="noopener noreferrer" className="text-[14px] text-[#e9d9a6] underline decoration-[#e9d9a6]/40 underline-offset-4 hover:decoration-[#e9d9a6] relative z-40">{t("vision.videoButtonText")} →</a>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {false && (<>
             {/* Founder Timeline */}
             <div className="relative max-w-3xl mx-auto mb-8">
               {/* Vertical timeline line */}
@@ -252,6 +273,8 @@ const VisionSection = () => {
                 </p>
               </motion.div>
             </div>
+
+            </>)}
 
             {/* Stats Grid */}
             <motion.div

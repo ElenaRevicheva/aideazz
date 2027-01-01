@@ -55,10 +55,10 @@ const EspaLuzSection = () => {
   };
 
   return (
-    <section id="espaluz" className="py-24 relative overflow-hidden bg-[#fff9ee]">
+    <section id="espaluz" className="py-24 relative overflow-hidden">
       {/* 1 Jan 2027 (Elena): EspaLuz section in the app.espaluz.lat palette (soft sky, deep indigo, violet). */}
-      <div aria-hidden className="absolute inset-0 bg-[url('/media/espaluz-sky.jpg')] bg-cover bg-center opacity-[0.55]" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#fff9ee]/70 via-[#fff9ee]/40 to-[#fff9ee]/85" />
+      <div aria-hidden className="absolute inset-0 bg-[url('/media/espaluz-sky.jpg')] bg-cover bg-center opacity-[0.10]" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#0d1526] via-[#0d1526]/40 to-[#0d1526]" />
       <div className="container mx-auto px-6 relative">
         {/* Section Header */}
         <motion.div 
@@ -68,9 +68,9 @@ const EspaLuzSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center max-w-4xl mx-auto mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 border border-[#6d28d9]/15 mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-[#cbbede]/20 mb-6">
             <Sparkles className="w-4 h-4 text-[#c9a227]" />
-            <span className="text-sm font-medium text-[#5b21b6]">{t("espaluz.badge")}</span>
+            <span className="text-sm font-medium text-[#cbbede]">{t("espaluz.badge")}</span>
           </div>
           
           {/* EspaLuz Photo and Title */}
@@ -87,14 +87,14 @@ const EspaLuzSection = () => {
                 transition={{ duration: 0.3 }}
                 src="/espaluz-avatar-2026-d-hq.jpg" /* 1 Jan 2027 (Elena): picture D at full native size; hq frame kept at /espaluz-avatar-2026-hq.jpg */ /* 1 Jan 2027 (Elena): sharp frame from the app hero video; 31 Dec picture kept at /espaluz-avatar-2026.jpg. 31 Dec 2026 (Elena): current EspaLuz; old image kept at /lovable-uploads/a9ca2d17-65b0-43f6-8da1-665c7f725d79.png */
                 alt={t("espaluz.altText")}
-                className="w-32 h-32 rounded-full object-cover shadow-xl shadow-[#6d28d9]/15 border-4 border-white animate-heartbeat"
+                className="w-32 h-32 rounded-full object-cover shadow-xl shadow-black/30 border-4 border-[#f3ead3]/80 animate-heartbeat"
               />
               <motion.div 
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: 0.5 }}
-                className="absolute bottom-1 right-1 w-5 h-5 bg-emerald-500 rounded-full border-[3px] border-white"
+                className="absolute bottom-1 right-1 w-5 h-5 bg-emerald-500 rounded-full border-[3px] border-[#0d1526]"
               >
               </motion.div>
             </motion.div>
@@ -103,9 +103,9 @@ const EspaLuzSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="text-[40px] md:text-[56px] leading-tight font-normal text-[#211a40]" style={{ fontFamily: "Newsreader, Georgia, serif" }}
+              className="text-[40px] md:text-[56px] leading-tight font-normal text-[#f6efdc]" style={{ fontFamily: "Newsreader, Georgia, serif" }}
             >
-              {t("espaluz.title")} <span className="italic bg-gradient-to-r from-[#c9a227] via-[#a855f7] to-[#6d28d9] bg-clip-text text-transparent">{t("espaluz.titleHighlight")}</span>
+              {t("espaluz.title")} <span className="italic bg-gradient-to-r from-[#e9c46a] via-[#c084fc] to-[#a78bfa] bg-clip-text text-transparent">{t("espaluz.titleHighlight")}</span>
             </motion.h2>
           </div>
           
@@ -114,7 +114,7 @@ const EspaLuzSection = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.4 }}
-            className="text-[18px] md:text-[20px] text-[#4a4466] leading-relaxed"
+            className="text-[18px] md:text-[20px] text-[#d3ccb8] leading-relaxed"
           >
             {t("espaluz.subtitle")}
           </motion.p>
@@ -124,28 +124,28 @@ const EspaLuzSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Left: Description & Features */}
           <div className="space-y-8">
-            <div className="bg-white/75 backdrop-blur-sm border border-[#211a40]/10 rounded-2xl shadow-sm p-8">
-              <h3 className="text-2xl font-semibold text-[#211a40] mb-6 font-poppins flex items-center gap-3">
-                <Heart className="w-8 h-8 text-[#6d28d9]" />
+            <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8">
+              <h3 className="text-2xl font-semibold text-[#f6efdc] mb-6 font-poppins flex items-center gap-3">
+                <Heart className="w-8 h-8 text-[#c4b5fd]" />
                 {t("espaluz.emotionalTitle")}
               </h3>
-              <p className="text-[#4a4466] leading-relaxed mb-6">
+              <p className="text-[#d3ccb8] leading-relaxed mb-6">
                 {t("espaluz.emotionalDescription")}
               </p>
               <div className="grid grid-cols-2 gap-4">
-                <div className="flex items-center gap-2 text-[#6d28d9]">
+                <div className="flex items-center gap-2 text-[#c4b5fd]">
                   <Globe className="w-5 h-5" />
                   <span>{t("espaluz.bilingualSupport")}</span>
                 </div>
-                <div className="flex items-center gap-2 text-[#6d28d9]">
+                <div className="flex items-center gap-2 text-[#c4b5fd]">
                   <Users className="w-5 h-5" />
                   <span>{t("espaluz.familyFocused")}</span>
                 </div>
-                <div className="flex items-center gap-2 text-[#b8901c]">
+                <div className="flex items-center gap-2 text-[#e9d9a6]">
                   <Heart className="w-5 h-5" />
                   <span>{t("espaluz.emotionallyAware")}</span>
                 </div>
-                <div className="flex items-center gap-2 text-[#6d28d9]">
+                <div className="flex items-center gap-2 text-[#c4b5fd]">
                   <MessageCircle className="w-5 h-5" />
                   <span>{t("espaluz.realTimeChat")}</span>
                 </div>
@@ -153,42 +153,42 @@ const EspaLuzSection = () => {
             </div>
 
             {/* Current Functionalities */}
-            <div className="bg-white/75 backdrop-blur-sm border border-[#211a40]/10 rounded-2xl shadow-sm p-8">
-              <h3 className="text-2xl font-semibold text-[#211a40] mb-6 font-poppins">
+            <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8">
+              <h3 className="text-2xl font-semibold text-[#f6efdc] mb-6 font-poppins">
                 {t("espaluz.currentFunctionalities")}
               </h3>
               <div className="grid gap-4">
                 <div className="flex items-start gap-3">
-                  <Mic className="w-5 h-5 text-[#6d28d9] mt-1 flex-shrink-0" />
-                  <span className="text-[#4a4466]">{t("espaluz.functionality1")}</span>
+                  <Mic className="w-5 h-5 text-[#c4b5fd] mt-1 flex-shrink-0" />
+                  <span className="text-[#d3ccb8]">{t("espaluz.functionality1")}</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Globe className="w-5 h-5 text-[#6d28d9] mt-1 flex-shrink-0" />
-                  <span className="text-[#4a4466]">{t("espaluz.functionality2")}</span>
+                  <Globe className="w-5 h-5 text-[#c4b5fd] mt-1 flex-shrink-0" />
+                  <span className="text-[#d3ccb8]">{t("espaluz.functionality2")}</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <MessageCircle className="w-5 h-5 text-[#6d28d9] mt-1 flex-shrink-0" />
-                  <span className="text-[#4a4466]">{t("espaluz.functionality3")}</span>
+                  <MessageCircle className="w-5 h-5 text-[#c4b5fd] mt-1 flex-shrink-0" />
+                  <span className="text-[#d3ccb8]">{t("espaluz.functionality3")}</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Video className="w-5 h-5 text-[#6d28d9] mt-1 flex-shrink-0" />
-                  <span className="text-[#4a4466]">{t("espaluz.functionality4")}</span>
+                  <Video className="w-5 h-5 text-[#c4b5fd] mt-1 flex-shrink-0" />
+                  <span className="text-[#d3ccb8]">{t("espaluz.functionality4")}</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Mic className="w-5 h-5 text-[#b8901c] mt-1 flex-shrink-0" />
-                  <span className="text-[#4a4466]">{t("espaluz.functionality5")}</span>
+                  <Mic className="w-5 h-5 text-[#e9d9a6] mt-1 flex-shrink-0" />
+                  <span className="text-[#d3ccb8]">{t("espaluz.functionality5")}</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Image className="w-5 h-5 text-[#b8901c] mt-1 flex-shrink-0" />
-                  <span className="text-[#4a4466]">{t("espaluz.functionality6")}</span>
+                  <Image className="w-5 h-5 text-[#e9d9a6] mt-1 flex-shrink-0" />
+                  <span className="text-[#d3ccb8]">{t("espaluz.functionality6")}</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Brain className="w-5 h-5 text-[#6d28d9] mt-1 flex-shrink-0" />
-                  <span className="text-[#4a4466]">{t("espaluz.functionality7")}</span>
+                  <Brain className="w-5 h-5 text-[#c4b5fd] mt-1 flex-shrink-0" />
+                  <span className="text-[#d3ccb8]">{t("espaluz.functionality7")}</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Heart className="w-5 h-5 text-[#6d28d9] mt-1 flex-shrink-0" />
-                  <span className="text-[#4a4466]">{t("espaluz.functionality8")}</span>
+                  <Heart className="w-5 h-5 text-[#c4b5fd] mt-1 flex-shrink-0" />
+                  <span className="text-[#d3ccb8]">{t("espaluz.functionality8")}</span>
                 </div>
               </div>
             </div>
@@ -197,17 +197,17 @@ const EspaLuzSection = () => {
           {/* Right: Action Cards */}
           <div className="space-y-6">
             {/* Telegram Card */}
-            <div className="bg-white/75 backdrop-blur-sm border border-[#211a40]/10 rounded-2xl shadow-sm p-8">
+            <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8">
               <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 bg-[#6d28d9]/10 rounded-full">
-                  <MessageCircle className="w-8 h-8 text-[#6d28d9]" />
+                <div className="p-3 bg-[#a78bfa]/12 rounded-full">
+                  <MessageCircle className="w-8 h-8 text-[#c4b5fd]" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-semibold text-[#211a40] font-poppins">{t("espaluz.telegramTitle")}</h3>
-                  <p className="text-[#4a4466]">{t("espaluz.telegramSubtitle")}</p>
+                  <h3 className="text-2xl font-semibold text-[#f6efdc] font-poppins">{t("espaluz.telegramTitle")}</h3>
+                  <p className="text-[#d3ccb8]">{t("espaluz.telegramSubtitle")}</p>
                 </div>
               </div>
-              <p className="text-[#4a4466] mb-6">
+              <p className="text-[#d3ccb8] mb-6">
                 {t("espaluz.telegramDescription")}
               </p>
               <Button 
@@ -221,24 +221,24 @@ const EspaLuzSection = () => {
             </div>
 
             {/* WhatsApp Live Card - PRIORITY */}
-            <div className="bg-white/75 backdrop-blur-sm border border-[#211a40]/10 rounded-2xl shadow-sm p-8 relative overflow-hidden">
+            <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8 relative overflow-hidden">
               {/* Premium Badge */}
-              <div className="absolute top-4 right-4 bg-emerald-50 text-emerald-700 border border-emerald-600/20 text-xs font-semibold px-3 py-1 rounded-full">
+              <div className="absolute top-4 right-4 bg-emerald-400/10 text-emerald-300 border border-emerald-400/25 text-xs font-semibold px-3 py-1 rounded-full">
                 {t("espaluz.whatsappLiveBadge")}
               </div>
               
               <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 bg-[#6d28d9]/10 rounded-full">
-                  <MessageCircle className="w-8 h-8 text-[#6d28d9]" />
+                <div className="p-3 bg-[#a78bfa]/12 rounded-full">
+                  <MessageCircle className="w-8 h-8 text-[#c4b5fd]" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-semibold text-[#211a40] font-poppins">
+                  <h3 className="text-2xl font-semibold text-[#f6efdc] font-poppins">
                     {t("espaluz.whatsappLiveTitle")}
                   </h3>
-                  <p className="text-[#6d28d9] font-medium">{t("espaluz.whatsappLiveSubtitle")}</p>
+                  <p className="text-[#c4b5fd] font-medium">{t("espaluz.whatsappLiveSubtitle")}</p>
                 </div>
               </div>
-              <p className="text-[#4a4466] mb-6 leading-relaxed">
+              <p className="text-[#d3ccb8] mb-6 leading-relaxed">
                 {t("espaluz.whatsappLiveDescription")}
               </p>
               <Button 
@@ -251,22 +251,22 @@ const EspaLuzSection = () => {
             </div>
 
             {/* EspaLuz Web App Card */}
-            <div className="bg-white/75 backdrop-blur-sm border border-[#211a40]/10 rounded-2xl shadow-sm p-8 relative overflow-hidden">
+            <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8 relative overflow-hidden">
               {/* Beta Badge */}
-              <div className="absolute top-4 right-4 bg-emerald-50 text-emerald-700 border border-emerald-600/20 text-xs font-semibold px-3 py-1 rounded-full">
+              <div className="absolute top-4 right-4 bg-emerald-400/10 text-emerald-300 border border-emerald-400/25 text-xs font-semibold px-3 py-1 rounded-full">
                 {t("espaluz.webAppBadge")}
               </div>
               
               <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 bg-[#6d28d9]/10 rounded-full">
-                  <Monitor className="w-8 h-8 text-[#6d28d9]" />
+                <div className="p-3 bg-[#a78bfa]/12 rounded-full">
+                  <Monitor className="w-8 h-8 text-[#c4b5fd]" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-semibold text-[#211a40] font-poppins">{t("espaluz.webAppTitle")}</h3>
-                  <p className="text-[#6d28d9] font-medium">{t("espaluz.webAppSubtitle")}</p>
+                  <h3 className="text-2xl font-semibold text-[#f6efdc] font-poppins">{t("espaluz.webAppTitle")}</h3>
+                  <p className="text-[#c4b5fd] font-medium">{t("espaluz.webAppSubtitle")}</p>
                 </div>
               </div>
-              <p className="text-[#4a4466] mb-6 leading-relaxed">
+              <p className="text-[#d3ccb8] mb-6 leading-relaxed">
                 {t("espaluz.webAppDescription")}
               </p>
               <Button 
@@ -283,16 +283,16 @@ const EspaLuzSection = () => {
             <div className="glass-card p-6">
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
-                  <div className="text-2xl font-bold text-[#6d28d9] mb-1">{t("espaluz.statsLive")}</div>
-                  <div className="text-[#4a4466] text-sm">{t("espaluz.statsTelegram")}</div>
+                  <div className="text-2xl font-bold text-[#c4b5fd] mb-1">{t("espaluz.statsLive")}</div>
+                  <div className="text-[#d3ccb8] text-sm">{t("espaluz.statsTelegram")}</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-[#6d28d9] mb-1">{t("espaluz.statsLive")}</div>
-                  <div className="text-[#4a4466] text-sm">{t("espaluz.statsWhatsapp")}</div>
+                  <div className="text-2xl font-bold text-[#c4b5fd] mb-1">{t("espaluz.statsLive")}</div>
+                  <div className="text-[#d3ccb8] text-sm">{t("espaluz.statsWhatsapp")}</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-[#6d28d9] mb-1">{t("espaluz.statsBeta")}</div>
-                  <div className="text-[#4a4466] text-sm">{t("espaluz.statsWebApp")}</div>
+                  <div className="text-2xl font-bold text-[#c4b5fd] mb-1">{t("espaluz.statsBeta")}</div>
+                  <div className="text-[#d3ccb8] text-sm">{t("espaluz.statsWebApp")}</div>
                 </div>
               </div>
             </div>
