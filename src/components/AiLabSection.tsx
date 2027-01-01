@@ -27,6 +27,7 @@ const SERVICES = [
     icon: Zap,
     titleKey: "whatIBuild.item2Title",
     descKey: "whatIBuild.item2Desc",
+    homeDescKey: "whatIBuild.homeNeutral.item2Desc", // 1 Jan 2027 (Elena): neutral wording on the home page only; the portfolio keeps descKey
     iconColor: "text-blue-300",
     iconBg: "bg-blue-500/15 border-blue-500/30",
     cardBg: "bg-blue-600/10 border-blue-500/25",
@@ -36,6 +37,7 @@ const SERVICES = [
     icon: Search,
     titleKey: "whatIBuild.item3Title",
     descKey: "whatIBuild.item3Desc",
+    homeDescKey: "whatIBuild.homeNeutral.item3Desc", // 1 Jan 2027 (Elena): neutral wording on the home page only; the portfolio keeps descKey
     iconColor: "text-emerald-300",
     iconBg: "bg-emerald-500/15 border-emerald-500/30",
     cardBg: "bg-emerald-600/10 border-emerald-500/25",
@@ -53,6 +55,7 @@ const SERVICES = [
     icon: BookOpen,
     titleKey: "whatIBuild.researchTitle",
     descKey: "whatIBuild.researchDesc",
+    homeDescKey: "whatIBuild.homeNeutral.researchDesc", // 1 Jan 2027 (Elena): neutral wording on the home page only; the portfolio keeps descKey
     iconColor: "text-sky-300",
     iconBg: "bg-sky-500/15 border-sky-500/30",
     cardBg: "bg-sky-600/10 border-sky-500/25",
@@ -71,6 +74,7 @@ const SERVICES = [
     icon: ShieldCheck,
     titleKey: "whatIBuild.item5Title",
     descKey: "whatIBuild.item5Desc",
+    homeDescKey: "whatIBuild.homeNeutral.item5Desc", // 1 Jan 2027 (Elena): neutral wording on the home page only; the portfolio keeps descKey
     iconColor: "text-amber-300",
     iconBg: "bg-amber-500/15 border-amber-500/30",
     cardBg: "bg-amber-600/10 border-amber-500/25",
@@ -81,6 +85,7 @@ const SERVICES = [
     icon: TrendingUp,
     titleKey: "whatIBuild.growthTitle",
     descKey: "whatIBuild.growthDesc",
+    homeDescKey: "whatIBuild.homeNeutral.growthDesc", // 1 Jan 2027 (Elena): neutral wording on the home page only; the portfolio keeps descKey
     iconColor: "text-violet-300",
     iconBg: "bg-violet-500/15 border-violet-500/30",
     cardBg: "bg-violet-600/10 border-violet-500/25",
@@ -102,40 +107,41 @@ const AiLabSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center max-w-4xl mx-auto mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6">
+          {/* 1 Jan 2027 (Elena, design step: 2027 navy + cream): AI Lab pill hidden, not deleted */}
+          {false && <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6">
             <FlaskConical className="w-4 h-4 text-emerald-400" />
             <span className="text-sm font-medium text-emerald-300">{t("nav.aiLab")}</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold font-poppins mb-4">
-            <span className="gradient-text">{t("aiLab.title")}</span>
+          </div>}
+          <h2 className="text-[34px] md:text-[48px] font-normal font-['Newsreader',Georgia,serif] leading-[1.05] tracking-[-0.02em] text-[#f6efdc] mb-4">
+            <span><span className="text-[#cbbede]">AI</span>{t("aiLab.title").replace(/^AI/, "")}</span>
           </h2>
-          <p className="text-lg md:text-xl font-semibold text-purple-200/95 tracking-tight mb-2">
+          <p className="text-[19px] md:text-[24px] font-['Newsreader',Georgia,serif] text-[#e9d9a6] mb-2">
             {t("whatIBuild.tagline")}
           </p>
-          <p className="text-sm md:text-base text-gray-400 tracking-wide mb-6">
+          <p className="text-sm md:text-[15px] text-[#c9c2ad] tracking-wide mb-7">
             {t("whatIBuild.lanes")}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-2">
             <Link
               to="/portfolio"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-purple-500/35 bg-white/[0.04] hover:bg-purple-500/10 text-sm font-semibold text-gray-200 hover:text-white transition-all"
+              className="group inline-flex items-center gap-2 border-b border-[#f3ead3]/25 hover:border-[#e9d9a6] py-1.5 text-[15px] text-[#f3ead3] hover:text-[#f6efdc] transition-colors"
             >
               {t("aiLab.portfolioCta")}
-              <ArrowUpRight className="w-4 h-4 text-purple-300" />
+              <ArrowUpRight className="w-4 h-4 text-[#e9d9a6]" strokeWidth={1.5} />
             </Link>
             <a
               href="https://aideazz.xyz/api"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-emerald-500/35 bg-emerald-500/5 hover:bg-emerald-500/10 text-sm font-semibold text-emerald-100 transition-all"
+              className="group inline-flex items-center gap-2 border-b border-[#f3ead3]/25 hover:border-[#e9d9a6] py-1.5 text-[15px] text-[#f3ead3] hover:text-[#f6efdc] transition-colors"
             >
               {t("aiLab.auditCta")}
-              <ArrowUpRight className="w-4 h-4 text-emerald-300" />
+              <ArrowUpRight className="w-4 h-4 text-[#e9d9a6]" strokeWidth={1.5} />
             </a>
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-5xl mx-auto mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-3 sm:gap-4 max-w-6xl mx-auto mb-14">
           {SERVICES.filter((s) => !("hidden" in s && s.hidden)).map((s, i) => (
             <motion.div
               key={s.titleKey}
@@ -143,31 +149,35 @@ const AiLabSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className={`glass-card p-5 sm:p-6 border ${s.cardBg} flex gap-4`}
+              className="p-5 rounded-xl border border-[#f3ead3]/12 bg-white/[0.025] hover:border-[#f3ead3]/25 transition-colors flex gap-4"
             >
               <div
-                className={`w-10 h-10 shrink-0 rounded-lg border ${s.iconBg} flex items-center justify-center`}
+                className="w-9 h-9 shrink-0 rounded-lg border border-[#f3ead3]/15 flex items-center justify-center"
               >
-                <s.icon className={`w-5 h-5 ${s.iconColor}`} strokeWidth={1.75} />
+                <s.icon className="w-4 h-4 text-[#e9d9a6]" strokeWidth={1.5} />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="text-base sm:text-lg font-semibold text-white mb-1.5 leading-snug font-poppins">
+                <h3 className="text-[16px] sm:text-[17px] font-['Newsreader',Georgia,serif] text-[#f6efdc] mb-1.5 leading-snug">
                   {t(s.titleKey)}
                 </h3>
-                <p className="text-sm text-gray-400 leading-relaxed mb-3">{t(s.descKey)}</p>
+                {/* 1 Jan 2027 (Elena): like the portfolio: title visible, the text one "+ more" away */}
+                <details className="group/more mb-3">
+                  <summary className="list-none cursor-pointer inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-[#bdb6a2] hover:text-[#e9d9a6] py-1 [&::-webkit-details-marker]:hidden"><span className="group-open/more:hidden">+</span><span className="hidden group-open/more:inline">−</span> {t("portfolioFilm.more")}</summary>
+                  <p className="mt-1.5 text-sm text-[#c9c2ad] leading-relaxed">{t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey)}</p>
+                </details>
                 {"link" in s && s.link && (
                   <a
                     href={"href" in s.link ? s.link.href : t(s.link.hrefKey)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block mb-2 text-sm font-semibold text-purple-300 underline underline-offset-2 hover:text-purple-200"
+                    className="block mb-2 text-sm text-[#e9d9a6] underline underline-offset-4 decoration-[#e9d9a6]/40 hover:text-[#f6efdc]"
                   >
                     {t(s.link.labelKey)}
                   </a>
                 )}
                 <Link
                   to={PROJECT_HREF}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-purple-300 hover:text-purple-200 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm text-[#f3ead3] hover:text-[#e9d9a6] transition-colors"
                 >
                   {t("whatIBuild.ctaHint")}
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -178,7 +188,7 @@ const AiLabSection = () => {
         </div>
 
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-xs sm:text-sm font-semibold text-gray-500 uppercase tracking-[0.2em] mb-3">
+          <p className="text-xs sm:text-sm text-[#bdb6a2] uppercase tracking-[0.2em] mb-3">
             {t("whatIBuild.diffLabel")}
           </p>
           <div className="flex flex-wrap justify-center gap-2 mb-4">
@@ -186,20 +196,20 @@ const AiLabSection = () => {
             {(["whatIBuild.diff2", "whatIBuild.diff3"] as const).map((k) => (
               <span
                 key={k}
-                className="text-[10px] sm:text-xs px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-200/90"
+                className="text-[11px] sm:text-xs px-3 py-1.5 rounded-full border border-[#f3ead3]/15 text-[#d8cfb6]"
               >
                 {t(k)}
               </span>
             ))}
           </div>
-          <p className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-purple-300 via-pink-300 to-purple-300 bg-clip-text text-transparent mb-5">
+          <p className="text-[21px] sm:text-2xl md:text-[28px] font-['Newsreader',Georgia,serif] text-[#f6efdc] mb-5">
             {t("whatIBuild.punch")}
           </p>
           <Button
             type="button"
             size="lg"
             onClick={() => scrollToInquiryForm()}
-            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-6 text-base sm:text-lg font-semibold rounded-full shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50"
+            className="bg-transparent hover:bg-white/[0.04] border border-[#e9d9a6]/50 hover:border-[#e9d9a6] text-[#e9d9a6] hover:text-[#f6efdc] px-7 py-5 text-base rounded-lg shadow-none font-normal"
           >
             {t("whatIBuild.punchCta")}
             <ArrowRight className="w-5 h-5 ml-2" />
