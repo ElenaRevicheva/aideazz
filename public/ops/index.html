@@ -108,6 +108,8 @@
 var E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
 var DATA={hiring:[],client:[],counts:{}}, TAB='all', OPEN=null, RECORD=null, ESP=null, TEAM=null;
+// 1 Jan 2027: a failed load must LOOK failed. The DB login expired on 31 Dec and the page showed "0 open items" for 16 h.
+var LOADERR=null;
 var HEAD_QUEUE='<tr><th>Lane</th><th>What</th><th class="hideS">Who</th><th>Score</th><th class="hideS">Draft</th><th class="hideS">Added</th></tr>';
 var HEAD_TEAM='<tr><th>When (UTC)</th><th>Who → to whom</th><th>What</th><th class="hideS">Item</th><th>Outcome</th></tr>';
 var HEAD_ESP='<tr><th>Lane</th><th>Person</th><th class="hideS">Contact</th><th>Trial</th><th class="hideS">Paid (proof)</th><th class="hideS">Last active</th></tr>';
@@ -153,10 +155,10 @@ function q(path,init){
 
 function load(){
   q('api/today').then(function(r){
-    if(!r.ok){document.getElementById('sub').textContent='could not load ('+r.status+')';return null;}
+    if(!r.ok){ LOADERR='could not load the job list (error '+r.status+')'; render(); return null; }
     return r.json();
-  }).then(function(d){ if(d){ DATA=d; render(); } })
-    .catch(function(e){ if(String(e.message)!=='sign in'&&String(e.message)!=='401'){ document.getElementById('sub').textContent='could not reach the queue ('+e.message+')'; var o=document.getElementById('out'); if(o){ o.hidden=false; } } });
+  }).then(function(d){ if(d){ LOADERR=null; DATA=d; render(); } })
+    .catch(function(e){ if(String(e.message)!=='sign in'&&String(e.message)!=='401'){ LOADERR='could not reach the queue ('+e.message+')'; render(); var o=document.getElementById('out'); if(o){ o.hidden=false; } } });
 }
 
 // 29 Oct 2026: EspaLuz lane, from truth_people (verified hourly). A failure here never hides the queue.
@@ -323,13 +325,17 @@ function render(){
   var all=DATA.hiring.concat(DATA.client);
   var ready=all.filter(function(x){return x.draftTailored;}).length;
   var done=(c.hiring_done||0)+(c.client_done||0)+(c.hiring_skipped||0)+(c.client_skipped||0);
-  document.getElementById('sub').textContent=
-    'All streams — live from the AIdeazz database · '+(h+cl)+' open items'+fresh;
+  var tot=h+cl; if(LOADERR){ h=cl=ready=done=tot='?'; }
+  var sub=document.getElementById('sub');
+  sub.textContent=LOADERR
+    ? '⚠ '+LOADERR+' — the job numbers below are NOT real. Tell Claude Code.'+fresh
+    : 'All streams — live from the AIdeazz database · '+tot+' open items'+fresh;
+  sub.style.color=LOADERR?'#b42318':'';
   document.getElementById('tabs').innerHTML=
-    tab('all','All ('+(h+cl)+')')+tab('hiring','Employer ('+h+')')+tab('client','Client ('+cl+')')+
+    tab('all','All ('+tot+')')+tab('hiring','Employer ('+h+')')+tab('client','Client ('+cl+')')+
     tab('espaluz','EspaLuz ('+espN+')')+tab('team','Team ('+teamUp+' running)');
   if(TAB==='espaluz'){ renderEspaluz(); return; }
-  if(TAB==='team'){ if(TEAM){ document.getElementById('sub').textContent='Your agents — checked '+TEAM.ageMin+' min ago'+(TEAM.ageMin>30?' ⚠ snapshot late':'')+' · who handed what to whom, last 7 days'; } renderTeam(); return; }
+  if(TAB==='team'){ if(TEAM){ sub.style.color=''; document.getElementById('sub').textContent='Your agents — checked '+TEAM.ageMin+' min ago'+(TEAM.ageMin>30?' ⚠ snapshot late':'')+' · who handed what to whom, last 7 days'; } renderTeam(); return; }
   document.getElementById('head').innerHTML=HEAD_QUEUE;
   document.getElementById('tiles').innerHTML=
     tile('Employers',h,'to apply to')+
@@ -339,7 +345,7 @@ function render(){
   var list=items();
   document.getElementById('rows').innerHTML = list.length
     ? list.map(function(p){ return row(p[0],p[1]); }).join('')
-    : '<tr><td colspan="6" class="empty">Nothing waiting in this lane.</td></tr>';
+    : (LOADERR?'<tr><td colspan="6" class="empty" style="color:#b42318">Could not load the list — see the red line above.</td></tr>':'<tr><td colspan="6" class="empty">Nothing waiting in this lane.</td></tr>');
 }
 
 function timelineHtml(){
