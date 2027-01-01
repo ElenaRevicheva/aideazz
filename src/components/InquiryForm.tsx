@@ -212,7 +212,7 @@ const InquiryForm = ({ id = "inquiry-form", className }: InquiryFormProps) => {
         <Button
           type="submit"
           disabled={sending}
-          className="w-full bg-[#e9d9a6] text-[#0d1526] hover:bg-[#f0e3b8] font-medium"
+          className="w-full h-11 rounded-full border border-[#e9d9a6]/60 bg-transparent text-[#e9d9a6] hover:bg-[#e9d9a6]/10 hover:text-[#f6efdc] font-normal tracking-wide"
         >
           {sending ? (
             <>
@@ -236,7 +236,7 @@ const InquiryForm = ({ id = "inquiry-form", className }: InquiryFormProps) => {
         <Button
           asChild
           variant="outline"
-          className="w-full h-auto min-h-10 !whitespace-normal py-3 px-4 mb-6 border-purple-400/40 text-purple-200 hover:bg-purple-500/10 hover:text-purple-100"
+          className="w-full h-auto min-h-10 !whitespace-normal py-3 px-4 mb-6 rounded-full bg-transparent border-[#cbbede]/40 text-[#cbbede] hover:bg-[#cbbede]/10 hover:text-[#f6efdc] font-normal"
         >
           <Link
             to={consultPayUrl}
@@ -251,7 +251,7 @@ const InquiryForm = ({ id = "inquiry-form", className }: InquiryFormProps) => {
         <Button
           asChild
           variant="outline"
-          className="w-full h-auto min-h-10 !whitespace-normal py-3 px-4 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 hover:text-emerald-200"
+          className="w-full h-auto min-h-10 !whitespace-normal py-3 px-4 rounded-full bg-transparent border-[#a8d5b9]/40 text-[#a8d5b9] hover:bg-[#a8d5b9]/10 hover:text-[#f6efdc] font-normal"
         >
           <Link
             to={auditPayUrl}

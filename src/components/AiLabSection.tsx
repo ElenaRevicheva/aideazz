@@ -98,7 +98,7 @@ const AiLabSection = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="ai-lab" className="py-24 relative">
+    <section id="ai-lab" className="pt-6 pb-12 md:pt-14 md:pb-20 relative">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -6,7 +6,7 @@ const LegalFooter = () => {
   const { t } = useTranslation();
   
   return (
-    <footer className="w-full bg-black/20 border-t border-white/10">
+    <footer className="w-full bg-gradient-to-b from-transparent to-black/25 bg-[linear-gradient(to_right,transparent,rgba(233,217,166,0.22),transparent)] bg-no-repeat bg-[length:100%_1px] bg-top">
       <div className="container mx-auto px-6 py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Company Information */}

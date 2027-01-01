@@ -16,7 +16,7 @@ const CallToActionSection = () => {
   };
 
   return (
-    <section id="contact" className="py-16 relative">
+    <section id="contact" className="py-8 md:py-16 relative">
       <div className="container mx-auto px-6">
         {/* Main CTA */}
         <motion.div 
@@ -163,13 +163,13 @@ const CallToActionSection = () => {
             className="absolute -inset-px rounded-2xl bg-gradient-to-r from-[#e9d9a6]/25 via-[#cbbede]/20 to-[#e9d9a6]/25 opacity-80 blur-[1px] pointer-events-none"
             aria-hidden="true"
           />
-          <div className="relative glass-card p-8 md:p-10 border border-[#f3ead3]/15 bg-black/40">
+          <div className="relative glass-card p-6 md:p-10 border border-[#f3ead3]/15 !bg-[#0d1526]/70">
             <InquiryForm />
           </div>
         </motion.div>
 
         {/* Questions Link */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 md:mb-12">
           <p className="text-gray-400">
             {t("cta.questions")} <a href="mailto:aipa@aideazz.xyz" className="text-[#cbbede] hover:text-[#cbbede] underline transition-colors cursor-pointer relative z-40" style={{ pointerEvents: 'auto' }}>aipa@aideazz.xyz</a>
           </p>
@@ -179,11 +179,23 @@ const CallToActionSection = () => {
             <a href="https://podcast.aideazz.xyz" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#e9d9a6] underline decoration-[#e9d9a6]/40 underline-offset-4 hover:decoration-[#e9d9a6] relative z-40"><Headphones className="w-4 h-4" strokeWidth={1.5} />Podcast →</a>
             <a href="https://www.youtube.com/@AIdeazz" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#e9d9a6] underline decoration-[#e9d9a6]/40 underline-offset-4 hover:decoration-[#e9d9a6] relative z-40"><Youtube className="w-4 h-4" strokeWidth={1.5} />YouTube →</a>
           </div>
+          {/* 1 Jan 2027 (Elena): public proof links, all live */}
+          <p className="mt-8 mb-3 text-[11px] tracking-[0.2em] uppercase text-[#e9d9a6]/70">{t("cta.proofTitle")}</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-2.5 max-w-3xl mx-auto text-[14px]">
+            <a href="https://aideazz.xyz/Elena_Revicheva_Professional_Outlook_2026.pdf" target="_blank" rel="noopener noreferrer" className="text-[#d3ccb8] hover:text-[#f6efdc] underline decoration-[#e9d9a6]/25 underline-offset-4 hover:decoration-[#e9d9a6]/70 transition-colors">{t("cta.proofOutlook")}</a>
+            <a href="https://aideazz.xyz/AIdeazz_AI_Growth_Operator_2026.pdf" target="_blank" rel="noopener noreferrer" className="text-[#d3ccb8] hover:text-[#f6efdc] underline decoration-[#e9d9a6]/25 underline-offset-4 hover:decoration-[#e9d9a6]/70 transition-colors">{t("cta.proofGrowth")}</a>
+            <a href="https://aideazz.xyz/portfolio" target="_blank" rel="noopener noreferrer" className="text-[#d3ccb8] hover:text-[#f6efdc] underline decoration-[#e9d9a6]/25 underline-offset-4 hover:decoration-[#e9d9a6]/70 transition-colors">{t("cta.proofPortfolio")}</a>
+            <a href="https://aideazz.xyz/sop-ai-ops.html" target="_blank" rel="noopener noreferrer" className="text-[#d3ccb8] hover:text-[#f6efdc] underline decoration-[#e9d9a6]/25 underline-offset-4 hover:decoration-[#e9d9a6]/70 transition-colors">{t("cta.proofFleet")}</a>
+            <a href="https://app.espaluz.lat/" target="_blank" rel="noopener noreferrer" className="text-[#d3ccb8] hover:text-[#f6efdc] underline decoration-[#e9d9a6]/25 underline-offset-4 hover:decoration-[#e9d9a6]/70 transition-colors">{t("cta.proofEspaluz")}</a>
+            <a href="https://aideazz.xyz/api" target="_blank" rel="noopener noreferrer" className="text-[#d3ccb8] hover:text-[#f6efdc] underline decoration-[#e9d9a6]/25 underline-offset-4 hover:decoration-[#e9d9a6]/70 transition-colors">{t("cta.proofApi")}</a>
+            <a href="https://aideazz.xyz/atlas" target="_blank" rel="noopener noreferrer" className="text-[#d3ccb8] hover:text-[#f6efdc] underline decoration-[#e9d9a6]/25 underline-offset-4 hover:decoration-[#e9d9a6]/70 transition-colors">{t("cta.proofAtlas")}</a>
+            <a href="https://aideazz.xyz/ai-ops-wiki.html" target="_blank" rel="noopener noreferrer" className="text-[#d3ccb8] hover:text-[#f6efdc] underline decoration-[#e9d9a6]/25 underline-offset-4 hover:decoration-[#e9d9a6]/70 transition-colors">{t("cta.proofWiki")}</a>
+          </div>
         </div>
 
         {/* Footer Message */}
         <div className="text-center">
-          <div className="inline-block px-6 py-8 max-w-3xl border-t border-[#f3ead3]/10">
+          <div className="inline-block px-6 py-8 max-w-3xl bg-[linear-gradient(to_right,transparent,rgba(233,217,166,0.22),transparent)] bg-no-repeat bg-[length:100%_1px] bg-top">
             <h3 className="text-[26px] md:text-[32px] font-normal text-[#f6efdc] mb-4" style={{ fontFamily: "Newsreader, Georgia, serif" }}>
               {t("cta.footerTitle")}
             </h3>

@@ -6,10 +6,10 @@ const VisionSection = () => {
   const { t } = useTranslation();
   
   return (
-    <section id="vision" className="pt-8 pb-24 relative">
+    <section id="vision" className="pt-6 pb-10 md:pt-8 md:pb-16 relative">
       <div className="container mx-auto px-6">
         {/* Section Header */}
-        <div className="text-center max-w-4xl mx-auto mb-16">
+        <div className="text-center max-w-4xl mx-auto mb-8 md:mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6">
             <Eye className="w-4 h-4 text-[#e9d9a6]" />
             <span className="text-sm font-medium text-[#e9d9a6]">{t("vision.badge")}</span>
@@ -23,7 +23,7 @@ const VisionSection = () => {
         </div>
 
         {/* Vision Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8 md:mb-16">
           {/* Mission */}
           <div className="glass-card p-8 hover:bg-white/10 transition-all duration-300">
             <div className="flex items-center gap-4 mb-6">
@@ -52,7 +52,7 @@ const VisionSection = () => {
         </div>
 
         {/* Core Principles */}
-        <div className="glass-card p-12 mb-12">
+        <div className="glass-card p-12 mb-8 md:mb-12">
           <h3 className="text-3xl font-bold text-white mb-8 text-center font-poppins">
             {t("vision.corePrinciples")}
           </h3>
@@ -135,7 +135,7 @@ const VisionSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
-          className="mt-16"
+          className="mt-8 md:mt-16"
         >
           <div className="rounded-2xl border border-[#f3ead3]/10 bg-white/[0.02] p-8 md:p-12 max-w-5xl mx-auto">
             {/* 1 Jan 2027 (Elena): founder block in the 2027 style; same words, links, timeline and motion */}

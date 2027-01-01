@@ -55,10 +55,10 @@ const EspaLuzSection = () => {
   };
 
   return (
-    <section id="espaluz" className="py-24 relative overflow-hidden">
+    <section id="espaluz" className="py-12 md:py-20 relative overflow-hidden">
       {/* 1 Jan 2027 (Elena): EspaLuz section in the app.espaluz.lat palette (soft sky, deep indigo, violet). */}
-      <div aria-hidden className="absolute inset-0 bg-[url('/media/espaluz-sky.jpg')] bg-cover bg-center opacity-[0.10]" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#0d1526] via-[#0d1526]/40 to-[#0d1526]" />
+      <div aria-hidden className="absolute inset-0 bg-[url('/media/espaluz-sky.jpg')] bg-cover bg-center opacity-[0.10] [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0d1526]/50 to-transparent" />
       <div className="container mx-auto px-6 relative">
         {/* Section Header */}
         <motion.div 
@@ -66,7 +66,7 @@ const EspaLuzSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-4xl mx-auto mb-16"
+          className="text-center max-w-4xl mx-auto mb-8 md:mb-16"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-[#cbbede]/20 mb-6">
             <Sparkles className="w-4 h-4 text-[#c9a227]" />

@@ -7,7 +7,7 @@ const AIpaExplainerSection = () => {
   const { t } = useTranslation();
   
   return (
-    <section id="agents" className="pt-24 pb-8 relative">
+    <section id="agents" className="pt-12 pb-6 md:pt-20 md:pb-8 relative">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <motion.div 
@@ -15,7 +15,7 @@ const AIpaExplainerSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-4xl mx-auto mb-16"
+          className="text-center max-w-4xl mx-auto mb-8 md:mb-16"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6">
             <Brain className="w-4 h-4 text-[#cbbede]" />
@@ -81,7 +81,7 @@ const AIpaExplainerSection = () => {
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-8 md:mb-16">
           {/* Left: Core Features */}
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
@@ -223,7 +223,7 @@ const AIpaExplainerSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="mb-8 md:mb-16"
         >
           <div className="glass-card p-8 md:p-12 border-2 border-[#f3ead3]/15 bg-gradient-to-r from-[#e9d9a6]/[0.06] to-[#f3ead3]/[0.02]">
             <div className="text-center mb-8">
@@ -363,7 +363,7 @@ const AIpaExplainerSection = () => {
         {/* Marketplace preview: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
         {false && (<>
         {/* Marketplace Preview */}
-        <div className="glass-card p-12 mb-12">
+        <div className="glass-card p-12 mb-8 md:mb-12">
           <div className="text-center mb-8">
             <h3 className="text-3xl font-bold text-white mb-4 font-poppins">
               {t("aipa.marketplaceTitle")}

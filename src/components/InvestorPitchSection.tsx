@@ -17,7 +17,7 @@ const InvestorPitchSection = () => {
   };
 
   return (
-    <section id="invest" className="py-24 relative">
+    <section id="invest" className="py-10 md:py-20 relative">
       <div className="container mx-auto px-6">
         {/* Old investor header (Web3): 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
         {false && (<>
@@ -27,7 +27,7 @@ const InvestorPitchSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-4xl mx-auto mb-16"
+          className="text-center max-w-4xl mx-auto mb-8 md:mb-16"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6">
             <TrendingUp className="w-4 h-4 text-[#a8d5b9]" />
@@ -53,7 +53,7 @@ const InvestorPitchSection = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="glass-card p-12 mb-12 max-w-5xl mx-auto"
+          className="glass-card p-12 mb-8 md:mb-12 max-w-5xl mx-auto"
         >
           <h3 className="text-3xl font-bold text-white mb-8 text-center font-poppins">
             {t("investor.boldVisionTitle")}
@@ -83,7 +83,7 @@ const InvestorPitchSection = () => {
 
         {/* Opportunity Metrics */}
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12"
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 md:mb-12"
           onViewportEnter={() => setStartCount(true)}
           viewport={{ once: true, margin: "-100px" }}
         >
@@ -116,7 +116,7 @@ const InvestorPitchSection = () => {
         {/* Why now, identity, token MVP: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
         {false && (<>
         {/* Why Now */}
-        <div className="glass-card p-8 mb-12">
+        <div className="glass-card p-8 mb-8 md:mb-12">
           <h3 className="text-2xl font-bold text-white mb-6 font-poppins flex items-center gap-3">
             <Zap className="w-8 h-8 text-[#e9d9a6]" />
             {t("investor.whyNowTitle")}
@@ -142,7 +142,7 @@ const InvestorPitchSection = () => {
         </div>
 
         {/* Decentralized Identity */}
-        <div className="glass-card p-8 mb-12">
+        <div className="glass-card p-8 mb-8 md:mb-12">
           <h3 className="text-2xl font-bold text-white mb-6 font-poppins">
             <strong>{t("investor.decentralizedTitle")}</strong>
           </h3>
@@ -161,7 +161,7 @@ const InvestorPitchSection = () => {
         </div>
 
         {/* MVP Basics Highlights */}
-        <div className="glass-card p-8 mb-12">
+        <div className="glass-card p-8 mb-8 md:mb-12">
           <h3 className="text-2xl font-bold text-white mb-6 font-poppins">
             <strong>{t("investor.mvpTitle")}</strong>
           </h3>

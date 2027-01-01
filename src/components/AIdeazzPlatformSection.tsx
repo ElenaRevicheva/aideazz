@@ -9,10 +9,10 @@ const AIdeazzPlatformSection = () => {
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
   
   return (
-    <section ref={sectionRef} id="platform" className="py-24 relative mood-hope">
+    <section ref={sectionRef} id="platform" className="py-12 md:py-20 relative mood-hope">
       <div className="container mx-auto px-6">
         {/* Section Header */}
-        <div className="text-center max-w-4xl mx-auto mb-16">
+        <div className="text-center max-w-4xl mx-auto mb-8 md:mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6">
             <Layers className="w-4 h-4 text-[#cbbede]" />
             <span className="text-sm font-medium text-[#cbbede]">{t("platform.badge")}</span>
@@ -26,7 +26,7 @@ const AIdeazzPlatformSection = () => {
         </div>
 
         {/* Platform Description */}
-        <div className="glass-card p-6 md:p-12 mb-12 max-w-5xl mx-auto">
+        <div className="glass-card p-6 md:p-12 mb-8 md:mb-12 max-w-5xl mx-auto">
           <div className="text-lg text-gray-300 leading-relaxed space-y-6 text-justify hyphens-auto">
             <p>
               <strong className="text-white">{t("platform.description1")}</strong> {t("platform.description1Detail")}
@@ -47,7 +47,7 @@ const AIdeazzPlatformSection = () => {
         </div>
 
         {/* SOP proof-of-operations link */}
-        <div className="flex justify-center mb-14">
+        <div className="flex justify-center mb-8 md:mb-14">
           <a
             href="/sop-ai-ops.html"
             target="_blank"
@@ -63,7 +63,7 @@ const AIdeazzPlatformSection = () => {
         </div>
 
         {/* Key Features */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 md:mb-16 max-w-5xl mx-auto">
           {/* marketplace card: 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
           {false && (
           <div className="glass-card p-8 hover:bg-white/10 transition-all duration-300 transform hover:scale-105">
@@ -154,7 +154,7 @@ const AIdeazzPlatformSection = () => {
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="relative mt-20"
+          className="relative mt-10 md:mt-20"
         >
           {/* Animated gradient background */}
           <div className="absolute inset-0 bg-gradient-to-r from-purple-900/30 via-pink-900/30 to-blue-900/30 rounded-3xl blur-3xl animate-glow-pulse"></div>
@@ -166,7 +166,8 @@ const AIdeazzPlatformSection = () => {
             </div>
             
             {/* Title with animated gradient */}
-            <h3 className="text-3xl md:text-4xl font-bold mb-8 text-center font-poppins text-[#f6efdc]">
+            {/* 1 Jan 2027 (Elena): the original flowing gradient is back (leaf + title move together), in soft brand colours */}
+            <h3 className="text-3xl md:text-4xl font-bold mb-8 text-center font-poppins bg-gradient-to-r from-[#a8d5b9] via-[#f6efdc] to-[#e9d9a6] bg-clip-text text-transparent animate-gradient">
               {t("platform.bottomTitle")}
             </h3>
             

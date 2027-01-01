@@ -35,7 +35,7 @@ const HeroSection = () => {
   const noArrow = (s: string) => s.replace(/\s*→\s*$/, "");
 
   return (
-    <section id="home" className="pt-32 pb-20 relative overflow-hidden bg-[linear-gradient(to_bottom,#0d1526_88%,transparent)]">
+    <section id="home" className="pt-32 pb-6 md:pb-14 relative overflow-hidden bg-[linear-gradient(to_bottom,#0d1526_88%,transparent)]">
       {/* 31 Dec 2026 (Elena, design step 1: Granola-style first screen, navy + cream): purple/rose mesh switched off, not deleted — set true to show */}
       {false && <GradientMesh />}
       <div className="container mx-auto px-6 text-left relative z-10">
