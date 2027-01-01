@@ -1,4 +1,5 @@
 import { Layers, ShoppingCart, Users, Zap, Coins, GitBranch, Heart, FileText, ArrowUpRight } from "lucide-react";
+import Fold from "@/components/Fold";
 import { useTranslation } from "react-i18next";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
@@ -27,6 +28,7 @@ const AIdeazzPlatformSection = () => {
 
         {/* Platform Description */}
         <div className="glass-card p-6 md:p-12 mb-8 md:mb-12 max-w-5xl mx-auto">
+          <Fold height="9rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
           <div className="text-lg text-gray-300 leading-relaxed space-y-6 text-justify hyphens-auto">
             <p>
               <strong className="text-white">{t("platform.description1")}</strong> {t("platform.description1Detail")}
@@ -44,6 +46,7 @@ const AIdeazzPlatformSection = () => {
               <strong className="text-[#cbbede]">{t("platform.description4")}</strong> {t("platform.description4Detail")}
             </p>
           </div>
+          </Fold>
         </div>
 
         {/* SOP proof-of-operations link */}
@@ -172,6 +175,7 @@ const AIdeazzPlatformSection = () => {
             </h3>
             
             {/* Story paragraphs with beautiful formatting */}
+            <Fold height="12rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
             <div className="space-y-6 text-lg leading-relaxed">
               <p className="text-gray-200 font-medium animate-fade-in">
                 {t("platform.bottomParagraph1")}
@@ -207,6 +211,7 @@ const AIdeazzPlatformSection = () => {
               </p>
               )}
             </div>
+            </Fold>
             
             {/* Final taglines with special styling */}
             {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}

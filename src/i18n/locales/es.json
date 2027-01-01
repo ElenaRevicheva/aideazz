@@ -83,7 +83,27 @@
     "invest": "Inversión",
     "team": "Equipo",
     "cta": "Tu AI-evolución empieza aquí",
-    "ctaOld30Dec": "Únete a la AI-evolución"
+    "ctaOld30Dec": "Únete a la AI-evolución",
+    "thisPage": "Esta página",
+    "tools": "Herramientas AIdeazz",
+    "toolsBusiness": "Para tu empresa",
+    "toolsProof": "Pruebas, todas en vivo",
+    "dHome": "La propuesta, en una pantalla",
+    "dAiLab": "Seis servicios de IA para empresas",
+    "dEspaluz": "La asistente familiar en vivo",
+    "dPlatform": "Cómo funciona AIdeazz",
+    "dAgents": "Qué hace diferente a un AIPA",
+    "dVision": "Hacia dónde va la IA personal",
+    "dTeam": "Quién dirige los agentes",
+    "dVibe": "Cómo se construye y se prueba",
+    "dApi": "34 pruebas y una nota de 0 a 100: ¿la IA encuentra y cita tu sitio?",
+    "dGrowth": "Aparecer en la búsqueda con IA y dar seguimiento a los clientes correctos",
+    "dAtlas": "Cada lunes: qué ángulos publicitarios se abren",
+    "dPortfolio": "Productos de IA en vivo con demos que puedes abrir",
+    "dFleet": "Agentes en vivo: estado claro y prueba técnica",
+    "dWiki": "Fallos reales en producción, con causa y solución",
+    "dEspaluzApp": "La compañera bilingüe para familias",
+    "dOutlook": "Ex vicedirectora general y directora jurídica, hoy IA en producción"
   },
   "aiLab": {
     "title": "AIdeazz AI Lab",
@@ -993,5 +1013,9 @@
     "more": "más",
     "readMore": "Leer más",
     "foldHint": "clic para abrir"
+  },
+  "fold": {
+    "more": "Más",
+    "less": "Menos"
   }
 }

@@ -1,4 +1,5 @@
 import { Brain, Shield, Zap, Heart, Sparkles, ExternalLink, Rocket, X, Check, HelpCircle, MessageSquare, Fingerprint, Eye } from "lucide-react";
+import Fold from "@/components/Fold";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
@@ -99,6 +100,7 @@ const AIpaExplainerSection = () => {
                 <Fingerprint className="w-8 h-8 text-[#e9d9a6]" strokeWidth={1.25} />
                 {t("aipa.coreFeaturesTitle")}
               </h3>
+              <Fold height="10rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
                   <div className="p-2 bg-purple-500/20 rounded-lg">
@@ -137,6 +139,7 @@ const AIpaExplainerSection = () => {
                 </div>
                 )}
               </div>
+              </Fold>
             </motion.div>
           </motion.div>
 
@@ -274,6 +277,7 @@ const AIpaExplainerSection = () => {
                   </div>
                   <p className="text-gray-400 text-sm">{t("aipa.chatGPTTagline")}</p>
                 </div>
+                <Fold height="8rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
                 <div className="space-y-3">
                   <div className="flex items-start gap-3">
                     <X className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
@@ -292,6 +296,7 @@ const AIpaExplainerSection = () => {
                     <p className="text-gray-300 text-sm">{t("aipa.chatGPTCon4")}</p>
                   </div>
                 </div>
+                </Fold>
               </motion.div>
 
               {/* EspaLuz Column */}
@@ -314,6 +319,7 @@ const AIpaExplainerSection = () => {
                   </div>
                   <p className="text-[#cbbede] text-sm font-semibold">{t("aipa.espaluzTagline")}</p>
                 </div>
+                <Fold height="8rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
                 <div className="space-y-3">
                   <div className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-[#a8d5b9] flex-shrink-0 mt-0.5" />
@@ -345,6 +351,7 @@ const AIpaExplainerSection = () => {
                     <p className="text-white text-sm font-medium">{t("aipa.aipaPoint7")}</p>
                   </div>
                 </div>
+                </Fold>
               </motion.div>
             </div>
 

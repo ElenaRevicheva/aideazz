@@ -1,4 +1,5 @@
 import { Code, Zap, Heart, Brain, MessageCircle, Target } from "lucide-react";
+import Fold from "@/components/Fold";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 
@@ -143,11 +144,13 @@ const VibeCodingSection = () => {
                   <h4 className="text-xl font-semibold text-white font-poppins">{t("vibeCoding.card1Title")}</h4>
                 </div>
                 <p className="text-gray-300 mb-4">{t("vibeCoding.card1Description")}</p>
+                <Fold height="5rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
                 <ul className="text-sm text-gray-300 space-y-2">
                   <li>{t("vibeCoding.card1Point1")}</li>
                   <li>{t("vibeCoding.card1Point2")}</li>
                   <li>{t("vibeCoding.card1Point3")}</li>
                 </ul>
+                </Fold>
                 {false && <p className="text-sm text-gray-300 mt-4">
                   {t("vibeCoding.card1Conclusion")}
                 </p>}

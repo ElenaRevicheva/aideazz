@@ -83,7 +83,27 @@
     "invest": "Invest",
     "team": "Team",
     "cta": "Your AI-evolution starts here",
-    "ctaOld30Dec": "Join the AI-evolution"
+    "ctaOld30Dec": "Join the AI-evolution",
+    "thisPage": "This page",
+    "tools": "AIdeazz tools",
+    "toolsBusiness": "For your business",
+    "toolsProof": "Proof, all live",
+    "dHome": "The promise, in one screen",
+    "dAiLab": "Six AI services for businesses",
+    "dEspaluz": "The live family assistant",
+    "dPlatform": "How AIdeazz works",
+    "dAgents": "What makes an AIPA different",
+    "dVision": "Where personal AI is heading",
+    "dTeam": "Who directs the agents",
+    "dVibe": "How it is built and tested",
+    "dApi": "34 checks and a 0–100 score: can AI find and quote your site?",
+    "dGrowth": "Get found in AI search, follow up the right prospects",
+    "dAtlas": "Every Monday: which ad angles are opening",
+    "dPortfolio": "Live AI products with demos you can open",
+    "dFleet": "Live agents: plain status and technical proof",
+    "dWiki": "Real production failures, each with cause and fix",
+    "dEspaluzApp": "The bilingual family companion",
+    "dOutlook": "Ex Deputy CEO & CLO, now running production AI"
   },
   "aiLab": {
     "title": "AIdeazz AI Lab",
@@ -993,5 +1013,9 @@
     "more": "more",
     "readMore": "Read more",
     "foldHint": "click to open"
+  },
+  "fold": {
+    "more": "More",
+    "less": "Less"
   }
 }

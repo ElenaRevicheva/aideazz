@@ -1,4 +1,5 @@
 import { MessageCircle, Heart, Globe, Users, ExternalLink, Sparkles, Monitor, Mic, Image, Video, Brain } from "lucide-react";
+import Fold from "@/components/Fold";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
@@ -129,9 +130,11 @@ const EspaLuzSection = () => {
                 <Heart className="w-8 h-8 text-[#c4b5fd]" />
                 {t("espaluz.emotionalTitle")}
               </h3>
+              <Fold height="6.5rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
               <p className="text-[#d3ccb8] leading-relaxed mb-6">
                 {t("espaluz.emotionalDescription")}
               </p>
+              </Fold>
               <div className="grid grid-cols-2 gap-4">
                 <div className="flex items-center gap-2 text-[#c4b5fd]">
                   <Globe className="w-5 h-5" />
@@ -157,6 +160,7 @@ const EspaLuzSection = () => {
               <h3 className="text-2xl font-semibold text-[#f6efdc] mb-6 font-poppins">
                 {t("espaluz.currentFunctionalities")}
               </h3>
+              <Fold height="9rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
               <div className="grid gap-4">
                 <div className="flex items-start gap-3">
                   <Mic className="w-5 h-5 text-[#c4b5fd] mt-1 flex-shrink-0" />
@@ -191,6 +195,7 @@ const EspaLuzSection = () => {
                   <span className="text-[#d3ccb8]">{t("espaluz.functionality8")}</span>
                 </div>
               </div>
+              </Fold>
             </div>
           </div>
 
@@ -207,9 +212,11 @@ const EspaLuzSection = () => {
                   <p className="text-[#d3ccb8]">{t("espaluz.telegramSubtitle")}</p>
                 </div>
               </div>
+              <Fold height="6.5rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
               <p className="text-[#d3ccb8] mb-6">
                 {t("espaluz.telegramDescription")}
               </p>
+              </Fold>
               <Button 
                 onClick={openTelegramChat}
                 className="w-full bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-semibold py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"
@@ -238,9 +245,11 @@ const EspaLuzSection = () => {
                   <p className="text-[#c4b5fd] font-medium">{t("espaluz.whatsappLiveSubtitle")}</p>
                 </div>
               </div>
+              <Fold height="6.5rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
               <p className="text-[#d3ccb8] mb-6 leading-relaxed">
                 {t("espaluz.whatsappLiveDescription")}
               </p>
+              </Fold>
               <Button 
                 onClick={openLiveWhatsApp}
                 className="w-full bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-semibold py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"
@@ -266,9 +275,11 @@ const EspaLuzSection = () => {
                   <p className="text-[#c4b5fd] font-medium">{t("espaluz.webAppSubtitle")}</p>
                 </div>
               </div>
+              <Fold height="6.5rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
               <p className="text-[#d3ccb8] mb-6 leading-relaxed">
                 {t("espaluz.webAppDescription")}
               </p>
+              </Fold>
               <Button 
                 onClick={openWebApp}
                 className="w-full bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-semibold py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"

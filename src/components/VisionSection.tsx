@@ -1,4 +1,5 @@
 import { Eye, Sparkles, Users, Zap, MapPin, Briefcase, Video, Award, Code, Compass, BadgeCheck } from "lucide-react";
+import Fold from "@/components/Fold";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 
@@ -32,9 +33,11 @@ const VisionSection = () => {
               </div>
               <h3 className="text-2xl font-semibold text-white font-poppins">{t("vision.missionTitle")}</h3>
             </div>
+            <Fold height="6.5rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
             <p className="text-gray-300 leading-relaxed">
               {t("vision.missionDescription")}
             </p>
+            </Fold>
           </div>
 
           {/* Impact */}
@@ -45,9 +48,11 @@ const VisionSection = () => {
               </div>
               <h3 className="text-2xl font-semibold text-white font-poppins">{t("vision.impactTitle")}</h3>
             </div>
+            <Fold height="6.5rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
             <p className="text-gray-300 leading-relaxed">
               {t("vision.impactDescription")}
             </p>
+            </Fold>
           </div>
         </div>
 
@@ -109,7 +114,9 @@ const VisionSection = () => {
             <h3 className="text-2xl font-semibold text-white mb-4 font-poppins text-center">
               {t("vision.ownedAiTitle")}
             </h3>
+            <Fold height="7rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
             <p className="text-gray-300 text-lg leading-relaxed">{t("vision.ownedAiText")}</p>
+            </Fold>
             <p className="mt-4 text-center">
               <a href="https://eips.ethereum.org/EIPS/eip-7857" target="_blank" rel="noopener noreferrer"
                 className="text-sm font-semibold text-[#cbbede] underline underline-offset-2 hover:text-[#cbbede]">
@@ -125,7 +132,9 @@ const VisionSection = () => {
             <h3 className="text-2xl font-semibold text-white mb-4 font-poppins text-center">
               {t("vision.communitiesTitle")}
             </h3>
+            <Fold height="7rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
             <p className="text-gray-300 text-lg leading-relaxed">{t("vision.communitiesText")}</p>
+            </Fold>
           </div>
         </div>
         {/* Founder Section - Enhanced with Visual Timeline */}
