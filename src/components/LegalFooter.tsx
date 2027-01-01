@@ -111,7 +111,7 @@ const LegalFooter = () => {
               {t("cta.footerTitle")}
             </h3>
             <p className="text-gray-300 leading-relaxed">
-              {t("cta.footerDescription")}
+              {/* 1 Jan 2027 (Elena): hidden, not deleted (duplicate of the column above) — set true to show */}{false && t("cta.footerDescription")}
               {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}{false && <span className="text-[#cbbede] font-semibold"> {t("cta.footerHighlight")}</span>}
             </p>
             <div className="mt-6 text-sm tracking-[0.04em] text-[#e9d9a6]/80">

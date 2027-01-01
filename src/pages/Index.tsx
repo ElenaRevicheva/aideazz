@@ -38,8 +38,9 @@ const Index = () => {
   }, [searchParams]);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col" style={{ background: "linear-gradient(180deg, #060b17 0%, #0d1526 18%, #0b1322 50%, #0d1526 82%, #060b17 100%)" }}>
       <MagneticCursor />
+      {/* 1 Jan 2027 (Elena): home only gets plain navy instead of the purple page wash (body background untouched for other pages) */}
       <ScrollProgress />
       {/* WhatsApp lives bottom-LEFT here exactly as on /portfolio — the homepage
           never had it, so visitors on the vision site had no one-tap way to reach

@@ -709,7 +709,10 @@
             .tile, .feat, .tl-row, .spot, table {
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
-                    /* 27 Dec 2026 (Elena, option 2): one calm accent - near-black, off-white text, saffron only. Revert = backup. */
+            }
+        }
+        /* 1 Jan 2027: print rule and @media print closed here, so the 27 Dec palette and 28 Dec font apply on screen (they were stuck inside the print block) */
+        /* 27 Dec 2026 (Elena, option 2): one calm accent - near-black, off-white text, saffron only. Revert = backup. */
         :root { --bg:#0b0b0c; --bg-2:#111112; --cyan:#e8b85c; --border-cyan:rgba(232,184,92,0.30);
                 --violet:#d6d0c6; --magenta:#d6d0c6; --green:#d6d0c6; --amber:#d6d0c6; --text:#f2eee8; --muted:#8f8b85; }
         h1 .grad, h2 .grad { background:none !important; -webkit-text-fill-color:#e8b85c !important; color:#e8b85c !important; }
@@ -718,7 +721,6 @@
         .spotlight { display:none !important; }
         .grid-bg { opacity:.35; }
         * { text-shadow:none !important; }
-important; }
         /* 28 Dec 2026 (Elena): intro paragraphs in the portfolio's reading font */
         .lead { font-family:'Manrope', var(--sans) !important; font-weight:400; line-height:1.62 !important; letter-spacing:0 !important; }
     </style>

@@ -43,7 +43,8 @@
 /* Body: the approved app-card look */
 .fs-sheet .fs-body{padding:26px 26px 24px}
 .fs-sheet .fs-pill{display:inline-flex;align-items:center;gap:8px;background:#efe9fb;color:#5a3aa8;font-size:13px;font-weight:500;padding:5px 14px;border-radius:999px}
-.fs-sheet .fs-pill i{width:8px;height:8px;border-radius:50%;background:#7a52d6;animation:fs-live 2s ease-out infinite}
+/* 1 Jan 2027 (Elena, approved 23 Dec): LIVE badge keeps its word, the pulsing violet dot is hidden. Old rule: .fs-sheet .fs-pill i{width:8px;height:8px;border-radius:50%;background:#7a52d6;animation:fs-live 2s ease-out infinite} */
+.fs-sheet .fs-pill i{display:none}
 @keyframes fs-live{0%{box-shadow:0 0 0 0 rgba(122,82,214,.55)}100%{box-shadow:0 0 0 9px rgba(122,82,214,0)}}
 .fs-sheet .fs-h{font-size:24px;line-height:1.22;font-weight:600;letter-spacing:-.015em;margin:18px 0 6px;color:#141414}
 .fs-sheet .fs-h.fs-big{font-size:28px;margin:20px 0 14px}

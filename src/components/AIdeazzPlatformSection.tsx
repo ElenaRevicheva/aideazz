@@ -10,7 +10,7 @@ const AIdeazzPlatformSection = () => {
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
   
   return (
-    <section ref={sectionRef} id="platform" className="py-12 md:py-20 relative mood-hope">
+    <section ref={sectionRef} id="platform" className="py-12 md:py-20 relative">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-8 md:mb-16">
@@ -160,7 +160,7 @@ const AIdeazzPlatformSection = () => {
           className="relative mt-10 md:mt-20"
         >
           {/* Animated gradient background */}
-          <div className="absolute inset-0 bg-gradient-to-r from-purple-900/30 via-pink-900/30 to-blue-900/30 rounded-3xl blur-3xl animate-glow-pulse"></div>
+          {/* 1 Jan 2027 (Elena): purple glow hidden, not deleted */}{false && <div className="absolute inset-0 bg-gradient-to-r from-purple-900/30 via-pink-900/30 to-blue-900/30 rounded-3xl blur-3xl animate-glow-pulse"></div>}
           
           <div className="relative glass-card p-12 max-w-5xl mx-auto border-2 border-[#f3ead3]/15 animate-emotional-reveal">
             {/* Emotional heart icon with pulse */}

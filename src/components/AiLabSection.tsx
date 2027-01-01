@@ -94,6 +94,12 @@ const SERVICES = [
 
 const PROJECT_HREF = "/portfolio#portfolio-inquiry-form";
 
+// 1 Jan 2027 (Elena): split an approved text into its first sentence (shown) and the rest (behind + more)
+const firstSentence = (txt: string): [string, string] => {
+  const m = txt.match(/^(.+?[.?!])\s+([\s\S]+)$/);
+  return m ? [m[1], m[2]] : [txt, ""];
+};
+
 const AiLabSection = () => {
   const { t } = useTranslation();
 
@@ -164,9 +170,11 @@ const AiLabSection = () => {
                   {t(s.titleKey)}
                 </h3>
                 {/* 1 Jan 2027 (Elena): like the portfolio: title visible, the text one "+ more" away */}
-                <details open className="group/more">{/* 1 Jan 2027 (Elena): service cards open by default so a business owner sees the offer without tapping */}
+                {/* 1 Jan 2027 (Elena): first sentence of the approved text always visible, the rest one "+ more" away (was: details open) */}
+                <p className="text-sm text-[#d8d1bc] leading-relaxed mb-1">{firstSentence(t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey))[0]}</p>
+                <details className="group/more">
                   <summary className="list-none cursor-pointer inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-[#bdb6a2] hover:text-[#e9d9a6] py-1 [&::-webkit-details-marker]:hidden"><span className="group-open/more:hidden">+</span><span className="hidden group-open/more:inline">−</span> {t("portfolioFilm.more")}</summary>
-                  <p className="mt-1.5 text-sm text-[#c9c2ad] leading-relaxed">{t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey)}</p>
+                  {firstSentence(t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey))[1] && <p className="mt-1.5 text-sm text-[#c9c2ad] leading-relaxed">{firstSentence(t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey))[1]}</p>}
                   <div className="mt-3">{/* 1 Jan 2027 (Elena): links inside + more, like the portfolio */}
                     {"link" in s && s.link && (
                       <a
