@@ -541,7 +541,7 @@
     "footerTaglineOld31DecC": "AIdeazz.xyz • IA Emocional • Centrado en el Humano",
     "footerDescriptionOld1Jan": "AIdeazz es un laboratorio de IA dirigido por su fundadora, Elena Revicheva, que crea asistentes personales de IA y sistemas de IA para negocios.",
     "proofTitle": "Pruebas públicas, todas en vivo",
-    "proofOutlook": "Perfil profesional (PDF)",
+    "proofOutlook": "Perfil profesional",
     "proofGrowth": "AI Growth Operator",
     "proofPortfolio": "Portafolio",
     "proofFleet": "Cómo se opera la flota",
@@ -549,7 +549,8 @@
     "proofApi": "API de auditoría de visibilidad IA",
     "proofAtlas": "Atlas",
     "proofWiki": "AI Ops Wiki",
-    "proofGrowthOld1Jan": "AI Growth Operator (PDF)"
+    "proofGrowthOld1Jan": "AI Growth Operator (PDF)",
+    "proofOutlookOld1Jan": "Perfil profesional (PDF)"
   },
   "servicePay": {
     "title": "Análisis técnico web",
@@ -639,14 +640,16 @@
     "countryValue": "REPÚBLICA DE PANAMÁ",
     "policiesCta": "Políticas del Servicio",
     "policiesBlurb": "Privacidad, entrega y garantías.",
-    "copyright": "© 2026 AIdeazz. Todos los derechos reservados.",
-    "lab29": "© 2026 AIdeazz AI Lab",
+    "copyright": "© 2027 AIdeazz. Todos los derechos reservados.",
+    "lab29": "© 2027 AIdeazz AI Lab",
     "rights29": "Panamá · Todos los derechos reservados",
     "aipaEra": "Era AIPA acuñada.",
     "ledgerPrompt": "¿Tienes algún AIdeazz? Súbelo al ledger.",
     "flipPrompt": "Clic en cualquier lugar para voltear la tarjeta",
     "companyInfo2Old31DecC": "Especializado en IA educativa y soluciones de Agentes IA emocionalmente inteligentes",
-    "legalLine": "Panamá · Todos los derechos reservados"
+    "legalLine": "Panamá · Todos los derechos reservados",
+    "lab29Old1Jan": "© 2026 AIdeazz AI Lab",
+    "copyrightOld1Jan": "© 2026 AIdeazz. Todos los derechos reservados."
   },
   "header": {
     "name": "Elena Revicheva",
@@ -733,7 +736,7 @@
     "ctaHint": "Empezar un proyecto",
     "growthTitle": "AI Growth Operator",
     "growthDesc": "Un ciclo operativo de IA que te hace visible, responde cada consulta y da seguimiento a tus prospectos. Tu próximo cliente puede encontrarte a través de ChatGPT, Google o un competidor. Conecto todo el recorrido en un solo ciclo operativo, construido sobre las herramientas que tu negocio ya usa: mejoro cómo los asistentes de IA te encuentran y te citan, investigo a los prospectos adecuados, respondo las consultas de WhatsApp y del sitio web en inglés o español, doy seguimiento a tiempo y mantengo tu CRM al día. Tú mantienes el control: cada mensaje importante sale con tu aprobación. El operador de IA se encarga del trabajo diario. Empezamos con un diagnóstico breve para identificar dónde la automatización puede tener el mayor impacto comercial.",
-    "growthLink": "Cómo funciona (PDF) →",
+    "growthLink": "Cómo funciona →",
     "growthHref": "/AIdeazz_AI_Growth_Operator_2026_ES.pdf",
     "auditLink": "Auditoría gratuita de tu sitio →",
     "homeNeutral": {
@@ -742,7 +745,8 @@
       "researchDesc": "¿Necesitas entender un mercado, un socio o un riesgo antes de comprometer dinero? La pregunta se investiga con varios motores de IA y fuentes en vivo, cada cifra se verifica contra su fuente original y recibes un informe y una presentación con los que tu junta puede decidir.",
       "item5Desc": "¿Ya tienes IA que da respuestas incorrectas, se rompe cuando un proveedor retira un modelo o cuesta demasiado mantener? Se prueba con tus casos reales y se configura un enrutamiento por tarea entre Claude, OpenAI, Gemini, Perplexity, Grok y Groq. Las tareas rutinarias corren en una cascada ordenada por costo y calidad, que cambia de proveedor automáticamente cuando uno falla. La investigación profunda usa varios modelos en paralelo y compara sus respuestas antes de que las veas. Cuando un proveedor retira un modelo, un solo cambio de configuración sustituye una reescritura. Te quedas con las pruebas, así las caídas de calidad se detectan antes de que lo noten tus clientes.",
       "growthDesc": "Un ciclo operativo de IA que te hace visible, responde cada consulta y da seguimiento a tus prospectos. Tu próximo cliente puede encontrarte a través de ChatGPT, Google o un competidor. Todo el recorrido se conecta en un solo ciclo operativo, construido sobre las herramientas que tu negocio ya usa: mejor visibilidad en los asistentes de IA, investigación de los prospectos adecuados, respuestas a las consultas de WhatsApp y del sitio web en inglés o español, seguimiento a tiempo y un CRM al día. Tú mantienes el control: cada mensaje importante sale con tu aprobación. El operador de IA se encarga del trabajo diario. Todo empieza con un diagnóstico breve para identificar dónde la automatización puede tener el mayor impacto comercial."
-    }
+    },
+    "growthLinkOld1Jan": "Cómo funciona (PDF) →"
   },
   "section1": {
     "title": "Productos IA en Vivo — Listos para Monetización",

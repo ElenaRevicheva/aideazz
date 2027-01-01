@@ -2,6 +2,7 @@ import { Eye, Sparkles, Users, Zap, MapPin, Briefcase, Video, Award, Code, Compa
 import Fold from "@/components/Fold";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
+import RunningNumber from "@/components/RunningNumber";
 
 const VisionSection = () => {
   const { t } = useTranslation();
@@ -108,9 +109,11 @@ const VisionSection = () => {
         </div>
         )}
 
+        {/* 1 Jan 2027 (Elena): the two future-direction cards side by side on laptop, stacked on phone */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mt-10 max-w-6xl mx-auto items-start">
         {/* 30 Dec 2026 (Elena approved): personal AI that belongs to the person (replaces the hidden NFT/marketplace wording) */}
-        <div className="text-center mt-10">
-          <div className="glass-card inline-block p-8 max-w-3xl text-left">
+        <div>
+          <div className="glass-card h-full p-8 text-left">
             <h3 className="text-2xl font-semibold text-white mb-4 font-poppins text-center">
               {t("vision.ownedAiTitle")}
             </h3>
@@ -128,8 +131,8 @@ const VisionSection = () => {
         </div>
 
         {/* 31 Dec 2026 (Elena approved): future direction, not a live feature */}
-        <div className="text-center mt-10">
-          <div className="glass-card inline-block p-8 max-w-3xl text-left">
+        <div>
+          <div className="glass-card h-full p-8 text-left">
             <h3 className="text-2xl font-semibold text-white mb-4 font-poppins text-center">
               {t("vision.communitiesTitle")}
             </h3>
@@ -138,6 +141,8 @@ const VisionSection = () => {
             </Fold>
           </div>
         </div>
+        </div>
+
         {/* Founder Section - Enhanced with Visual Timeline */}
         <motion.div
           id="team"
@@ -301,7 +306,7 @@ const VisionSection = () => {
                 [t("vision.founderStat4"), t("vision.founderStat4Label")],
               ].map(([stat, label]) => (
                 <div key={stat} className="px-3 text-center md:border-l md:first:border-l-0 border-[#f3ead3]/10">
-                  <div className="text-[30px] leading-none font-normal text-[#f6efdc] mb-2" style={{ fontFamily: "Newsreader, Georgia, serif" }}>{stat}</div>
+                  <RunningNumber value={stat} className="text-[30px] leading-none font-normal text-[#f6efdc] mb-2" style={{ fontFamily: "Newsreader, Georgia, serif" }} />
                   <div className="text-[13px] text-[#d3ccb8]/70 leading-snug">{label}</div>
                 </div>
               ))}

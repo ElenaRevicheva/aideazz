@@ -541,7 +541,7 @@
     "footerTaglineOld31DecC": "AIdeazz.xyz • Emotional AI • Human-Centered",
     "footerDescriptionOld1Jan": "AIdeazz is an AI lab led by its founder, Elena Revicheva, building personal AI assistants and AI systems for businesses.",
     "proofTitle": "Public proof, all live",
-    "proofOutlook": "Professional Outlook (PDF)",
+    "proofOutlook": "Professional Outlook",
     "proofGrowth": "AI Growth Operator",
     "proofPortfolio": "Portfolio",
     "proofFleet": "How the fleet is operated",
@@ -549,7 +549,8 @@
     "proofApi": "AI visibility audit API",
     "proofAtlas": "Atlas",
     "proofWiki": "AI Ops Wiki",
-    "proofGrowthOld1Jan": "AI Growth Operator (PDF)"
+    "proofGrowthOld1Jan": "AI Growth Operator (PDF)",
+    "proofOutlookOld1Jan": "Professional Outlook (PDF)"
   },
   "servicePay": {
     "title": "Technical web analysis",
@@ -639,14 +640,16 @@
     "countryValue": "REPÚBLICA DE PANAMÁ",
     "policiesCta": "Service Policies",
     "policiesBlurb": "Privacy, delivery, and guarantees.",
-    "copyright": "© 2026 AIdeazz. All rights reserved.",
-    "lab29": "© 2026 AIdeazz AI Lab",
+    "copyright": "© 2027 AIdeazz. All rights reserved.",
+    "lab29": "© 2027 AIdeazz AI Lab",
     "rights29": "Panama · All rights reserved",
     "aipaEra": "AIPA Era minted.",
     "ledgerPrompt": "Have any AIdeazz? Get on the ledger.",
     "flipPrompt": "Click anywhere to flip card",
     "companyInfo2Old31DecC": "Specializing in educational AI and emotionally intelligent AI Agents and solutions",
-    "legalLine": "Panama · All rights reserved"
+    "legalLine": "Panama · All rights reserved",
+    "lab29Old1Jan": "© 2026 AIdeazz AI Lab",
+    "copyrightOld1Jan": "© 2026 AIdeazz. All rights reserved."
   },
   "header": {
     "name": "Elena Revicheva",
@@ -733,7 +736,7 @@
     "ctaHint": "Start a project",
     "growthTitle": "AI Growth Operator",
     "growthDesc": "One AI operating loop that gets you found, answers every inquiry and follows up with prospects. Your next customer may find you through ChatGPT, Google or a competitor. I connect the whole journey into one operating loop, built around the tools your business already uses: improve how AI assistants find and cite you, research the right prospects, respond to WhatsApp and website inquiries in English or Spanish, follow up on time and keep your CRM up to date. You stay in control: every important message goes out with your approval. The AI operator handles the daily work. We start with a short diagnostic to identify where automation can make the biggest commercial difference.",
-    "growthLink": "See how it works (PDF) →",
+    "growthLink": "See how it works →",
     "growthHref": "/AIdeazz_AI_Growth_Operator_2026.pdf",
     "auditLink": "Free audit of your site →",
     "homeNeutral": {
@@ -742,7 +745,8 @@
       "researchDesc": "Need to understand a market, a partner or a risk before you commit money? The question is researched across several AI engines and live sources, every number is checked against its original source, and you receive a report and a presentation your board can act on.",
       "item5Desc": "Already have AI that gives wrong answers, breaks when a provider retires a model, or costs too much to run? It is tested against your real cases, then given task-specific routing across Claude, OpenAI, Gemini, Perplexity, Grok and Groq. Routine tasks run on a waterfall ranked by cost and quality, which switches providers automatically when one fails. Deep research runs several models in parallel and compares their answers before you see them. When a provider retires a model, one configuration change replaces a rewrite. You keep the tests, so quality drops are caught before your customers notice.",
       "growthDesc": "One AI operating loop that gets you found, answers every inquiry and follows up with prospects. Your next customer may find you through ChatGPT, Google or a competitor. The whole journey is connected into one operating loop, built around the tools your business already uses: better visibility in AI assistants, research on the right prospects, replies to WhatsApp and website inquiries in English or Spanish, follow-ups on time and an up-to-date CRM. You stay in control: every important message goes out with your approval. The AI operator handles the daily work. It starts with a short diagnostic to identify where automation can make the biggest commercial difference."
-    }
+    },
+    "growthLinkOld1Jan": "See how it works (PDF) →"
   },
   "section1": {
     "title": "Live AI Products — Monetization Ready",

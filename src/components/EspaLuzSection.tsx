@@ -3,6 +3,10 @@ import Fold from "@/components/Fold";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
+import RunningNumber from "@/components/RunningNumber";
+
+// 1 Jan 2027 (Elena): running numbers now come from the shared RunningNumber component
+const FactNumber = ({ value }: { value: string }) => <RunningNumber value={value} className="text-[26px] md:text-[34px] leading-none text-[#e9d9a6]" style={{ fontFamily: "Newsreader, Georgia, serif" }} />;
 
 const EspaLuzSection = () => {
   const { t } = useTranslation();
@@ -82,13 +86,13 @@ const EspaLuzSection = () => {
               {t("espaluz.badge")}
             </div>
             <h2 className="text-[46px] md:text-[72px] leading-[1.02] font-normal text-[#f6efdc] mt-4 mb-5" style={{ fontFamily: "Newsreader, Georgia, serif" }}>
-              {t("espaluz.title")} <span className="italic pr-[0.14em] bg-gradient-to-r from-[#e9c46a] via-[#c084fc] to-[#a78bfa] bg-clip-text text-transparent">{t("espaluz.titleHighlight")}</span>
+              {t("espaluz.title")} <span className="italic pr-[0.14em] bg-clip-text text-transparent animate-name-flow" /* 1 Jan 2027 (Elena): colours run through the name, like the app */>{t("espaluz.titleHighlight")}</span>
             </h2>
             <p className="text-[17px] md:text-[20px] text-[#d3ccb8] leading-relaxed max-w-[560px]">{t("espaluz.subtitle")}</p>
             <div className="grid grid-cols-3 mt-8 md:mt-10 border-y border-[#f3ead3]/12">
               {[1, 2, 3].map((n) => (
                 <div key={n} className={"py-5 pr-2 md:pr-4 " + (n > 1 ? "pl-3 md:pl-5 border-l border-[#f3ead3]/12" : "")}>
-                  <div className="text-[26px] md:text-[34px] leading-none text-[#f6efdc]" style={{ fontFamily: "Newsreader, Georgia, serif" }}>{t(`espaluz.fact${n}N`)}</div>
+                  <FactNumber value={t(`espaluz.fact${n}N`)} />
                   <div className="mt-2 text-[12.5px] md:text-[14px] leading-snug text-[#cfc7b2]">{t(`espaluz.fact${n}L`)}</div>
                 </div>
               ))}

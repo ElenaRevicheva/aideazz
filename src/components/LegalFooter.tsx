@@ -26,7 +26,7 @@ const LegalFooter = () => {
               </p>
               {/* 1 Jan 2027 (Elena): Pitch Deck + Podcast moved here from the market section */}
               <div className="flex flex-wrap gap-x-6 gap-y-3 mt-5 text-[15px]">
-                <a href="https://aideazz.xyz/pitch.html" target="_blank" rel="noopener noreferrer" className="text-[#e9d9a6] underline decoration-[#e9d9a6]/40 underline-offset-4 hover:decoration-[#e9d9a6] relative z-40">{t("investor.pitchDeckButton")} →</a>
+                <a href="https://aideazz.xyz/pitch.html" target="_blank" rel="noopener noreferrer" className="text-[#e9d9a6] underline decoration-[#e9d9a6]/40 underline-offset-4 hover:decoration-[#e9d9a6] relative z-40">{t("section3.deckButton")} →</a>
                 <a href="https://podcast.aideazz.xyz" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#e9d9a6] underline decoration-[#e9d9a6]/40 underline-offset-4 hover:decoration-[#e9d9a6] relative z-40"><Headphones className="w-4 h-4" strokeWidth={1.5} />Podcast →</a>
                 <a href="https://www.youtube.com/@AIdeazz" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#e9d9a6] underline decoration-[#e9d9a6]/40 underline-offset-4 hover:decoration-[#e9d9a6] relative z-40"><Youtube className="w-4 h-4" strokeWidth={1.5} />YouTube →</a>
               </div>
@@ -79,10 +79,16 @@ const LegalFooter = () => {
               <p><strong>{t("footer.province")}</strong> {t("footer.provinceValue")}</p>
               <p><strong>{t("footer.country")}</strong> {t("footer.countryValue")}</p>
             </div>
+            {/* 1 Jan 2027 (Elena): Service Policies moved here, same link style as Podcast / YouTube */}
+            <div className="pt-2">
+              <a href="/policies.html" className="text-[15px] text-[#e9d9a6] underline decoration-[#e9d9a6]/40 underline-offset-4 hover:decoration-[#e9d9a6] relative z-40">{t("footer.policiesCta")} →</a>
+              <p className="mt-2 text-gray-500 text-xs">{t("footer.policiesBlurb")}</p>
+            </div>
           </div>
         </div>
 
-        {/* Policies — single URL for payment partners & users */}
+        {/* Policies — single URL for payment partners & users. 1 Jan 2027 (Elena): moved into Contact Information; old row hidden, not deleted */}
+        {false && (
         <div className="mt-8 pt-6 border-t border-white/10">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-center gap-3">
             <a
@@ -96,6 +102,7 @@ const LegalFooter = () => {
             </span>
           </div>
         </div>
+        )}
 
         {/* Footer message: moved here, directly above the copyright, 1 Jan 2027 (Elena) */}
         <div className="text-center mt-8">
@@ -115,11 +122,11 @@ const LegalFooter = () => {
 
         {/* Bottom Section with existing content */}
         <div className="mt-2 pt-2">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="flex flex-col items-center gap-4">
             {/* 1 Jan 2027 (Elena): closing line in the SOP-page style; old copyright text kept in footer.copyright */}
-            <div className="text-center md:text-left">
-              <div className="text-[40px] md:text-[56px] leading-none text-[#f6efdc]" style={{ fontFamily: "Newsreader, Georgia, serif" }}>© {new Date().getFullYear()} AIdeazz AI Lab</div>
-              <div className="mt-3 font-mono text-[11px] tracking-[0.16em] uppercase text-gray-400">{t("footer.legalLine")}</div>
+            <div className="text-center">
+              <div className="text-[22px] md:text-[26px] leading-none tracking-[0.01em] text-[#f6efdc]/90" style={{ fontFamily: "Newsreader, Georgia, serif" }}>© {new Date().getFullYear()} AIdeazz AI Lab</div>
+              <div className="mt-2 font-mono text-[10px] tracking-[0.18em] uppercase text-gray-400">{t("footer.legalLine")}</div>
             </div>
             {/* "AIPA Era minted… Get on the ledger": 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
             {false && (
