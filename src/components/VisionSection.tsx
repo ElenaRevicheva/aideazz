@@ -155,9 +155,9 @@ const VisionSection = () => {
             
             {/* 1 Jan 2027 (Elena): compact flow replaces the long timeline + phase cards (both hidden below, kept in code) */}
             <div className="relative mb-10">
-              <div aria-hidden className="hidden md:block absolute top-[5px] left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-[#e9d9a6]/60 via-[#cbbede]/40 to-[#e9d9a6]/60" />
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-7 md:gap-5">
-                {[1, 2, 3, 4].map((n, idx) => (
+              <div aria-hidden className="hidden md:block absolute top-[5px] left-[16.6%] right-[16.6%] h-px bg-gradient-to-r from-[#e9d9a6]/60 via-[#cbbede]/40 to-[#e9d9a6]/60" />
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-5">
+                {[1, 2, 3].map((n, idx) => ( /* 1 Jan 2027 (Elena): step 4 "Watch my story" hidden, kept in code */
                   <motion.div key={n} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: idx * 0.15 }}
                     className="relative pl-7 md:pl-0 md:pt-8 md:text-center border-l border-[#e9d9a6]/25 md:border-0">
                     <span className="absolute -left-[6px] md:left-1/2 md:-translate-x-1/2 top-1 md:top-0 w-[11px] h-[11px] rounded-full border border-[#e9d9a6] bg-[#0d1526]"><span className="absolute inset-0 rounded-full bg-[#e9d9a6]/40 animate-ping [animation-duration:3s]" /></span>

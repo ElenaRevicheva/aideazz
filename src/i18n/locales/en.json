@@ -182,7 +182,15 @@
     "emotionallyAwareOld31DecC": "Emotionally Aware",
     "functionality3Old31DecC": "Generates bilingual replies with rich, emotionally aware context",
     "functionality8Old31DecC": "Adapts tone based on detected emotions and the user's personal profile",
-    "functionality7Old1Jan": "Remembers past conversations and surfaces relevant context in every reply — 2-layer persistent memory: recent history + long-term semantic recall via pgvector RAG (live April 2026)"
+    "functionality7Old1Jan": "Remembers past conversations and surfaces relevant context in every reply — 2-layer persistent memory: recent history + long-term semantic recall via pgvector RAG (live April 2026)",
+    "capLive": "Live",
+    "capChannels": "web · WhatsApp · Telegram",
+    "fact1N": "6",
+    "fact1L": "paths, from Learn Spanish to Pro English",
+    "fact2N": "3",
+    "fact2L": "channels with one family memory: web, WhatsApp, Telegram",
+    "fact3N": "5–8",
+    "fact3L": "ages in the Kids' Classroom"
   },
   "vibeCoding": {
     "badge": "Engineering Approach",

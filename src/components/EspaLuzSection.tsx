@@ -61,6 +61,44 @@ const EspaLuzSection = () => {
       <div aria-hidden className="absolute inset-0 bg-[url('/media/espaluz-sky.jpg')] bg-cover bg-center opacity-[0.10] [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0d1526]/50 to-transparent" />
       <div className="container mx-auto px-6 relative">
+        {/* 1 Jan 2027 (Elena): EspaLuz header redesign — portrait card with the app's own hero video, quiet serif eyebrow (no dot), facts row; old header kept below, hidden */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-9 lg:gap-16 items-center max-w-6xl mx-auto mb-10 md:mb-16"
+        >
+          <div className="relative w-full max-w-[300px] lg:max-w-[420px] justify-self-center lg:justify-self-end aspect-[3/4] rounded-[28px] overflow-hidden border border-[#f3ead3]/20 shadow-[0_0_0_10px_rgba(203,190,222,0.05),0_30px_80px_-20px_rgba(167,139,250,0.35)]">
+            <video src="/media/espaluz-hero-web.mp4" poster="/media/espaluz-hero-web-poster.jpg" autoPlay muted loop playsInline aria-label={t("espaluz.altText")} className="w-full h-full object-cover block" />
+            <div className="absolute left-3.5 right-3.5 bottom-3.5 px-3.5 py-2.5 rounded-[14px] bg-[#0b1222]/55 backdrop-blur-md border border-[#f3ead3]/15 text-[13px] tracking-[0.02em] text-[#e9e1cc] flex justify-between gap-3">
+              <span><span className="font-medium text-[#e9d9a6]">{t("espaluz.capLive")}</span> · app.espaluz.lat</span>
+              <span className="hidden sm:inline">{t("espaluz.capChannels")}</span>
+            </div>
+          </div>
+          <div className="text-left">
+            <div className="flex items-center gap-3.5 text-[18px] md:text-[20px] italic text-[#e9d9a6]" style={{ fontFamily: "Newsreader, Georgia, serif" }}>
+              <span aria-hidden className="w-11 h-px bg-gradient-to-r from-transparent to-[#e9d9a6]" />
+              {t("espaluz.badge")}
+            </div>
+            <h2 className="text-[46px] md:text-[72px] leading-[1.02] font-normal text-[#f6efdc] mt-4 mb-5" style={{ fontFamily: "Newsreader, Georgia, serif" }}>
+              {t("espaluz.title")} <span className="italic pr-[0.14em] bg-gradient-to-r from-[#e9c46a] via-[#c084fc] to-[#a78bfa] bg-clip-text text-transparent">{t("espaluz.titleHighlight")}</span>
+            </h2>
+            <p className="text-[17px] md:text-[20px] text-[#d3ccb8] leading-relaxed max-w-[560px]">{t("espaluz.subtitle")}</p>
+            <div className="grid grid-cols-3 mt-8 md:mt-10 border-y border-[#f3ead3]/12">
+              {[1, 2, 3].map((n) => (
+                <div key={n} className={"py-5 pr-2 md:pr-4 " + (n > 1 ? "pl-3 md:pl-5 border-l border-[#f3ead3]/12" : "")}>
+                  <div className="text-[26px] md:text-[34px] leading-none text-[#f6efdc]" style={{ fontFamily: "Newsreader, Georgia, serif" }}>{t(`espaluz.fact${n}N`)}</div>
+                  <div className="mt-2 text-[12.5px] md:text-[14px] leading-snug text-[#cfc7b2]">{t(`espaluz.fact${n}L`)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Old header (badge + small circle photo): hidden 1 Jan 2027 (Elena), kept in the code */}
+        {false && (
+        <>
         {/* Section Header */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -69,9 +107,9 @@ const EspaLuzSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center max-w-4xl mx-auto mb-8 md:mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-[#cbbede]/20 mb-6">
-            <Sparkles className="w-4 h-4 text-[#c9a227]" />
-            <span className="text-sm font-medium text-[#cbbede]">{t("espaluz.badge")}</span>
+          <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/[0.04] border border-[#e9d9a6]/25 mb-8">{/* 1 Jan 2027 (Elena): star removed, label larger */}
+            <span className="relative flex w-2.5 h-2.5"><span className="absolute inline-flex w-full h-full rounded-full bg-emerald-400/60 animate-ping" /><span className="relative inline-flex w-2.5 h-2.5 rounded-full bg-emerald-400" /></span>
+            <span className="text-[13px] md:text-[15px] font-medium uppercase tracking-[0.18em] text-[#e9d9a6]">{t("espaluz.badge")}</span>
           </div>
           
           {/* EspaLuz Photo and Title */}
@@ -88,14 +126,14 @@ const EspaLuzSection = () => {
                 transition={{ duration: 0.3 }}
                 src="/espaluz-avatar-2026-d-hq.jpg" /* 1 Jan 2027 (Elena): picture D at full native size; hq frame kept at /espaluz-avatar-2026-hq.jpg */ /* 1 Jan 2027 (Elena): sharp frame from the app hero video; 31 Dec picture kept at /espaluz-avatar-2026.jpg. 31 Dec 2026 (Elena): current EspaLuz; old image kept at /lovable-uploads/a9ca2d17-65b0-43f6-8da1-665c7f725d79.png */
                 alt={t("espaluz.altText")}
-                className="w-32 h-32 rounded-full object-cover shadow-xl shadow-black/30 border-4 border-[#f3ead3]/80 animate-heartbeat"
+                className="w-44 h-44 md:w-56 md:h-56 rounded-full object-cover object-top border-2 border-[#e9d9a6]/70 ring-8 ring-[#cbbede]/10 shadow-[0_0_60px_rgba(203,190,222,0.28)] animate-heartbeat" /* 1 Jan 2027 (Elena): bigger, thin ring */
               />
               <motion.div 
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: 0.5 }}
-                className="absolute bottom-1 right-1 w-5 h-5 bg-emerald-500 rounded-full border-[3px] border-[#0d1526]"
+                className="absolute bottom-3 right-3 md:bottom-4 md:right-4 w-6 h-6 bg-emerald-500 rounded-full border-[3px] border-[#0d1526]"
               >
               </motion.div>
             </motion.div>
@@ -120,6 +158,8 @@ const EspaLuzSection = () => {
             {t("espaluz.subtitle")}
           </motion.p>
         </motion.div>
+        </>
+        )}
 
         {/* Main Content */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
@@ -219,7 +259,7 @@ const EspaLuzSection = () => {
               </Fold>
               <Button 
                 onClick={openTelegramChat}
-                className="w-full bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-semibold py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"
+                className="w-full bg-transparent hover:bg-[#cbbede]/10 border border-[#cbbede]/45 hover:border-[#cbbede]/80 text-[#f3ead3] font-medium py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"
                 style={{ pointerEvents: 'auto' }}
               >
                 {t("espaluz.openTelegram")}
@@ -252,39 +292,9 @@ const EspaLuzSection = () => {
               </Fold>
               <Button 
                 onClick={openLiveWhatsApp}
-                className="w-full bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-semibold py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"
+                className="w-full bg-transparent hover:bg-[#cbbede]/10 border border-[#cbbede]/45 hover:border-[#cbbede]/80 text-[#f3ead3] font-medium py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"
               >
                 {t("espaluz.startChatting")}
-                <ExternalLink className="ml-2 w-5 h-5" />
-              </Button>
-            </div>
-
-            {/* EspaLuz Web App Card */}
-            <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8 relative overflow-hidden">
-              {/* Beta Badge */}
-              <div className="absolute top-4 right-4 bg-emerald-400/10 text-emerald-300 border border-emerald-400/25 text-xs font-semibold px-3 py-1 rounded-full">
-                {t("espaluz.webAppBadge")}
-              </div>
-              
-              <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 bg-[#a78bfa]/12 rounded-full">
-                  <Monitor className="w-8 h-8 text-[#c4b5fd]" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-semibold text-[#f6efdc] font-poppins">{t("espaluz.webAppTitle")}</h3>
-                  <p className="text-[#c4b5fd] font-medium">{t("espaluz.webAppSubtitle")}</p>
-                </div>
-              </div>
-              <Fold height="6.5rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
-              <p className="text-[#d3ccb8] mb-6 leading-relaxed">
-                {t("espaluz.webAppDescription")}
-              </p>
-              </Fold>
-              <Button 
-                onClick={openWebApp}
-                className="w-full bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-semibold py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"
-              >
-                {t("espaluz.tryWebApp")}
                 <ExternalLink className="ml-2 w-5 h-5" />
               </Button>
             </div>
@@ -309,6 +319,35 @@ const EspaLuzSection = () => {
             </div>
             )}
           </div>
+            {/* EspaLuz Web App Card — full width under both columns 1 Jan 2027 (Elena): no empty space on either side */}
+            <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8 relative overflow-hidden lg:col-span-2">
+              {/* Beta Badge */}
+              <div className="absolute top-4 right-4 bg-emerald-400/10 text-emerald-300 border border-emerald-400/25 text-xs font-semibold px-3 py-1 rounded-full">
+                {t("espaluz.webAppBadge")}
+              </div>
+              
+              <div className="flex items-center gap-4 mb-6">
+                <div className="p-3 bg-[#a78bfa]/12 rounded-full">
+                  <Monitor className="w-8 h-8 text-[#c4b5fd]" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-semibold text-[#f6efdc] font-poppins">{t("espaluz.webAppTitle")}</h3>
+                  <p className="text-[#c4b5fd] font-medium">{t("espaluz.webAppSubtitle")}</p>
+                </div>
+              </div>
+              <Fold height="6.5rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
+              <p className="text-[#d3ccb8] mb-6 leading-relaxed">
+                {t("espaluz.webAppDescription")}
+              </p>
+              </Fold>
+              <Button 
+                onClick={openWebApp}
+                className="w-full bg-transparent hover:bg-[#cbbede]/10 border border-[#cbbede]/45 hover:border-[#cbbede]/80 text-[#f3ead3] font-medium py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"
+              >
+                {t("espaluz.tryWebApp")}
+                <ExternalLink className="ml-2 w-5 h-5" />
+              </Button>
+            </div>
         </div>
       </div>
     </section>

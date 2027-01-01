@@ -182,7 +182,15 @@
     "emotionallyAwareOld31DecC": "Consciente Emocionalmente",
     "functionality3Old31DecC": "Genera respuestas bilingües con contexto rico y consciente emocionalmente",
     "functionality8Old31DecC": "Adapta el tono basándose en las emociones detectadas y el perfil personal del usuario",
-    "functionality7Old1Jan": "Recuerda conversaciones pasadas y muestra contexto relevante en cada respuesta — memoria persistente de 2 capas: historial reciente + recuperación semántica a largo plazo vía pgvector RAG (en vivo desde abril 2026)"
+    "functionality7Old1Jan": "Recuerda conversaciones pasadas y muestra contexto relevante en cada respuesta — memoria persistente de 2 capas: historial reciente + recuperación semántica a largo plazo vía pgvector RAG (en vivo desde abril 2026)",
+    "capLive": "En vivo",
+    "capChannels": "web · WhatsApp · Telegram",
+    "fact1N": "6",
+    "fact1L": "caminos, de Aprender español a Inglés profesional",
+    "fact2N": "3",
+    "fact2L": "canales con una sola memoria familiar: web, WhatsApp, Telegram",
+    "fact3N": "5–8",
+    "fact3L": "años en el Aula infantil"
   },
   "vibeCoding": {
     "badge": "Metodología de Ingeniería",
