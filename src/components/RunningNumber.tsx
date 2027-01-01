@@ -11,7 +11,8 @@ const RunningNumber = ({ value, className, style }: { value: string; className?:
   const b = useCountUp(Number(nums[1] || 0), 1600, inView);
   let i = 0;
   const shown = value.replace(/\d+/g, () => String(i++ === 0 ? a : b));
-  return <div ref={ref} className={(className || "") + " tabular-nums"} style={style}>{shown}</div>;
+  // the true number is always in the page (readers, screen readers, search engines that do not scroll); the visible copy counts up
+  return <div ref={ref} className={(className || "") + " tabular-nums"} style={style}><span className="sr-only">{value}</span><span aria-hidden="true">{inView ? shown : value}</span></div>;
 };
 
 export default RunningNumber;
