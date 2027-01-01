@@ -183,7 +183,7 @@ function when(s){
   try{ return new Date(s).toLocaleString('en-GB',{timeZone:'America/Panama',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }catch(e){ return String(s).slice(0,16); }
 }
 function trelloRow(c){
-  var st=c.urgent?['warn','just for today']:c.overdue?['warn','date passed']:['ok','coming'];
+  var st=c.urgent?['warn','just for today']:c.overdue?['warn','earlier today']:['ok','coming'];
   var col=(c.colors||[]).map(function(x){ return COLOUR[x]||x; }).join(', ');
   return '<tr><td class="c">'+E(when(c.due))+'</td><td>'+E(c.name)+'</td>'+
     '<td class="hideS c">'+E(c.board)+' · '+E(c.list)+'</td>'+
@@ -201,15 +201,15 @@ function renderTrello(){
     return;
   }
   sub.style.color='';
-  sub.textContent='From your Trello, read only — checked '+when(TRELLO.checked_at)+' · dates from a month ago to a month ahead, plus Just for Today';
+  sub.textContent='From your Trello, read only — checked '+when(TRELLO.checked_at)+' · dated cards from today to a month ahead, plus Just for Today';
   var cs=TRELLO.cards||[], now=Date.now(), wk=now+7*86400000;
-  var next7=cs.filter(function(c){ return !c.overdue&&c.due&&Date.parse(c.due)<=wk; }).length;
+  var next7=cs.filter(function(c){ return c.due&&Date.parse(c.due)<=wk; }).length;
   document.getElementById('tiles').innerHTML=
     tile('Next 7 days',next7,'dated cards coming',true)+
-    tile('This month',cs.filter(function(c){ return !c.overdue&&c.due; }).length,'dated, next 31 days')+
-    tile('Date passed',cs.filter(function(c){ return c.overdue; }).length,'open, date already gone')+
+    tile('This month',cs.filter(function(c){ return c.due; }).length,'dated, next 31 days')+
+    tile('Today',cs.filter(function(c){ return c.due&&new Date(Date.parse(c.due)-18e6).toISOString().slice(0,10)===new Date(Date.now()-18e6).toISOString().slice(0,10); }).length,'dated for today, Panama time')+
     tile('Just for Today',cs.filter(function(c){ return c.urgent; }).length,'this month\'s urgent column');
-  var order=cs.filter(function(c){ return !c.overdue; }).concat(cs.filter(function(c){ return c.overdue; }));
+  var order=cs.filter(function(c){ return c.urgent; }).concat(cs.filter(function(c){ return !c.urgent; }));
   document.getElementById('rows').innerHTML = order.length
     ? order.map(trelloRow).join('')
     : '<tr><td colspan="6" class="empty">Nothing dated or urgent in your Trello.</td></tr>';
@@ -376,7 +376,7 @@ function render(){
   sub.style.color=LOADERR?'#b42318':'';
   document.getElementById('tabs').innerHTML=
     tab('all','All ('+tot+')')+tab('hiring','Employer ('+h+')')+tab('client','Client ('+cl+')')+
-    tab('espaluz','EspaLuz ('+espN+')')+tab('dated','Dated ('+(TRELLO&&TRELLO.cards?TRELLO.cards.filter(function(c){return !c.overdue;}).length:'?')+')')+tab('team','Team ('+teamUp+' running)');
+    tab('espaluz','EspaLuz ('+espN+')')+tab('dated','Dated ('+(TRELLO&&TRELLO.cards?TRELLO.cards.length:'?')+')')+tab('team','Team ('+teamUp+' running)');
   if(TAB==='espaluz'){ renderEspaluz(); return; }
   if(TAB==='dated'){ renderTrello(); return; }
   if(TAB==='team'){ if(TEAM){ sub.style.color=''; document.getElementById('sub').textContent='Your agents — checked '+TEAM.ageMin+' min ago'+(TEAM.ageMin>30?' ⚠ snapshot late':'')+' · who handed what to whom, last 7 days'; } renderTeam(); return; }
