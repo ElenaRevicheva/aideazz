@@ -39,7 +39,7 @@ const HeroSection = () => {
       {/* 31 Dec 2026 (Elena, design step 1: Granola-style first screen, navy + cream): purple/rose mesh switched off, not deleted — set true to show */}
       {false && <GradientMesh />}
       <div className="container mx-auto px-6 text-left relative z-10">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           {/* 31 Dec 2026 (Elena): badge hidden, not deleted — the headline already says it */}
           {false && <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -65,11 +65,12 @@ const HeroSection = () => {
             </span>
           </motion.h1>
           
+          <div className="md:grid md:grid-cols-[1.35fr_1fr] md:gap-16 md:items-start">
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl md:text-2xl text-gray-300 mb-10 leading-relaxed max-w-3xl"
+            className="text-[17px] md:text-[19px] text-gray-300 mb-10 md:mb-0 leading-relaxed"
           >
             {t("hero.description")}
           </motion.p>
@@ -78,7 +79,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col max-w-xl border-b border-[#f3ead3]/15"
+            className="flex flex-col w-full max-w-xl border-b border-[#f3ead3]/15"
           >
             {/* 31 Dec 2026 (Elena, design step 1: Granola-style first screen, navy + cream): the three buttons became link rows; same actions, same labels. Old buttons kept below, switched off */}
             <button type="button" onClick={scrollToEspaLuz} className="group w-full flex items-center justify-between gap-4 border-t border-[#f3ead3]/15 py-4 text-left transition-colors hover:bg-white/[0.03]">
@@ -131,6 +132,7 @@ const HeroSection = () => {
             </motion.div>
             </>)}
           </motion.div>
+          </div>
         </div>
       </div>
     </section>

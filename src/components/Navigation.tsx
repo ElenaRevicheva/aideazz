@@ -52,7 +52,7 @@ const Navigation = () => {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-[14px] tracking-[0.01em] text-[#c9c2ad] hover:text-[#f6efdc] transition-colors duration-200 font-normal cursor-pointer relative z-[110]"
+                  className="text-[15.5px] tracking-[0.005em] text-[#d3ccb8] hover:text-[#f6efdc] transition-colors duration-200 font-normal cursor-pointer relative z-[110]"
                   style={{ pointerEvents: 'auto' }}
                 >
                   {item.name}
