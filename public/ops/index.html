@@ -442,9 +442,16 @@ function cp(id){
   if(el&&navigator.clipboard){ navigator.clipboard.writeText(el.textContent); }
 }
 function act(id,status){
+  // 1 Jan 2027 (Elena: "make Skip ask why"): on a JOB card Skip asks for one line. It goes to HubSpot as the close
+  // reason and as a note, which is what VibeJobHunter learns from. Cancel = nothing is skipped; empty = skip anyway.
+  var reason='';
+  if(status==='skipped' && (DATA.hiring||[]).some(function(x){return x.id===id;})){
+    reason=window.prompt('Why skip this job? One line (VibeJobHunter learns from it). Leave empty to skip without a reason.','');
+    if(reason===null){ toast('Not skipped'); return; }
+  }
   q('api/act',{method:'POST',
     headers:{'content-type':'application/json'},
-    body:JSON.stringify({id:id,status:status})})
+    body:JSON.stringify({id:id,status:status,reason:reason})})
     .then(function(r){ return r.json(); })
     .then(function(d){ OPEN=null; RECORD=null; load(); toast(d&&d.hubspot&&d.hubspot!=='not touched'?'Saved · '+d.hubspot:'Saved in your CRM'); })
     .catch(function(e){ toast('Not saved — '+e.message); });
