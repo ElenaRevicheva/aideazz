@@ -161,27 +161,29 @@ const AiLabSection = () => {
                   {t(s.titleKey)}
                 </h3>
                 {/* 1 Jan 2027 (Elena): like the portfolio: title visible, the text one "+ more" away */}
-                <details className="group/more mb-3">
+                <details className="group/more">
                   <summary className="list-none cursor-pointer inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-[#bdb6a2] hover:text-[#e9d9a6] py-1 [&::-webkit-details-marker]:hidden"><span className="group-open/more:hidden">+</span><span className="hidden group-open/more:inline">−</span> {t("portfolioFilm.more")}</summary>
                   <p className="mt-1.5 text-sm text-[#c9c2ad] leading-relaxed">{t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey)}</p>
+                  <div className="mt-3">{/* 1 Jan 2027 (Elena): links inside + more, like the portfolio */}
+                    {"link" in s && s.link && (
+                      <a
+                        href={"href" in s.link ? s.link.href : t(s.link.hrefKey)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block mb-2 text-sm text-[#e9d9a6] underline underline-offset-4 decoration-[#e9d9a6]/40 hover:text-[#f6efdc]"
+                      >
+                        {t(s.link.labelKey)}
+                      </a>
+                    )}
+                    <Link
+                      to={PROJECT_HREF}
+                      className="inline-flex items-center gap-1.5 text-sm text-[#f3ead3] hover:text-[#e9d9a6] transition-colors"
+                    >
+                      {t("whatIBuild.ctaHint")}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </details>
-                {"link" in s && s.link && (
-                  <a
-                    href={"href" in s.link ? s.link.href : t(s.link.hrefKey)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block mb-2 text-sm text-[#e9d9a6] underline underline-offset-4 decoration-[#e9d9a6]/40 hover:text-[#f6efdc]"
-                  >
-                    {t(s.link.labelKey)}
-                  </a>
-                )}
-                <Link
-                  to={PROJECT_HREF}
-                  className="inline-flex items-center gap-1.5 text-sm text-[#f3ead3] hover:text-[#e9d9a6] transition-colors"
-                >
-                  {t("whatIBuild.ctaHint")}
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
               </div>
             </motion.div>
           ))}
