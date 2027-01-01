@@ -463,9 +463,9 @@
     "emailButton": "E-mail",
     "callChatButton": "WhatsApp",
     "footerTitle": "Construido para Humanos. Por Agentes con Agentes.",
-    "footerDescription": "AIdeazz es un laboratorio de IA dirigido por su fundadora, Elena Revicheva, que crea asistentes personales de IA y sistemas de IA para negocios.",
+    "footerDescription": "AIdeazz es un laboratorio de IA fundado y dirigido por Elena Revicheva, que crea asistentes personales de IA y sistemas de IA en producción para empresas mediante una colaboración con la IA dirigida por personas.",
     "footerHighlight": "IA que no solo computa, sino que conecta, entiende y ayuda a todos a prosperar a través de las transformaciones de la vida.",
-    "footerTagline": "AIdeazz.xyz • IA personal • Hecho en Panamá",
+    "footerTagline": "AIdeazz.xyz · IA personal · Hecho en Panamá",
     "inquiryTitle": "IA aplicada, agentes y automatización",
     "inquirySubtitle": "Usa este formulario para IA aplicada, creación de agentes de IA, automatización y conectar datos, flujos de trabajo y sistemas. Cuéntame tu contexto y te responderé personalmente. (Las etiquetas de campaña de tu enlace se guardan automáticamente.)",
     "inquirySubtitleOld28": "Usa este formulario para IA aplicada, creación de agentes de IA, automatización y conectar datos, flujos de trabajo y sistemas. Cuéntanos tu contexto — respondemos en persona. (Las etiquetas de campaña de tu enlace se guardan automáticamente.)",
@@ -494,7 +494,8 @@
     "experienceDescriptionOld31DecC": "Prueba nuestra AIPA en vivo y ve la IA emocional en acción",
     "investDescriptionOld31DecC": "Únete a nosotros en la construcción del futuro de la IA emocional",
     "footerDescriptionOld31DecC": "AIdeazz es una plataforma de base liderada por su fundadora con una visión:",
-    "footerTaglineOld31DecC": "AIdeazz.xyz • IA Emocional • Centrado en el Humano"
+    "footerTaglineOld31DecC": "AIdeazz.xyz • IA Emocional • Centrado en el Humano",
+    "footerDescriptionOld1Jan": "AIdeazz es un laboratorio de IA dirigido por su fundadora, Elena Revicheva, que crea asistentes personales de IA y sistemas de IA para negocios."
   },
   "servicePay": {
     "title": "Análisis técnico web",
@@ -590,7 +591,8 @@
     "aipaEra": "Era AIPA acuñada.",
     "ledgerPrompt": "¿Tienes algún AIdeazz? Súbelo al ledger.",
     "flipPrompt": "Clic en cualquier lugar para voltear la tarjeta",
-    "companyInfo2Old31DecC": "Especializado en IA educativa y soluciones de Agentes IA emocionalmente inteligentes"
+    "companyInfo2Old31DecC": "Especializado en IA educativa y soluciones de Agentes IA emocionalmente inteligentes",
+    "legalLine": "Panamá · Todos los derechos reservados"
   },
   "header": {
     "name": "Elena Revicheva",

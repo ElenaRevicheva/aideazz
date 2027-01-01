@@ -74,8 +74,10 @@ const LegalFooter = () => {
         {/* Bottom Section with existing content */}
         <div className="mt-8 pt-6 border-t border-white/10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="text-gray-400 text-sm">
-              {t("footer.copyright")}
+            {/* 1 Jan 2027 (Elena): closing line in the SOP-page style; old copyright text kept in footer.copyright */}
+            <div className="text-center md:text-left">
+              <div className="text-[40px] md:text-[56px] leading-none text-[#f6efdc]" style={{ fontFamily: "Newsreader, Georgia, serif" }}>© {new Date().getFullYear()} AIdeazz AI Lab</div>
+              <div className="mt-3 font-mono text-[11px] tracking-[0.16em] uppercase text-gray-400">{t("footer.legalLine")}</div>
             </div>
             {/* "AIPA Era minted… Get on the ledger": 30 Dec 2026 (Elena): hidden, not deleted — set true to show */}
             {false && (

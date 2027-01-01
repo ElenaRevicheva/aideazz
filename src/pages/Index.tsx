@@ -61,7 +61,8 @@ const Index = () => {
         <VibeCodingSection />
         <InvestorPitchSection />
         <CallToActionSection />
-        <YouTubeSubscriptionSection />
+        {/* 1 Jan 2027 (Elena): Follow AIdeazz for Updates hidden (Mirror never shown); YouTube link now sits in the contacts */}
+        {false && <YouTubeSubscriptionSection />}
       </main>
       <LegalFooter />
     </div>

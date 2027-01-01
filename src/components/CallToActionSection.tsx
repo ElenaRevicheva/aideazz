@@ -1,4 +1,4 @@
-import { Heart, MessageCircle, DollarSign, Users, Mail, ExternalLink } from "lucide-react";
+import { Heart, MessageCircle, DollarSign, Users, Mail, ExternalLink, Headphones, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
@@ -16,7 +16,7 @@ const CallToActionSection = () => {
   };
 
   return (
-    <section id="contact" className="py-24 relative">
+    <section id="contact" className="py-16 relative">
       <div className="container mx-auto px-6">
         {/* Main CTA */}
         <motion.div 
@@ -24,18 +24,18 @@ const CallToActionSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-4xl mx-auto mb-16"
+          className="text-center max-w-4xl mx-auto mb-10"
         >
-          <h2 className="text-4xl md:text-5xl font-bold font-poppins mb-6">
-            <span className="gradient-text">{t("cta.title")}</span>
+          <h2 className="text-[36px] md:text-[48px] font-normal mb-4" style={{ fontFamily: "Newsreader, Georgia, serif" }}>
+            <span className="bg-gradient-to-r from-[#f6efdc] via-[#e9d9a6] to-[#cbbede] bg-clip-text text-transparent">{t("cta.title")}</span>
           </h2>
-          <p className="text-xl text-gray-300 leading-relaxed mb-8">
+          <p className="text-[17px] md:text-[19px] text-gray-300 leading-relaxed mb-2">
             {t("cta.subtitle")}
           </p>
         </motion.div>
 
         {/* Action Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
           {/* Try EspaLuz */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -43,17 +43,17 @@ const CallToActionSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
             whileHover={{ scale: 1.05, y: -5 }}
-            className="glass-card p-6"
+            className="rounded-2xl border border-[#f3ead3]/10 bg-white/[0.02] p-5"
           >
             <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-pink-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Heart className="w-8 h-8 text-white" />
+              <div className="w-10 h-10 bg-[#cbbede]/15 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Heart className="w-5 h-5 text-[#f6efdc]" strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-semibold text-white mb-3 font-poppins">{t("cta.experienceTitle")}</h3>
-              <p className="text-gray-300 text-sm mb-4">{t("cta.experienceDescription")}</p>
+              <h3 className="text-[17px] font-medium text-[#f6efdc] mb-1.5">{t("cta.experienceTitle")}</h3>
+              <p className="text-[#d3ccb8]/80 text-sm mb-4">{t("cta.experienceDescription")}</p>
               <Button 
                 size="sm" 
-                className="w-full bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white font-semibold cursor-pointer relative z-40"
+                className="w-full bg-transparent border border-[#e9d9a6]/50 hover:bg-[#e9d9a6]/[0.06] hover:border-[#e9d9a6] text-[#f6efdc] font-normal rounded-full h-10 cursor-pointer relative z-40"
                 onClick={openEspaLuzWhatsApp}
                 style={{ pointerEvents: 'auto' }}
               >
@@ -72,17 +72,17 @@ const CallToActionSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
             whileHover={{ scale: 1.05, y: -5 }}
-            className="glass-card p-6"
+            className="rounded-2xl border border-[#f3ead3]/10 bg-white/[0.02] p-5"
           >
             <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <DollarSign className="w-8 h-8 text-white" />
+              <div className="w-10 h-10 bg-[#a8d5b9]/15 rounded-full flex items-center justify-center mx-auto mb-3">
+                <DollarSign className="w-5 h-5 text-[#f6efdc]" strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-semibold text-white mb-3 font-poppins">{t("cta.investTitle")}</h3>
-              <p className="text-gray-300 text-sm mb-4">{t("cta.investDescription")}</p>
+              <h3 className="text-[17px] font-medium text-[#f6efdc] mb-1.5">{t("cta.investTitle")}</h3>
+              <p className="text-[#d3ccb8]/80 text-sm mb-4">{t("cta.investDescription")}</p>
               <Button 
                 size="sm" 
-                className="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold cursor-pointer relative z-40"
+                className="w-full bg-transparent border border-[#e9d9a6]/50 hover:bg-[#e9d9a6]/[0.06] hover:border-[#e9d9a6] text-[#f6efdc] font-normal rounded-full h-10 cursor-pointer relative z-40"
                 onClick={() => window.open('https://aideazz.xyz/pitch.html', '_blank')}
                 style={{ pointerEvents: 'auto' }}
               >
@@ -101,17 +101,17 @@ const CallToActionSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
             whileHover={{ scale: 1.05, y: -5 }}
-            className="glass-card p-6"
+            className="rounded-2xl border border-[#f3ead3]/10 bg-white/[0.02] p-5"
           >
             <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="w-8 h-8 text-white" />
+              <div className="w-10 h-10 bg-[#e9d9a6]/15 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Users className="w-5 h-5 text-[#f6efdc]" strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-semibold text-white mb-3 font-poppins">{t("cta.communityTitle")}</h3>
-              <p className="text-gray-300 text-sm mb-4">{t("cta.communityDescription")}</p>
+              <h3 className="text-[17px] font-medium text-[#f6efdc] mb-1.5">{t("cta.communityTitle")}</h3>
+              <p className="text-[#d3ccb8]/80 text-sm mb-4">{t("cta.communityDescription")}</p>
               <Button 
                 size="sm" 
-                className="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold cursor-pointer relative z-40"
+                className="w-full bg-transparent border border-[#e9d9a6]/50 hover:bg-[#e9d9a6]/[0.06] hover:border-[#e9d9a6] text-[#f6efdc] font-normal rounded-full h-10 cursor-pointer relative z-40"
                 onClick={() => window.open('https://chat.whatsapp.com/Hb0oCy3P7F658DoCI7Jv4N', '_blank')}
                 style={{ pointerEvents: 'auto' }}
               >
@@ -128,17 +128,17 @@ const CallToActionSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.4 }}
             whileHover={{ scale: 1.05, y: -5 }}
-            className="glass-card p-6"
+            className="rounded-2xl border border-[#f3ead3]/10 bg-white/[0.02] p-5"
           >
             <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Mail className="w-8 h-8 text-white" />
+              <div className="w-10 h-10 bg-[#cbbede]/15 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Mail className="w-5 h-5 text-[#f6efdc]" strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-semibold text-white mb-3 font-poppins">{t("cta.contactTitle")}</h3>
+              <h3 className="text-[17px] font-medium text-[#f6efdc] mb-1.5">{t("cta.contactTitle")}</h3>
               <div className="space-y-2">
                 <Button 
                   size="sm" 
-                  className="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold cursor-pointer relative z-40"
+                  className="w-full bg-transparent border border-[#e9d9a6]/50 hover:bg-[#e9d9a6]/[0.06] hover:border-[#e9d9a6] text-[#f6efdc] font-normal rounded-full h-10 cursor-pointer relative z-40"
                   onClick={() => window.open('https://wa.me/50761666716', '_blank')}
                   style={{ pointerEvents: 'auto' }}
                 >
@@ -157,13 +157,13 @@ const CallToActionSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="relative mb-16 scroll-mt-28"
+          className="relative mb-10 scroll-mt-28"
         >
           <div
-            className="absolute -inset-px rounded-2xl bg-gradient-to-r from-purple-500/50 via-pink-500/40 to-emerald-500/40 opacity-80 blur-[1px] pointer-events-none"
+            className="absolute -inset-px rounded-2xl bg-gradient-to-r from-[#e9d9a6]/25 via-[#cbbede]/20 to-[#e9d9a6]/25 opacity-80 blur-[1px] pointer-events-none"
             aria-hidden="true"
           />
-          <div className="relative glass-card p-8 md:p-10 border border-purple-400/40 bg-black/40 shadow-[0_0_40px_rgba(168,85,247,0.18)]">
+          <div className="relative glass-card p-8 md:p-10 border border-[#f3ead3]/15 bg-black/40">
             <InquiryForm />
           </div>
         </motion.div>
@@ -171,21 +171,27 @@ const CallToActionSection = () => {
         {/* Questions Link */}
         <div className="text-center mb-12">
           <p className="text-gray-400">
-            {t("cta.questions")} <a href="mailto:aipa@aideazz.xyz" className="text-purple-400 hover:text-purple-300 underline transition-colors cursor-pointer relative z-40" style={{ pointerEvents: 'auto' }}>aipa@aideazz.xyz</a>
+            {t("cta.questions")} <a href="mailto:aipa@aideazz.xyz" className="text-[#cbbede] hover:text-[#cbbede] underline transition-colors cursor-pointer relative z-40" style={{ pointerEvents: 'auto' }}>aipa@aideazz.xyz</a>
           </p>
+          {/* 1 Jan 2027 (Elena): Pitch Deck + Podcast moved here from the market section */}
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 mt-5 text-[15px]">
+            <a href="https://aideazz.xyz/pitch.html" target="_blank" rel="noopener noreferrer" className="text-[#e9d9a6] underline decoration-[#e9d9a6]/40 underline-offset-4 hover:decoration-[#e9d9a6] relative z-40">{t("investor.pitchDeckButton")} →</a>
+            <a href="https://podcast.aideazz.xyz" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#e9d9a6] underline decoration-[#e9d9a6]/40 underline-offset-4 hover:decoration-[#e9d9a6] relative z-40"><Headphones className="w-4 h-4" strokeWidth={1.5} />Podcast →</a>
+            <a href="https://www.youtube.com/@AIdeazz" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#e9d9a6] underline decoration-[#e9d9a6]/40 underline-offset-4 hover:decoration-[#e9d9a6] relative z-40"><Youtube className="w-4 h-4" strokeWidth={1.5} />YouTube →</a>
+          </div>
         </div>
 
         {/* Footer Message */}
         <div className="text-center">
-          <div className="glass-card inline-block p-8 max-w-3xl">
-            <h3 className="text-2xl font-semibold text-white mb-4 font-poppins">
+          <div className="inline-block px-6 py-8 max-w-3xl border-t border-[#f3ead3]/10">
+            <h3 className="text-[26px] md:text-[32px] font-normal text-[#f6efdc] mb-4" style={{ fontFamily: "Newsreader, Georgia, serif" }}>
               {t("cta.footerTitle")}
             </h3>
             <p className="text-gray-300 leading-relaxed">
               {t("cta.footerDescription")}
-              {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}{false && <span className="text-purple-300 font-semibold"> {t("cta.footerHighlight")}</span>}
+              {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}{false && <span className="text-[#cbbede] font-semibold"> {t("cta.footerHighlight")}</span>}
             </p>
-            <div className="mt-6 text-sm text-gray-400">
+            <div className="mt-6 text-sm tracking-[0.04em] text-[#e9d9a6]/80">
               <p>{t("cta.footerTagline")}</p>
             </div>
           </div>

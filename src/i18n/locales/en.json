@@ -235,7 +235,7 @@
     "founderStat3Label": "AI providers · automatic failover",
     "founderStat4": "2 years",
     "founderStat4Label": "designed & directed with AI coding agents",
-    "ownedAiTitle": "Personal AI that belongs to the person",
+    "ownedAiTitle": "Personal AI that belongs to the Person",
     "ownedAiText": "Some AI assistants hold a family's memory, health details or private decisions. I believe that kind of assistant should belong to the person, not the platform: its memory encrypted, its key held by the owner, and able to move with them if a service shuts down. Early open standards already describe this, such as Ethereum's ERC-7857 for AI agents with private, encrypted memory. I follow and build toward them. Not for trading, but for privacy, ownership and continuity.",
     "ownedAiLink": "Read the ERC-7857 proposal →",
     "founderBio1Old30Dec": "Former IT Executive and CLO in Russian regional E-government, residing in Panama since 2022.",
@@ -463,9 +463,9 @@
     "emailButton": "E-mail",
     "callChatButton": "WhatsApp",
     "footerTitle": "Built for Humans. By Agents with Agents.",
-    "footerDescription": "AIdeazz is an AI lab led by its founder, Elena Revicheva, building personal AI assistants and AI systems for businesses.",
+    "footerDescription": "AIdeazz is an AI lab founded and led by Elena Revicheva, building personal AI assistants and production AI systems for businesses through human-directed AI collaboration.",
     "footerHighlight": "AI that doesn't just compute, but connects, understands, and helps us all thrive through life's transformations.",
-    "footerTagline": "AIdeazz.xyz • Personal AI • Built in Panama",
+    "footerTagline": "AIdeazz.xyz · Personal AI · Built in Panama",
     "inquiryTitle": "Applied AI, agents & automation",
     "inquirySubtitle": "Use this form for applied AI, custom AI agents, automation, and wiring data, workflows, and systems together. Share your context, and I'll reply personally. (Campaign tags from your link are saved automatically.)",
     "inquirySubtitleOld28": "Use this form for applied AI, custom AI agents, automation, and wiring data, workflows, and systems together. Tell us your context — we respond personally. (Campaign tags from your link are saved automatically.)",
@@ -494,7 +494,8 @@
     "experienceDescriptionOld31DecC": "Try our live AIPA and see emotional AI in action",
     "investDescriptionOld31DecC": "Join us in building the future of emotional AI",
     "footerDescriptionOld31DecC": "AIdeazz is a grassroots platform led by its founder with a vision:",
-    "footerTaglineOld31DecC": "AIdeazz.xyz • Emotional AI • Human-Centered"
+    "footerTaglineOld31DecC": "AIdeazz.xyz • Emotional AI • Human-Centered",
+    "footerDescriptionOld1Jan": "AIdeazz is an AI lab led by its founder, Elena Revicheva, building personal AI assistants and AI systems for businesses."
   },
   "servicePay": {
     "title": "Technical web analysis",
@@ -590,7 +591,8 @@
     "aipaEra": "AIPA Era minted.",
     "ledgerPrompt": "Have any AIdeazz? Get on the ledger.",
     "flipPrompt": "Click anywhere to flip card",
-    "companyInfo2Old31DecC": "Specializing in educational AI and emotionally intelligent AI Agents and solutions"
+    "companyInfo2Old31DecC": "Specializing in educational AI and emotionally intelligent AI Agents and solutions",
+    "legalLine": "Panama · All rights reserved"
   },
   "header": {
     "name": "Elena Revicheva",
