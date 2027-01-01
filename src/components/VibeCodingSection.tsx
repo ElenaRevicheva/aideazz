@@ -57,6 +57,11 @@ const VibeCodingSection = () => {
             <Zap className="w-12 h-12 text-[#e9d9a6] mx-auto mb-4" strokeWidth={1.25} />
             <h3 className="text-2xl font-semibold text-white mb-4 font-poppins">{t("vibeCoding.adaptiveLearning")}</h3>
             <p className="text-gray-300">{t("vibeCoding.adaptiveDescription")}</p>
+            {/* 1 Jan 2027 (Elena): the technical term sits behind + More for engineers */}
+            <details className="group/more mt-3">
+              <summary className="list-none cursor-pointer inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-[#bdb6a2] hover:text-[#e9d9a6] py-1 [&::-webkit-details-marker]:hidden"><span className="group-open/more:hidden">+</span><span className="hidden group-open/more:inline">−</span> {t("fold.more")}</summary>
+              <p className="mt-1.5 text-sm text-[#c9c2ad] leading-relaxed">{t("vibeCoding.adaptiveTech")}</p>
+            </details>
           </motion.div>
           
           <motion.div 
@@ -149,6 +154,7 @@ const VibeCodingSection = () => {
                   <li>{t("vibeCoding.card1Point1")}</li>
                   <li>{t("vibeCoding.card1Point2")}</li>
                   <li>{t("vibeCoding.card1Point3")}</li>
+                  <li>{t("vibeCoding.card1Point4")}</li>{/* 1 Jan 2027 (Elena): technical term moved here, behind the fold */}
                 </ul>
                 </Fold>
                 {false && <p className="text-sm text-gray-300 mt-4">

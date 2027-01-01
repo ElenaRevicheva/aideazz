@@ -84,7 +84,7 @@
     "team": "Equipo",
     "cta": "Tu AI-evolución empieza aquí",
     "ctaOld30Dec": "Únete a la AI-evolución",
-    "thisPage": "Esta página",
+    "thisPage": "Explorar",
     "tools": "Herramientas AIdeazz",
     "toolsBusiness": "Para tu empresa",
     "toolsProof": "Pruebas, todas en vivo",
@@ -103,7 +103,8 @@
     "dFleet": "Agentes en vivo: estado claro y prueba técnica",
     "dWiki": "Fallos reales en producción, con causa y solución",
     "dEspaluzApp": "La compañera bilingüe para familias",
-    "dOutlook": "Ex vicedirectora general y directora jurídica, hoy IA en producción"
+    "dOutlook": "Ex vicedirectora general y directora jurídica, hoy IA en producción",
+    "thisPageOld1Jan": "Esta página"
   },
   "aiLab": {
     "title": "AIdeazz AI Lab",
@@ -145,7 +146,7 @@
     "functionality4": "Envía un video corto de EspaLuz hablando cuando tiene algo práctico que decirte, o cuando escribes \"video\"",
     "functionality5": "Envía mensajes de voz con contenido bilingüe completo usando síntesis de voz de IA",
     "functionality6": "Traduce texto dentro de imágenes (OCR) usando modelos de visión de IA",
-    "functionality7": "Recuerda conversaciones pasadas y muestra contexto relevante en cada respuesta — memoria persistente de 2 capas: historial reciente + recuperación semántica a largo plazo vía pgvector RAG (en vivo desde abril 2026)",
+    "functionality7": "Recuerda conversaciones pasadas y muestra contexto relevante en cada respuesta — memoria persistente de 2 capas: historial reciente + recuperación semántica a largo plazo (en vivo desde abril 2026)",
     "functionality8": "Adapta su tono al estado de ánimo y al perfil de la persona",
     "telegramTitle": "Prueba en Telegram",
     "telegramSubtitle": "Chatea con EspaLuz al instante",
@@ -180,7 +181,8 @@
     "emotionalTitleOld31DecC": "Apoyo Emocionalmente Inteligente",
     "emotionallyAwareOld31DecC": "Consciente Emocionalmente",
     "functionality3Old31DecC": "Genera respuestas bilingües con contexto rico y consciente emocionalmente",
-    "functionality8Old31DecC": "Adapta el tono basándose en las emociones detectadas y el perfil personal del usuario"
+    "functionality8Old31DecC": "Adapta el tono basándose en las emociones detectadas y el perfil personal del usuario",
+    "functionality7Old1Jan": "Recuerda conversaciones pasadas y muestra contexto relevante en cada respuesta — memoria persistente de 2 capas: historial reciente + recuperación semántica a largo plazo vía pgvector RAG (en vivo desde abril 2026)"
   },
   "vibeCoding": {
     "badge": "Metodología de Ingeniería",
@@ -189,7 +191,7 @@
     "emotionalIntelligence": "Orquestación multimodelo",
     "emotionalDescription": "Cada tarea va al proveedor adecuado, con conmutación automática entre cinco proveedores, para que una caída no detenga el trabajo.",
     "adaptiveLearning": "Arquitectura de Memoria Persistente",
-    "adaptiveDescription": "Los agentes conservan el contexto entre sesiones con recuperación pgvector RAG.",
+    "adaptiveDescription": "Los agentes conservan el contexto entre sesiones con memoria a largo plazo.",
     "humanCentered": "Hecho para el uso real",
     "humanDescription": "Entrega en WhatsApp, Telegram, la web, X y LinkedIn, respuestas bilingües y pruebas automáticas que detectan caídas de calidad antes que los usuarios.",
     "sectionTitle": "Cómo construyo con agentes de IA",
@@ -218,7 +220,10 @@
     "sectionTitleOld31DecC": "IA Aumentada → Inteligencia Emocional → Sistemas Adaptativos",
     "sectionSubtitleOld31DecC": "El desarrollo aumentado por IA no es solo generación de código más rápida — es una metodología para construir sistemas que comprenden el contexto humano y evolucionan mediante el uso real.",
     "card1DescriptionOld31DecC": "En su núcleo, el desarrollo aumentado por IA va más allá de la generación de código. Es:",
-    "adaptiveDescriptionOld31DecC": "Agentes que retienen contexto entre sesiones usando pgvector RAG y Oracle Autonomous DB — acumulando valor con cada interacción en lugar de empezar desde cero."
+    "adaptiveDescriptionOld31DecC": "Agentes que retienen contexto entre sesiones usando pgvector RAG y Oracle Autonomous DB — acumulando valor con cada interacción en lugar de empezar desde cero.",
+    "adaptiveDescriptionOld1Jan": "Los agentes conservan el contexto entre sesiones con recuperación pgvector RAG.",
+    "card1Point4": "• Memoria a largo plazo con recuperación pgvector RAG",
+    "adaptiveTech": "Por dentro: memoria a largo plazo con recuperación pgvector RAG."
   },
   "vision": {
     "badge": "La Gran Visión",
@@ -529,13 +534,14 @@
     "footerDescriptionOld1Jan": "AIdeazz es un laboratorio de IA dirigido por su fundadora, Elena Revicheva, que crea asistentes personales de IA y sistemas de IA para negocios.",
     "proofTitle": "Pruebas públicas, todas en vivo",
     "proofOutlook": "Perfil profesional (PDF)",
-    "proofGrowth": "AI Growth Operator (PDF)",
+    "proofGrowth": "AI Growth Operator",
     "proofPortfolio": "Portafolio",
     "proofFleet": "Cómo se opera la flota",
     "proofEspaluz": "EspaLuz app web",
     "proofApi": "API de auditoría de visibilidad IA",
     "proofAtlas": "Atlas",
-    "proofWiki": "AI Ops Wiki"
+    "proofWiki": "AI Ops Wiki",
+    "proofGrowthOld1Jan": "AI Growth Operator (PDF)"
   },
   "servicePay": {
     "title": "Análisis técnico web",

@@ -116,13 +116,14 @@ const VisionSection = () => {
             </h3>
             <Fold height="7rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
             <p className="text-gray-300 text-lg leading-relaxed">{t("vision.ownedAiText")}</p>
-            </Fold>
+              {/* 1 Jan 2027 (Elena): the ERC-7857 link moved inside the fold, for technical readers */}
             <p className="mt-4 text-center">
               <a href="https://eips.ethereum.org/EIPS/eip-7857" target="_blank" rel="noopener noreferrer"
                 className="text-sm font-semibold text-[#cbbede] underline underline-offset-2 hover:text-[#cbbede]">
                 {t("vision.ownedAiLink")}
               </a>
             </p>
+            </Fold>
           </div>
         </div>
 

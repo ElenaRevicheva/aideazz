@@ -164,7 +164,7 @@ const AiLabSection = () => {
                   {t(s.titleKey)}
                 </h3>
                 {/* 1 Jan 2027 (Elena): like the portfolio: title visible, the text one "+ more" away */}
-                <details className="group/more">
+                <details open className="group/more">{/* 1 Jan 2027 (Elena): service cards open by default so a business owner sees the offer without tapping */}
                   <summary className="list-none cursor-pointer inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-[#bdb6a2] hover:text-[#e9d9a6] py-1 [&::-webkit-details-marker]:hidden"><span className="group-open/more:hidden">+</span><span className="hidden group-open/more:inline">−</span> {t("portfolioFilm.more")}</summary>
                   <p className="mt-1.5 text-sm text-[#c9c2ad] leading-relaxed">{t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey)}</p>
                   <div className="mt-3">{/* 1 Jan 2027 (Elena): links inside + more, like the portfolio */}

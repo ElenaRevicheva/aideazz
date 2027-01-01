@@ -84,7 +84,7 @@
     "team": "Team",
     "cta": "Your AI-evolution starts here",
     "ctaOld30Dec": "Join the AI-evolution",
-    "thisPage": "This page",
+    "thisPage": "Explore",
     "tools": "AIdeazz tools",
     "toolsBusiness": "For your business",
     "toolsProof": "Proof, all live",
@@ -103,7 +103,8 @@
     "dFleet": "Live agents: plain status and technical proof",
     "dWiki": "Real production failures, each with cause and fix",
     "dEspaluzApp": "The bilingual family companion",
-    "dOutlook": "Ex Deputy CEO & CLO, now running production AI"
+    "dOutlook": "Ex Deputy CEO & CLO, now running production AI",
+    "thisPageOld1Jan": "This page"
   },
   "aiLab": {
     "title": "AIdeazz AI Lab",
@@ -145,7 +146,7 @@
     "functionality4": "Sends a short talking video of EspaLuz when she has something practical to tell you, or when you type \"video\"",
     "functionality5": "Sends voice messages with full bilingual content using AI voice synthesis",
     "functionality6": "Translates text inside images (OCR) using AI vision models",
-    "functionality7": "Remembers past conversations and surfaces relevant context in every reply — 2-layer persistent memory: recent history + long-term semantic recall via pgvector RAG (live April 2026)",
+    "functionality7": "Remembers past conversations and surfaces relevant context in every reply — 2-layer persistent memory: recent history + long-term semantic recall (live April 2026)",
     "functionality8": "Adapts its tone to the person's mood and profile",
     "telegramTitle": "Try on Telegram",
     "telegramSubtitle": "Chat with EspaLuz instantly",
@@ -180,7 +181,8 @@
     "emotionalTitleOld31DecC": "Emotionally Intelligent Support",
     "emotionallyAwareOld31DecC": "Emotionally Aware",
     "functionality3Old31DecC": "Generates bilingual replies with rich, emotionally aware context",
-    "functionality8Old31DecC": "Adapts tone based on detected emotions and the user's personal profile"
+    "functionality8Old31DecC": "Adapts tone based on detected emotions and the user's personal profile",
+    "functionality7Old1Jan": "Remembers past conversations and surfaces relevant context in every reply — 2-layer persistent memory: recent history + long-term semantic recall via pgvector RAG (live April 2026)"
   },
   "vibeCoding": {
     "badge": "Engineering Approach",
@@ -189,7 +191,7 @@
     "emotionalIntelligence": "Multi-Model Orchestration",
     "emotionalDescription": "Each task goes to the provider that suits it, with automatic failover across five providers, so one outage does not stop the work.",
     "adaptiveLearning": "Persistent Memory Architecture",
-    "adaptiveDescription": "Agents keep context across sessions using pgvector RAG retrieval.",
+    "adaptiveDescription": "Agents keep context across sessions with long-term memory.",
     "humanCentered": "Built for Real Use",
     "humanDescription": "Delivery on WhatsApp, Telegram, the web, X and LinkedIn, bilingual output, and automated tests that catch quality drops before users do.",
     "sectionTitle": "How I Build with AI Agents",
@@ -218,7 +220,10 @@
     "sectionTitleOld31DecC": "AI Augmentation → Emotional Intelligence → Adaptive Systems",
     "sectionSubtitleOld31DecC": "AI-augmented development is not just faster code generation — it is a methodology for building systems that understand human context and evolve through real-world use.",
     "card1DescriptionOld31DecC": "At its core, AI-augmented development goes beyond code generation. It is:",
-    "adaptiveDescriptionOld31DecC": "Agents that retain context across sessions using pgvector RAG and Oracle Autonomous DB — compounding value with every interaction instead of starting from zero."
+    "adaptiveDescriptionOld31DecC": "Agents that retain context across sessions using pgvector RAG and Oracle Autonomous DB — compounding value with every interaction instead of starting from zero.",
+    "adaptiveDescriptionOld1Jan": "Agents keep context across sessions using pgvector RAG retrieval.",
+    "card1Point4": "• Long-term memory through pgvector RAG retrieval",
+    "adaptiveTech": "Under the hood: long-term memory through pgvector RAG retrieval."
   },
   "vision": {
     "badge": "The Bigger Picture",
@@ -529,13 +534,14 @@
     "footerDescriptionOld1Jan": "AIdeazz is an AI lab led by its founder, Elena Revicheva, building personal AI assistants and AI systems for businesses.",
     "proofTitle": "Public proof, all live",
     "proofOutlook": "Professional Outlook (PDF)",
-    "proofGrowth": "AI Growth Operator (PDF)",
+    "proofGrowth": "AI Growth Operator",
     "proofPortfolio": "Portfolio",
     "proofFleet": "How the fleet is operated",
     "proofEspaluz": "EspaLuz web app",
     "proofApi": "AI visibility audit API",
     "proofAtlas": "Atlas",
-    "proofWiki": "AI Ops Wiki"
+    "proofWiki": "AI Ops Wiki",
+    "proofGrowthOld1Jan": "AI Growth Operator (PDF)"
   },
   "servicePay": {
     "title": "Technical web analysis",
