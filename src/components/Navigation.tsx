@@ -35,15 +35,15 @@ const Navigation = () => {
               transition={{ duration: 0.2 }}
             >
               {/* 31 Dec 2026 (Elena, design step 1: Granola-style first screen, navy + cream): the AZ mark (very soft cream to lavender) replaces the brain block; brain kept below, switched off */}
-              <img src="/media/az-mark-soft.png" alt="" aria-hidden className="h-10 w-auto" />
+              <img src="/media/az-mark-line.png" alt="" aria-hidden className="h-12 w-auto" />
               {false && <motion.div 
                 className="p-2 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg animate-breathe"
               >
                 <Brain className="w-6 h-6 text-white" />
               </motion.div>}
-              <span className="text-[26px] font-medium font-['Newsreader',Georgia,serif] tracking-[-0.01em] text-[#f6efdc]">
-                AIdeazz{/* 31 Dec 2026 (Elena): .xyz hidden, not deleted */}{false && <span className="text-[#e9d9a6]">.xyz</span>}
-              </span>
+              <span className="flex flex-col leading-none"><span className="text-[28px] font-normal font-['Newsreader',Georgia,serif] tracking-[0.005em] text-[#f6efdc]">
+                <span className="text-[#cbbede]">AI</span>deazz{/* 31 Dec 2026 (Elena): .xyz hidden, not deleted */}{false && <span className="text-[#e9d9a6]">.xyz</span>}
+              </span><span className="mt-1.5 flex items-center gap-2 text-[11px] tracking-[0.42em] text-[#d8cfb6]"><span className="h-px w-4 bg-[#cbbede]/60"></span>AI LAB<span className="h-px w-4 bg-[#e9d9a6]/70"></span></span></span>
             </motion.div>
 
             {/* Desktop Navigation */}
@@ -52,7 +52,7 @@ const Navigation = () => {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-[#c9c2ad] hover:text-[#f6efdc] transition-colors duration-200 font-medium cursor-pointer relative z-[110]"
+                  className="text-[14px] tracking-[0.01em] text-[#c9c2ad] hover:text-[#f6efdc] transition-colors duration-200 font-normal cursor-pointer relative z-[110]"
                   style={{ pointerEvents: 'auto' }}
                 >
                   {item.name}
@@ -65,7 +65,7 @@ const Navigation = () => {
               <LanguageSwitcher />
               <Button
                 type="button"
-                className="text-[#e9d9a6] hover:text-[#f6efdc] bg-transparent hover:bg-transparent border-0 shadow-none px-0 py-2 rounded-none font-medium"
+                className="text-[14px] text-[#e9d9a6] hover:text-[#f6efdc] bg-transparent hover:bg-transparent border-0 shadow-none px-0 py-2 rounded-none font-normal"
                 onClick={() => scrollToInquiryForm()}
               >
                 {t("nav.cta")} →

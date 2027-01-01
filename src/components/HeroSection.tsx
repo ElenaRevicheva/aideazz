@@ -54,13 +54,13 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-[42px] md:text-7xl font-normal font-['Newsreader',Georgia,serif] mb-6 leading-[1.02] tracking-[-0.02em] text-[#f6efdc]"
+            className="text-[38px] md:text-[56px] font-normal font-['Newsreader',Georgia,serif] mb-6 leading-[1.02] tracking-[-0.02em] text-[#f6efdc]"
           >
             {t("hero.title")}
             <br />
             {/* 30 Dec 2026 (Elena): "From Struggle to Success" hidden, not deleted — set true to show */}
             {false && <span className="gradient-text">{t("hero.titleHighlight")}</span>}
-            <span className="block mt-4 text-[21px] md:text-4xl leading-tight tracking-normal text-[#e9d9a6]">
+            <span className="block mt-4 text-[20px] md:text-[28px] leading-tight tracking-normal text-[#e9d9a6]">
               {renderSublineWithGradientZ(t("hero.titleSubHighlight"))}
             </span>
           </motion.h1>
