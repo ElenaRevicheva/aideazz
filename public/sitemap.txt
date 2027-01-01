@@ -38,6 +38,8 @@ https://aideazz.xyz/geo-manifest.json
 https://aideazz.xyz/humans.txt
 https://aideazz.xyz/CITATION.cff
 https://aideazz.xyz/robots.txt
+https://aideazz.xyz/blog/why-ai-recommends-directories-over-your-panama-spanish-school/
+https://aideazz.xyz/blog/why-ai-recommends-directories-over-your-panama-spanish-school/es/
 https://aideazz.xyz/blog/how-ai-assistants-recommend-private-international-schools-in-panama/
 https://aideazz.xyz/blog/how-ai-assistants-recommend-private-international-schools-in-panama/es/
 https://aideazz.xyz/blog/how-an-accounting-firm-in-panama-becomes-visible-to-expat-business-owners-in-chatgpt-answers/
