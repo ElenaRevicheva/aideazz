@@ -107,11 +107,12 @@
 <script>
 var E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
-var DATA={hiring:[],client:[],counts:{}}, TAB='all', OPEN=null, RECORD=null, ESP=null, TEAM=null;
+var DATA={hiring:[],client:[],counts:{}}, TAB='all', OPEN=null, RECORD=null, ESP=null, TEAM=null, TRELLO=null;
 // 1 Jan 2027: a failed load must LOOK failed. The DB login expired on 31 Dec and the page showed "0 open items" for 16 h.
 var LOADERR=null;
 var HEAD_QUEUE='<tr><th>Lane</th><th>What</th><th class="hideS">Who</th><th>Score</th><th class="hideS">Draft</th><th class="hideS">Added</th></tr>';
 var HEAD_TEAM='<tr><th>When (UTC)</th><th>Who → to whom</th><th>What</th><th class="hideS">Item</th><th>Outcome</th></tr>';
+var HEAD_TRELLO='<tr><th>When</th><th>What</th><th class="hideS">Board · column</th><th>Status</th><th class="hideS">Colour</th><th class="hideS">Trello</th></tr>';
 var HEAD_ESP='<tr><th>Lane</th><th>Person</th><th class="hideS">Contact</th><th>Trial</th><th class="hideS">Paid (proof)</th><th class="hideS">Last active</th></tr>';
 var API="https://webhook.aideazz.xyz/queue/", REMOTE=true, KEY='ops.auth';
 
@@ -129,7 +130,7 @@ function signIn(){
   if(!pw){ return; }
   try{ localStorage.setItem(KEY,'Basic '+btoa('elena:'+pw)); }catch(e){}
   document.getElementById('login').hidden=true;
-  load(); loadEspaluz(); loadTeam();
+  load(); loadEspaluz(); loadTeam(); loadTrello();
 }
 function signOut(){
   try{ localStorage.removeItem(KEY); }catch(e){}
@@ -170,6 +171,48 @@ function loadEspaluz(){
 function loadTeam(){
   q('api/team').then(function(r){ return r.ok?r.json():null; })
     .then(function(d){ TEAM=d; render(); }).catch(function(){ TEAM=null; });
+}
+// 1 Jan 2027: Dated tab — urgent + dated cards from her "Kira …" Trello boards. READ ONLY: nothing is written to Trello.
+function loadTrello(){
+  q('api/trello').then(function(r){ return r.ok?r.json():{error:'Trello could not be read (error '+r.status+')'}; })
+    .then(function(d){ TRELLO=d; render(); }).catch(function(){ TRELLO={error:'Trello could not be reached'}; render(); });
+}
+var COLOUR={red:'family',orange:'business',lime:'hobby'};
+function when(s){
+  if(!s){ return 'today (no date)'; }
+  try{ return new Date(s).toLocaleString('en-GB',{timeZone:'America/Panama',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }catch(e){ return String(s).slice(0,16); }
+}
+function trelloRow(c){
+  var st=c.urgent?['warn','just for today']:c.overdue?['warn','date passed']:['ok','coming'];
+  var col=(c.colors||[]).map(function(x){ return COLOUR[x]||x; }).join(', ');
+  return '<tr><td class="c">'+E(when(c.due))+'</td><td>'+E(c.name)+'</td>'+
+    '<td class="hideS c">'+E(c.board)+' · '+E(c.list)+'</td>'+
+    '<td><span class="pill '+st[0]+'">'+E(st[1])+'</span></td>'+
+    '<td class="hideS c">'+E(col||'—')+'</td>'+
+    '<td class="hideS"><a href="'+E(c.url)+'" target="_blank" rel="noopener">open ↗</a></td></tr>';
+}
+function renderTrello(){
+  document.getElementById('head').innerHTML=HEAD_TRELLO;
+  var sub=document.getElementById('sub');
+  if(!TRELLO||TRELLO.error){
+    document.getElementById('tiles').innerHTML='';
+    sub.textContent='⚠ '+(TRELLO?TRELLO.error:'Trello is loading…')+' — nothing below is real.'; sub.style.color=TRELLO?'#b42318':'';
+    document.getElementById('rows').innerHTML='<tr><td colspan="6" class="empty">Trello cards are not available right now.</td></tr>';
+    return;
+  }
+  sub.style.color='';
+  sub.textContent='From your Trello, read only — checked '+when(TRELLO.checked_at)+' · dates from a month ago to a month ahead, plus Just for Today';
+  var cs=TRELLO.cards||[], now=Date.now(), wk=now+7*86400000;
+  var next7=cs.filter(function(c){ return !c.overdue&&c.due&&Date.parse(c.due)<=wk; }).length;
+  document.getElementById('tiles').innerHTML=
+    tile('Next 7 days',next7,'dated cards coming',true)+
+    tile('This month',cs.filter(function(c){ return !c.overdue&&c.due; }).length,'dated, next 31 days')+
+    tile('Date passed',cs.filter(function(c){ return c.overdue; }).length,'open, date already gone')+
+    tile('Just for Today',cs.filter(function(c){ return c.urgent; }).length,'this month\'s urgent column');
+  var order=cs.filter(function(c){ return !c.overdue; }).concat(cs.filter(function(c){ return c.overdue; }));
+  document.getElementById('rows').innerHTML = order.length
+    ? order.map(trelloRow).join('')
+    : '<tr><td colspan="6" class="empty">Nothing dated or urgent in your Trello.</td></tr>';
 }
 var OUTCOME={created:['ok','delivered'],duplicate:['','already known'],skipped:['','skipped']};
 function agentCard(a){
@@ -333,8 +376,9 @@ function render(){
   sub.style.color=LOADERR?'#b42318':'';
   document.getElementById('tabs').innerHTML=
     tab('all','All ('+tot+')')+tab('hiring','Employer ('+h+')')+tab('client','Client ('+cl+')')+
-    tab('espaluz','EspaLuz ('+espN+')')+tab('team','Team ('+teamUp+' running)');
+    tab('espaluz','EspaLuz ('+espN+')')+tab('dated','Dated ('+(TRELLO&&TRELLO.cards?TRELLO.cards.filter(function(c){return !c.overdue;}).length:'?')+')')+tab('team','Team ('+teamUp+' running)');
   if(TAB==='espaluz'){ renderEspaluz(); return; }
+  if(TAB==='dated'){ renderTrello(); return; }
   if(TAB==='team'){ if(TEAM){ sub.style.color=''; document.getElementById('sub').textContent='Your agents — checked '+TEAM.ageMin+' min ago'+(TEAM.ageMin>30?' ⚠ snapshot late':'')+' · who handed what to whom, last 7 days'; } renderTeam(); return; }
   document.getElementById('head').innerHTML=HEAD_QUEUE;
   document.getElementById('tiles').innerHTML=
@@ -462,5 +506,5 @@ function toast(msg){
   t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f1b2e;color:#fff;padding:10px 16px;border-radius:10px;font:14px system-ui;z-index:99;max-width:90vw';
   document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 6000);
 }
-load(); loadEspaluz(); loadTeam();
+load(); loadEspaluz(); loadTeam(); loadTrello();
 </script></body></html>
