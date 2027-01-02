@@ -81,13 +81,13 @@ const AIpaExplainerSection = () => {
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
                 asChild
-                className="bg-transparent border border-[#e9d9a6]/60 text-[#f6efdc] hover:bg-[#e9d9a6]/10 text-white px-10 py-6 rounded-full font-bold text-lg transition-all duration-300"
+                className="bg-transparent border border-[#e9d9a6]/60 text-[#f6efdc] hover:bg-[#e9d9a6]/10 text-white px-10 py-6 rounded-full font-bold text-lg transition-all duration-300 max-sm:whitespace-normal max-sm:h-auto max-sm:px-6 max-sm:text-base max-sm:text-center"
               >
                 <a 
                   href="/sop-ai-ops.html" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3"
+                  className="flex items-center gap-3 max-sm:justify-center"
                 >
                   <FileText className="w-6 h-6" />
                   AI Operations SOP — how the agents run in production
