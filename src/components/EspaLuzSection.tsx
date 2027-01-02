@@ -300,8 +300,29 @@ const EspaLuzSection = () => {
               </Button>
             </div>
 
+            {/* Stats: hidden 1 Jan 2027 (Elena), kept in the code */}
+            {false && (
+            <div className="glass-card p-6">
+              <div className="grid grid-cols-3 gap-4 text-center">
+                <div>
+                  <div className="text-2xl font-bold text-[#c4b5fd] mb-1">{t("espaluz.statsLive")}</div>
+                  <div className="text-[#d3ccb8] text-sm">{t("espaluz.statsTelegram")}</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-[#c4b5fd] mb-1">{t("espaluz.statsLive")}</div>
+                  <div className="text-[#d3ccb8] text-sm">{t("espaluz.statsWhatsapp")}</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-[#c4b5fd] mb-1">{t("espaluz.statsBeta")}</div>
+                  <div className="text-[#d3ccb8] text-sm">{t("espaluz.statsWebApp")}</div>
+                </div>
+              </div>
+            </div>
+            )}
+          </div>
+            {/* 2 Jan 2027 (Elena): WhatsApp card full width under both columns, so the two columns end level */}
             {/* WhatsApp Live Card - PRIORITY */}
-            <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8 relative overflow-hidden">
+            <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8 relative overflow-hidden lg:col-span-2">
               {/* Premium Badge */}
               <div className="absolute top-4 right-4 bg-emerald-400/10 text-emerald-300 border border-emerald-400/25 text-xs font-semibold px-3 py-1 rounded-full">
                 {t("espaluz.whatsappLiveBadge")}
@@ -332,26 +353,6 @@ const EspaLuzSection = () => {
               </Button>
             </div>
 
-            {/* Stats: hidden 1 Jan 2027 (Elena), kept in the code */}
-            {false && (
-            <div className="glass-card p-6">
-              <div className="grid grid-cols-3 gap-4 text-center">
-                <div>
-                  <div className="text-2xl font-bold text-[#c4b5fd] mb-1">{t("espaluz.statsLive")}</div>
-                  <div className="text-[#d3ccb8] text-sm">{t("espaluz.statsTelegram")}</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-[#c4b5fd] mb-1">{t("espaluz.statsLive")}</div>
-                  <div className="text-[#d3ccb8] text-sm">{t("espaluz.statsWhatsapp")}</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-[#c4b5fd] mb-1">{t("espaluz.statsBeta")}</div>
-                  <div className="text-[#d3ccb8] text-sm">{t("espaluz.statsWebApp")}</div>
-                </div>
-              </div>
-            </div>
-            )}
-          </div>
         </div>
       </div>
     </section>

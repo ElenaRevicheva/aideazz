@@ -100,12 +100,18 @@ const firstSentence = (txt: string): [string, string] => {
   return m ? [m[1], m[2]] : [txt, ""];
 };
 // 2 Jan 2027 (Elena): cards smaller and equal: at most ~80 characters shown, the rest (word for word) behind + more
-const shortLead = (txt: string, max = 80): [string, string] => {
-  const [first, rest] = firstSentence(txt);
-  if (first.length <= max) return [first, rest];
-  const cut = first.lastIndexOf(" ", max);
-  const head = first.slice(0, cut > 40 ? cut : max).replace(/[,;:\s]+$/, "");
-  const tail = first.slice(head.length).trim();
+const shortLead = (txt: string, max = 100): [string, string] => {
+  // 2 Jan 2027 (Elena): a short first sentence takes the next one too, so no card looks empty
+  let [shown, rest] = firstSentence(txt);
+  while (shown.length < 85 && rest) {
+    const [next, after] = firstSentence(rest);
+    shown = shown + " " + next;
+    rest = after;
+  }
+  if (shown.length <= max) return [shown, rest];
+  const cut = shown.lastIndexOf(" ", max);
+  const head = shown.slice(0, cut > 40 ? cut : max).replace(/[,;:\s]+$/, "");
+  const tail = shown.slice(shown.slice(0, cut > 40 ? cut : max).length).trim();
   return [head + "…", "…" + tail + (rest ? " " + rest : "")];
 };
 
