@@ -245,6 +245,35 @@ const EspaLuzSection = () => {
 
           {/* Right: Action Cards */}
           <div className="space-y-6">
+            {/* EspaLuz Web App Card — 2 Jan 2027 (Elena): first in the right column, above WhatsApp and Telegram */}
+            <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8 relative overflow-hidden">
+              {/* Beta Badge */}
+              <div className="absolute top-4 right-4 bg-emerald-400/10 text-emerald-300 border border-emerald-400/25 text-xs font-semibold px-3 py-1 rounded-full">
+                {t("espaluz.webAppBadge")}
+              </div>
+              
+              <div className="flex items-center gap-4 mb-6">
+                <div className="p-3 bg-[#a78bfa]/12 rounded-full">
+                  <Monitor className="w-8 h-8 text-[#c4b5fd]" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-semibold text-[#f6efdc] font-poppins">{t("espaluz.webAppTitle")}</h3>
+                  <p className="text-[#c4b5fd] font-medium">{t("espaluz.webAppSubtitle")}</p>
+                </div>
+              </div>
+              <Fold height="6.5rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
+              <p className="text-[#d3ccb8] mb-6 leading-relaxed">
+                {t("espaluz.webAppDescription")}
+              </p>
+              </Fold>
+              <Button 
+                onClick={openWebApp}
+                className="w-full bg-transparent hover:bg-[#cbbede]/10 border border-[#cbbede]/45 hover:border-[#cbbede]/80 text-[#f3ead3] font-medium py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"
+              >
+                {t("espaluz.tryWebApp")}
+                <ExternalLink className="ml-2 w-5 h-5" />
+              </Button>
+            </div>
             {/* Telegram Card */}
             <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8">
               <div className="flex items-center gap-4 mb-6">
@@ -323,35 +352,6 @@ const EspaLuzSection = () => {
             </div>
             )}
           </div>
-            {/* EspaLuz Web App Card — full width under both columns 1 Jan 2027 (Elena): no empty space on either side */}
-            <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8 relative overflow-hidden lg:col-span-2">
-              {/* Beta Badge */}
-              <div className="absolute top-4 right-4 bg-emerald-400/10 text-emerald-300 border border-emerald-400/25 text-xs font-semibold px-3 py-1 rounded-full">
-                {t("espaluz.webAppBadge")}
-              </div>
-              
-              <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 bg-[#a78bfa]/12 rounded-full">
-                  <Monitor className="w-8 h-8 text-[#c4b5fd]" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-semibold text-[#f6efdc] font-poppins">{t("espaluz.webAppTitle")}</h3>
-                  <p className="text-[#c4b5fd] font-medium">{t("espaluz.webAppSubtitle")}</p>
-                </div>
-              </div>
-              <Fold height="6.5rem">{/* 1 Jan 2027 (Elena): folded, not removed */}
-              <p className="text-[#d3ccb8] mb-6 leading-relaxed">
-                {t("espaluz.webAppDescription")}
-              </p>
-              </Fold>
-              <Button 
-                onClick={openWebApp}
-                className="w-full bg-transparent hover:bg-[#cbbede]/10 border border-[#cbbede]/45 hover:border-[#cbbede]/80 text-[#f3ead3] font-medium py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"
-              >
-                {t("espaluz.tryWebApp")}
-                <ExternalLink className="ml-2 w-5 h-5" />
-              </Button>
-            </div>
         </div>
       </div>
     </section>

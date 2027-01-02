@@ -452,19 +452,61 @@
 
 /* 1 Jan 2027 (Elena): flowing colours in the EspaLuz name (same idea as flow-violet in the EspaLuz app) */
 .animate-name-flow {
-  background-image: linear-gradient(90deg, #e9c46a, #c084fc, #a78bfa, #c084fc, #e9c46a);
+  background-image: linear-gradient(90deg, #e6cf92, #c9b3ec, #b8a6e2, #c9b3ec, #e6cf92); /* 2 Jan 2027 (Elena): softer colours, same movement (was #e9c46a, #c084fc, #a78bfa) */
   background-size: 200% auto;
   animation: name-flow 6s linear infinite;
 }
 @keyframes name-flow { from { background-position: 0% center; } to { background-position: 200% center; } }
-@media (prefers-reduced-motion: reduce) { .animate-name-flow { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .animate-name-flow, .stat-juicy { animation: none; } }
 
 /* 1 Jan 2027 (Elena): running numbers, bigger and warmer: cream-to-gold ink with a soft glow */
 .stat-juicy {
-  background-image: linear-gradient(180deg, #fbf3dc 0%, #f1d99a 55%, #e2bf6e 100%);
+  /* 2 Jan 2027 (Elena): less golden, colours flow through the numbers (was 180deg #fbf3dc → #f1d99a → #e2bf6e, static) */
+  background-image: linear-gradient(90deg, #f6efdc 0%, #e8d9ae 25%, #d6c8ea 50%, #e8d9ae 75%, #f6efdc 100%);
+  background-size: 200% auto;
+  animation: name-flow 7s linear infinite;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 18px rgba(233, 196, 106, 0.28));
+  filter: drop-shadow(0 0 16px rgba(214, 200, 234, 0.20));
   letter-spacing: -0.01em;
+}
+
+
+/* 2 Jan 2027 (Elena): home page — restrained 2027 look (her yes): the background changes tone gently as you scroll,
+   with a few soft drifting glows like the SOP page (not the old loud purple, no heavy glow) */
+.home-flow-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.home-flow-bg span { position: absolute; width: 62vmax; height: 62vmax; max-width: 1000px; max-height: 1000px; border-radius: 9999px; filter: blur(110px); animation: flow-drift 30s ease-in-out infinite alternate; will-change: transform; }
+.home-flow-bg .o1 { top: 0%;  left: -18%; background: radial-gradient(circle, rgba(108,96,220,.24), transparent 66%); }
+.home-flow-bg .o2 { top: 15%; right: -22%; background: radial-gradient(circle, rgba(217,160,80,.15), transparent 68%); animation-duration: 36s; animation-direction: alternate-reverse; }
+.home-flow-bg .o3 { top: 32%; left: -20%; background: radial-gradient(circle, rgba(32,150,128,.15), transparent 68%); animation-duration: 26s; }
+.home-flow-bg .o4 { top: 50%; right: -20%; background: radial-gradient(circle, rgba(140,110,210,.2), transparent 66%); animation-duration: 32s; animation-direction: alternate-reverse; }
+.home-flow-bg .o5 { top: 67%; left: -22%; background: radial-gradient(circle, rgba(217,160,80,.13), transparent 68%); animation-duration: 38s; }
+.home-flow-bg .o6 { top: 84%; right: -18%; background: radial-gradient(circle, rgba(70,120,210,.18), transparent 66%); animation-duration: 28s; animation-direction: alternate-reverse; }
+@keyframes flow-drift { from { transform: translate3d(-3vw,-2vh,0) scale(1); } to { transform: translate3d(6vw,5vh,0) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .home-flow-bg span { animation: none; } }
+
+/* 2 Jan 2027 (Elena): cards with quiet depth instead of pressed-in tiles or frosted glass:
+   a solid surface a shade lighter than the page, a faint edge that fades out, a soft shadow and a small lift on hover.
+   Same cards, same content; only the look. */
+.home-flow [class*="rounded-2xl"][class*="border-[#f3ead3]"],
+.home-flow [class*="rounded-xl"][class*="border-[#f3ead3]"]:not(a):not(button),
+.home-flow .glass-card {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(160deg, #1a2140 0%, #141a33 60%, #121830 100%) padding-box,
+    linear-gradient(160deg, rgba(233,220,190,.22) 0%, rgba(203,190,235,.10) 40%, rgba(255,255,255,.02) 75%) border-box !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.03), 0 18px 40px -22px rgba(0,0,0,.6) !important;
+  transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease !important;
+}
+.home-flow [class*="rounded-2xl"][class*="border-[#f3ead3]"], .home-flow .glass-card { border-radius: 1.5rem !important; }
+.home-flow [class*="rounded-xl"][class*="border-[#f3ead3]"]:not(a):not(button) { border-radius: 1.125rem !important; }
+.home-flow .glass-card::before { display: none; }
+.home-flow [class*="rounded-2xl"][class*="border-[#f3ead3]"]:hover,
+.home-flow [class*="rounded-xl"][class*="border-[#f3ead3]"]:not(a):not(button):hover,
+.home-flow .glass-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 1px 0 rgba(255,255,255,.04), 0 26px 50px -24px rgba(0,0,0,.7), 0 0 40px -18px rgba(150,130,230,.25) !important;
 }

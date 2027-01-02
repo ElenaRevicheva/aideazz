@@ -99,6 +99,15 @@ const firstSentence = (txt: string): [string, string] => {
   const m = txt.match(/^(.+?[.?!])\s+([\s\S]+)$/);
   return m ? [m[1], m[2]] : [txt, ""];
 };
+// 2 Jan 2027 (Elena): cards smaller and equal: at most ~80 characters shown, the rest (word for word) behind + more
+const shortLead = (txt: string, max = 80): [string, string] => {
+  const [first, rest] = firstSentence(txt);
+  if (first.length <= max) return [first, rest];
+  const cut = first.lastIndexOf(" ", max);
+  const head = first.slice(0, cut > 40 ? cut : max).replace(/[,;:\s]+$/, "");
+  const tail = first.slice(head.length).trim();
+  return [head + "…", "…" + tail + (rest ? " " + rest : "")];
+};
 
 const AiLabSection = () => {
   const { t } = useTranslation();
@@ -150,7 +159,7 @@ const AiLabSection = () => {
           )}
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-3 sm:gap-4 max-w-6xl mx-auto mb-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-stretch lg:auto-rows-fr gap-3 sm:gap-4 max-w-6xl mx-auto mb-14">
           {SERVICES.filter((s) => !("hidden" in s && s.hidden)).map((s, i) => (
             <motion.div
               key={s.titleKey}
@@ -158,23 +167,23 @@ const AiLabSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="p-5 rounded-xl border border-[#f3ead3]/12 bg-white/[0.025] hover:border-[#f3ead3]/25 transition-colors flex gap-4"
+              className="p-4 sm:p-[18px] rounded-xl border border-[#f3ead3]/12 bg-white/[0.025] hover:border-[#f3ead3]/25 transition-colors flex gap-3.5 h-full"
             >
               <div
                 className="w-9 h-9 shrink-0 rounded-lg border border-[#f3ead3]/15 flex items-center justify-center"
               >
                 <s.icon className="w-4 h-4 text-[#e9d9a6]" strokeWidth={1.5} />
               </div>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 flex flex-col">{/* 2 Jan 2027 (Elena): equal cards, + MORE lined up at the bottom */}
                 <h3 className="text-[16px] sm:text-[17px] font-['Newsreader',Georgia,serif] text-[#f6efdc] mb-1.5 leading-snug">
                   {t(s.titleKey)}
                 </h3>
                 {/* 1 Jan 2027 (Elena): like the portfolio: title visible, the text one "+ more" away */}
                 {/* 1 Jan 2027 (Elena): first sentence of the approved text always visible, the rest one "+ more" away (was: details open) */}
-                <p className="text-sm text-[#d8d1bc] leading-relaxed mb-1">{firstSentence(t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey))[0]}</p>
-                <details className="group/more">
+                <p className="text-sm text-[#d8d1bc] leading-relaxed mb-1">{shortLead(t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey))[0]}</p>
+                <details className="group/more mt-auto">
                   <summary className="list-none cursor-pointer inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-[#bdb6a2] hover:text-[#e9d9a6] py-1 [&::-webkit-details-marker]:hidden"><span className="group-open/more:hidden">+</span><span className="hidden group-open/more:inline">−</span> {t("portfolioFilm.more")}</summary>
-                  {firstSentence(t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey))[1] && <p className="mt-1.5 text-sm text-[#c9c2ad] leading-relaxed">{firstSentence(t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey))[1]}</p>}
+                  {shortLead(t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey))[1] && <p className="mt-1.5 text-sm text-[#c9c2ad] leading-relaxed">{shortLead(t(("homeDescKey" in s && s.homeDescKey) ? s.homeDescKey : s.descKey))[1]}</p>}
                   <div className="mt-3">{/* 1 Jan 2027 (Elena): links inside + more, like the portfolio */}
                     {"link" in s && s.link && (
                       <a

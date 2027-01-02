@@ -38,8 +38,10 @@ const Index = () => {
   }, [searchParams]);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "linear-gradient(180deg, #060b17 0%, #0d1526 18%, #0b1322 50%, #0d1526 82%, #060b17 100%)" }}>
+    <div className="home-flow relative isolate min-h-screen flex flex-col" style={{ background: "linear-gradient(180deg, #070c19 0%, #121737 9%, #0d1830 18%, #0b1e2c 28%, #131632 38%, #181530 47%, #0c1c2d 57%, #111735 67%, #17152e 77%, #0d1a2d 88%, #070c19 100%)" }} /* 2 Jan 2027 (Elena): tones change as you scroll: indigo, teal, dusk plum (was flat navy #060b17-#0d1526) */>
       <MagneticCursor />
+      {/* 2 Jan 2027 (Elena): soft colour flow behind the page, like the SOP page: colours change as you scroll */}
+      <div aria-hidden className="home-flow-bg"><span className="o1" /><span className="o2" /><span className="o3" /><span className="o4" /><span className="o5" /><span className="o6" /></div>
       {/* 1 Jan 2027 (Elena): home only gets plain navy instead of the purple page wash (body background untouched for other pages) */}
       <ScrollProgress />
       {/* WhatsApp lives bottom-LEFT here exactly as on /portfolio — the homepage

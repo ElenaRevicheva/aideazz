@@ -1,4 +1,4 @@
-import { Brain, Shield, Zap, Heart, Sparkles, ExternalLink, Rocket, X, Check, HelpCircle, MessageSquare, Fingerprint, Eye } from "lucide-react";
+import { Brain, Shield, Zap, Heart, Sparkles, ExternalLink, Rocket, FileText, X, Check, HelpCircle, MessageSquare, Fingerprint, Eye } from "lucide-react";
 import Fold from "@/components/Fold";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
@@ -60,6 +60,7 @@ const AIpaExplainerSection = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-8"
           >
+            <div className="flex flex-wrap lg:flex-nowrap justify-center gap-4 lg:w-[min(1200px,94vw)] lg:relative lg:left-1/2 lg:-translate-x-1/2">{/* 2 Jan 2027 (Elena): SOP button moved here, same design as See Live */}
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
                 asChild
@@ -77,6 +78,24 @@ const AIpaExplainerSection = () => {
                 </a>
               </Button>
             </motion.div>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Button
+                asChild
+                className="bg-transparent border border-[#e9d9a6]/60 text-[#f6efdc] hover:bg-[#e9d9a6]/10 text-white px-10 py-6 rounded-full font-bold text-lg transition-all duration-300"
+              >
+                <a 
+                  href="/sop-ai-ops.html" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3"
+                >
+                  <FileText className="w-6 h-6" />
+                  AI Operations SOP — how the agents run in production
+                  <ExternalLink className="w-5 h-5" />
+                </a>
+              </Button>
+            </motion.div>
+            </div>
             <p className="text-sm text-gray-400 mt-3">{t("aipa.businessPortfolioDescription")}</p>
           </motion.div>
         </motion.div>

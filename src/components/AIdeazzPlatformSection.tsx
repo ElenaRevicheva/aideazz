@@ -49,8 +49,9 @@ const AIdeazzPlatformSection = () => {
           </Fold>
         </div>
 
-        {/* SOP proof-of-operations link */}
-        <div className="flex justify-center mb-8 md:mb-14">
+        {/* SOP proof-of-operations link: 2 Jan 2027 (Elena): moved next to See Live AI Agents; hidden here, not deleted */}
+        {false && (
+<div className="flex justify-center mb-8 md:mb-14">
           <a
             href="/sop-ai-ops.html"
             target="_blank"
@@ -64,6 +65,7 @@ const AIdeazzPlatformSection = () => {
             <ArrowUpRight className="w-4 h-4 text-[#cbbede] group-hover:text-[#cbbede] transition-colors flex-shrink-0" />
           </a>
         </div>
+        )}
 
         {/* Key Features */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 md:mb-16 max-w-5xl mx-auto">

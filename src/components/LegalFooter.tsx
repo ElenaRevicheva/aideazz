@@ -115,7 +115,7 @@ const LegalFooter = () => {
               {/* 31 Dec 2026 (Elena): hidden, not deleted — set true to show */}{false && <span className="text-[#cbbede] font-semibold"> {t("cta.footerHighlight")}</span>}
             </p>
             <div className="mt-6 text-sm tracking-[0.04em] text-[#e9d9a6]/80">
-              <p>{t("cta.footerTagline")}</p>
+              {false && <p>{t("cta.footerTagline")}</p>}{/* 2 Jan 2027 (Elena): hidden, duplicate of the logo and copyright line; kept in code */}
             </div>
           </div>
         </div>
