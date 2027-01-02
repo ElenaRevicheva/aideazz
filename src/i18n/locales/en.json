@@ -190,7 +190,9 @@
     "fact2N": "3",
     "fact2L": "channels with one family memory: web, WhatsApp, Telegram",
     "fact3N": "5–8",
-    "fact3L": "ages in the Kids' Classroom"
+    "fact3L": "ages in the Kids' Classroom",
+    "chatAppsTitle": "Try on Telegram & WhatsApp",
+    "openWhatsapp": "Open WhatsApp Chat"
   },
   "vibeCoding": {
     "badge": "Engineering Approach",
@@ -556,7 +558,8 @@
     "proofAtlas": "Atlas",
     "proofWiki": "AI Ops Wiki",
     "proofGrowthOld1Jan": "AI Growth Operator (PDF)",
-    "proofOutlookOld1Jan": "Professional Outlook (PDF)"
+    "proofOutlookOld1Jan": "Professional Outlook (PDF)",
+    "contactHuman": "You get a reply from me personally, never a bot."
   },
   "servicePay": {
     "title": "Technical web analysis",

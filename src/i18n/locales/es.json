@@ -190,7 +190,9 @@
     "fact2N": "3",
     "fact2L": "canales con una sola memoria familiar: web, WhatsApp, Telegram",
     "fact3N": "5–8",
-    "fact3L": "años en el Aula infantil"
+    "fact3L": "años en el Aula infantil",
+    "chatAppsTitle": "Prueba en Telegram y WhatsApp",
+    "openWhatsapp": "Abrir Chat de WhatsApp"
   },
   "vibeCoding": {
     "badge": "Metodología de Ingeniería",
@@ -555,7 +557,8 @@
     "proofAtlas": "Atlas",
     "proofWiki": "AI Ops Wiki",
     "proofGrowthOld1Jan": "AI Growth Operator (PDF)",
-    "proofOutlookOld1Jan": "Perfil profesional (PDF)"
+    "proofOutlookOld1Jan": "Perfil profesional (PDF)",
+    "contactHuman": "Te respondo yo en persona, nunca un bot."
   },
   "servicePay": {
     "title": "Análisis técnico web",

@@ -247,8 +247,8 @@ const EspaLuzSection = () => {
           <div className="space-y-6">
             {/* EspaLuz Web App Card — 2 Jan 2027 (Elena): first in the right column, above WhatsApp and Telegram */}
             <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8 relative overflow-hidden">
-              {/* Beta Badge */}
-              <div className="absolute top-4 right-4 bg-emerald-400/10 text-emerald-300 border border-emerald-400/25 text-xs font-semibold px-3 py-1 rounded-full">
+              {/* Beta Badge: 2 Jan 2027 (Elena): green LIVE badge hidden, kept in code */}
+              <div className="hidden absolute top-4 right-4 bg-emerald-400/10 text-emerald-300 border border-emerald-400/25 text-xs font-semibold px-3 py-1 rounded-full">
                 {t("espaluz.webAppBadge")}
               </div>
               
@@ -281,7 +281,7 @@ const EspaLuzSection = () => {
                   <MessageCircle className="w-8 h-8 text-[#c4b5fd]" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-semibold text-[#f6efdc] font-poppins">{t("espaluz.telegramTitle")}</h3>
+                  <h3 className="text-2xl font-semibold text-[#f6efdc] font-poppins">{t("espaluz.chatAppsTitle")}</h3>{/* 2 Jan 2027 (Elena): Telegram and WhatsApp in one card (was telegramTitle) */}
                   <p className="text-[#d3ccb8]">{t("espaluz.telegramSubtitle")}</p>
                 </div>
               </div>
@@ -289,7 +289,9 @@ const EspaLuzSection = () => {
               <p className="text-[#d3ccb8] mb-6">
                 {t("espaluz.telegramDescription")}
               </p>
+              <p className="text-[#d3ccb8] mb-6">{t("espaluz.whatsappLiveDescription")}</p>
               </Fold>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Button 
                 onClick={openTelegramChat}
                 className="w-full bg-transparent hover:bg-[#cbbede]/10 border border-[#cbbede]/45 hover:border-[#cbbede]/80 text-[#f3ead3] font-medium py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"
@@ -298,6 +300,14 @@ const EspaLuzSection = () => {
                 {t("espaluz.openTelegram")}
                 <ExternalLink className="ml-2 w-5 h-5" />
               </Button>
+              <Button 
+                onClick={openLiveWhatsApp}
+                className="w-full bg-transparent hover:bg-[#cbbede]/10 border border-[#cbbede]/45 hover:border-[#cbbede]/80 text-[#f3ead3] font-medium py-3 rounded-full transition-colors duration-300 cursor-pointer relative z-40"
+              >
+                {t("espaluz.openWhatsapp")}
+                <ExternalLink className="ml-2 w-5 h-5" />
+              </Button>
+              </div>
             </div>
 
             {/* Stats: hidden 1 Jan 2027 (Elena), kept in the code */}
@@ -321,7 +331,8 @@ const EspaLuzSection = () => {
             )}
           </div>
             {/* 2 Jan 2027 (Elena): WhatsApp card full width under both columns, so the two columns end level */}
-            {/* WhatsApp Live Card - PRIORITY */}
+            {/* WhatsApp Live Card - PRIORITY: 2 Jan 2027 (Elena): joined into the Telegram card; hidden here, not deleted */}
+            {false && (
             <div className="bg-white/[0.03] backdrop-blur-sm border border-[#f3ead3]/10 rounded-2xl p-8 relative overflow-hidden lg:col-span-2">
               {/* Premium Badge */}
               <div className="absolute top-4 right-4 bg-emerald-400/10 text-emerald-300 border border-emerald-400/25 text-xs font-semibold px-3 py-1 rounded-full">
@@ -352,6 +363,7 @@ const EspaLuzSection = () => {
                 <ExternalLink className="ml-2 w-5 h-5" />
               </Button>
             </div>
+            )}
 
         </div>
       </div>

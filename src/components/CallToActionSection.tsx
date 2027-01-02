@@ -135,6 +135,7 @@ const CallToActionSection = () => {
                 <Mail className="w-5 h-5 text-[#f6efdc]" strokeWidth={1.5} />
               </div>
               <h3 className="text-[17px] font-medium text-[#f6efdc] mb-1.5">{t("cta.contactTitle")}</h3>
+              <p className="text-[#d3ccb8]/80 text-sm mb-4">{t("cta.contactHuman")}</p>{/* 2 Jan 2027 (Elena): a real person answers; lines the button up with the other two */}
               <div className="space-y-2">
                 <Button 
                   size="sm" 

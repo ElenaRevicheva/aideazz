@@ -251,7 +251,7 @@ const InquiryForm = ({ id = "inquiry-form", className }: InquiryFormProps) => {
         <Button
           asChild
           variant="outline"
-          className="w-full h-auto min-h-10 !whitespace-normal py-3 px-4 rounded-full bg-transparent border-[#a8d5b9]/40 text-[#a8d5b9] hover:bg-[#a8d5b9]/10 hover:text-[#f6efdc] font-normal"
+          className="w-full h-auto min-h-10 !whitespace-normal py-3 px-4 rounded-full bg-transparent border-[#e9d9a6]/45 text-[#e9d9a6] hover:bg-[#e9d9a6]/10 hover:text-[#f6efdc] font-normal"
         >
           <Link
             to={auditPayUrl}
